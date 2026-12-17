@@ -4,13 +4,15 @@
 
 **powered by [workshop-diy.org](https://workshop-diy.org)**
 
+**Site : [abourdim.github.io/workshop-diy-kits](https://abourdim.github.io/workshop-diy-kits/)**
+
 Un dossier par projet, avec tout ce qu'il faut pour le présenter et l'animer : teasers pour les réseaux, carnet de missions pour les jeunes, guide de l'animateur, vidéos 9:16, en **français**, **anglais** et **arabe**. Chaque document existe en `.md` et en `.html` (pages autonomes, fond gris clair, à ouvrir dans un navigateur).
 
 ## Projets
 
 | Projet | Page d'accueil | Code et matériel |
 |---|---|---|
-| Robot quadrupède (atelier dès 12 ans) | [quadruped-robot/index.html](quadruped-robot/index.html) | [github.com/abourdim/quadruped-robot](https://github.com/abourdim/quadruped-robot) |
+| Robot quadrupède (atelier dès 12 ans) | [quadruped-robot/index.html](quadruped-robot/index.html) · [en ligne](https://abourdim.github.io/workshop-diy-kits/quadruped-robot/) | [github.com/abourdim/quadruped-robot](https://github.com/abourdim/quadruped-robot) |
 
 ## Rangement
 
