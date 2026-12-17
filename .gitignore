@@ -1,0 +1,6 @@
+# voice models: 63 MB each, downloaded from Hugging Face (see tools/voix-piper/LISEZMOI.md)
+*.onnx
+*.onnx.json
+__pycache__/
+*.pyc
+.DS_Store
