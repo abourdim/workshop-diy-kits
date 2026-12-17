@@ -14,6 +14,8 @@
 
 <script>addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.vgrid video').forEach(v=>v.addEventListener('play',()=>{v.currentTime=0},{once:true})))</script>
 
+**Code, carte électronique et fichiers 3D du robot : [github.com/abourdim/quadruped-robot](https://github.com/abourdim/quadruped-robot)**
+
 Le robot n'a pas encore été construit : ses **premiers pas sont à venir**, et tu fais partie des premiers testeurs. Tout le contenu existe en français, en anglais et en arabe ; chaque document a sa version `.md` et `.html`.
 
 ## Documents
