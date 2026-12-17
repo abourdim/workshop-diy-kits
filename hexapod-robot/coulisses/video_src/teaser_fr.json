@@ -1,0 +1,46 @@
+{
+ "name": "teaser_fr",
+ "lang": "fr",
+ "project": "Robot hexapode",
+ "shots": [
+  {
+   "image": "img/robot_3q.png",
+   "motion": "zoom",
+   "title": "Six pattes,",
+   "highlight": "six moteurs."
+  },
+  {
+   "image": "img/carte.png",
+   "motion": "pan",
+   "title": "Sa carte :",
+   "highlight": "conçue.",
+   "caption": "ESP32‑C3 · 6 sorties servo · LiPo 2S"
+  },
+  {
+   "image": "img/robot_face.png",
+   "motion": "zoom",
+   "title": "Il penche pour",
+   "highlight": "lever ses pattes.",
+   "caption": "20° au milieu = 12 mm de levée"
+  },
+  {
+   "image": "img/telephone.png",
+   "motion": "rise",
+   "title": "Tu le pilotes",
+   "highlight": "depuis ton téléphone.",
+   "title_size": 84
+  }
+ ],
+ "end": {
+  "title": "Premiers pas,",
+  "highlight": "bientôt.",
+  "caption": "github.com/abourdim/hexapod-robot"
+ },
+ "voice": [
+  "Six pattes, et seulement six moteurs.",
+  "Sa carte électronique est conçue.",
+  "Il penche pour lever ses pattes.",
+  "Et tu le pilotes depuis ton téléphone.",
+  "Premiers pas, bientôt."
+ ]
+}

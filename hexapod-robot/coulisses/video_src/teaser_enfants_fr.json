@@ -1,0 +1,47 @@
+{
+ "name": "teaser_enfants_fr",
+ "lang": "fr",
+ "project": "Robot hexapode",
+ "shots": [
+  {
+   "image": "img/robot_pas.png",
+   "motion": "zoom",
+   "title": "Tu as 12 ans ?",
+   "highlight": "Construis ton robot !",
+   "caption": "6 pattes, comme un insecte"
+  },
+  {
+   "image": "img/carte.png",
+   "motion": "pan",
+   "title": "Un vrai",
+   "highlight": "cerveau électronique.",
+   "caption": "La carte que tu vas brancher toi‑même"
+  },
+  {
+   "image": "img/robot_eclate.png",
+   "motion": "spin",
+   "title": "Tu l'assembles",
+   "highlight": "pièce par pièce.",
+   "caption": "6 pattes · 6 moteurs · 1 batterie"
+  },
+  {
+   "image": "img/telephone.png",
+   "motion": "rise",
+   "title": "Puis tu le pilotes",
+   "highlight": "avec un téléphone !",
+   "title_size": 84
+  }
+ ],
+ "end": {
+  "title": "Atelier robot,",
+  "highlight": "dès 12 ans.",
+  "caption": "Une journée pour construire, coder et tester"
+ },
+ "voice": [
+  "Tu as douze ans ? Construis un robot à six pattes !",
+  "Avec un vrai cerveau électronique.",
+  "Tu l'assembles pièce par pièce…",
+  "…puis tu le pilotes avec un téléphone !",
+  "Atelier robot, dès douze ans."
+ ]
+}

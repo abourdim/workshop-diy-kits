@@ -1,0 +1,45 @@
+{
+ "name": "teaser_ar",
+ "lang": "ar",
+ "project": "روبوت سداسي الأرجل",
+ "shots": [
+  {
+   "image": "img/robot_3q.png",
+   "motion": "zoom",
+   "title": "ست أرجل،",
+   "highlight": "ستة محركات."
+  },
+  {
+   "image": "img/carte.png",
+   "motion": "pan",
+   "title": "لوحته:",
+   "highlight": "مُصمَّمة.",
+   "caption": "دماغ ESP32‑C3 · 6 مخارج سيرفو · بطارية LiPo 2S"
+  },
+  {
+   "image": "img/robot_face.png",
+   "motion": "zoom",
+   "title": "يميل ليرفع",
+   "highlight": "أرجله.",
+   "caption": "20° في الوسط = 12 مم من الارتفاع"
+  },
+  {
+   "image": "img/telephone.png",
+   "motion": "rise",
+   "title": "تقوده",
+   "highlight": "من هاتفك."
+  }
+ ],
+ "end": {
+  "title": "الخطوات الأولى،",
+  "highlight": "قريبًا.",
+  "caption": "github.com/abourdim/hexapod-robot"
+ },
+ "voice": [
+  "ست أرجل، وستة محركات فقط.",
+  "لوحته الإلكترونية مصممة.",
+  "يميل ليرفع أرجله.",
+  "وتقوده من هاتفك.",
+  "الخطوات الأولى، قريبًا."
+ ]
+}

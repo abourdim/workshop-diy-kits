@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Phone mock-up of the hexapod's real Wi-Fi control page (firmware/hexapod/hexapod.ino), used as a still in the videos.
+     Render with a transparent background: node stills.mjs capture_phone.html <out> 1 1 0 -->
+<link href="../../robot_3d/lib/fonts.css" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;border-radius:70px;background:#111;padding:22px;box-shadow:inset 0 0 0 3px #333}
+.scr{border-radius:52px;background:#f3f1ec;padding:70px 34px 40px;font-family:system-ui,"Hanken Grotesk",sans-serif;color:#1b1b1b;position:relative}
+.notch{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:150px;height:30px;border-radius:20px;background:#111}
+.url{font-size:20px;color:#555;background:#e4e1d9;border-radius:14px;padding:10px 16px;margin-bottom:22px}
+h1{font-size:40px;margin:0 0 6px}
+.st{font-size:19px;color:#444;margin-bottom:18px;line-height:1.35}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+button{font:inherit;font-size:34px;padding:26px 0;border-radius:22px;border:2px solid #1b1b1b;background:#fff}
+button.go{background:#ffd400;border-color:#ffd400}
+button.stop{background:#1b1b1b;color:#fff;font-size:26px}
+button.on{outline:5px solid #1b1b1b;outline-offset:-2px}
+.row{display:flex;gap:14px;align-items:center;margin:16px 0;font-size:24px}
+.row>*{flex:1}
+.row button{font-size:22px;padding:18px 0}
+input[type=range]{accent-color:#1b1b1b;height:30px}
+</style></head><body>
+<div class="phone"><div class="scr"><div class="notch"></div>
+<div class="url">🔒 192.168.4.1</div>
+<h1>Hexapod</h1>
+<div class="st">Battery 7.92 V | servos on | walking | direction normal</div>
+<div class="pad"><span></span><button class="go on">&#9650;</button><span></span>
+<button class="go">&#10226;</button><button class="stop">STOP</button><button class="go">&#10227;</button>
+<span></span><button class="go">&#9660;</button><span></span></div>
+<div class="row"><span>Speed</span><input type="range" min="0" max="100" value="70"></div>
+<div class="row"><button>Servos on</button><button>Servos off</button></div>
+</div></div>
+<script>window.renderFrame = () => true; window.ready = Promise.resolve(true);</script>
+</body></html>

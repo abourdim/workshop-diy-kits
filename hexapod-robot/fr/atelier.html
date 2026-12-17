@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="handmade">  <!-- interactive page: tools/md2html.py must not overwrite it -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot hexapode — carnet de missions · workshop-diy.org</title>
+<link href="../robot_3d/lib/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#ececec;--ink:#17181a;--soft:#5b5b5b;--line:#dcdcdc;--card:#ffffff;--panel:#f4f4f4;
+  --acc:#ffd400;--blue:#2f62d6;--frame:#2b2c2f;--green:#1f9d55;--red:#e0483e;--pcb:#2e4a2f;
+  --r:22px;--shadow:0 2px 0 #0000000d,0 10px 30px #0000000f
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;letter-spacing:-.01em;margin:0}
+p{margin:0 0 12px;max-width:66ch}
+button,input,select{font:inherit}
+button{cursor:pointer}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:3px}
+
+/* brand */
+.brand{display:flex;align-items:center;gap:18px;padding:14px max(4vw,16px)}
+.brand svg{height:58px;width:auto;flex:none;color:var(--ink)}
+.brand .sep{width:2px;align-self:stretch;background:var(--line)}
+.brand .pt{font-weight:700;font-size:21px;line-height:1.1}
+.brand .pb{font-size:14px;color:var(--soft)}
+.brand .pb a{font-weight:700;text-decoration:none;border-bottom:3px solid var(--acc)}
+footer.brand{border-top:1px solid var(--line);margin-top:40px}
+
+/* mission nav */
+nav.missions{position:sticky;top:0;z-index:20;background:#ececece8;backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav.missions ol{list-style:none;margin:0 auto;padding:8px max(4vw,12px);display:flex;gap:8px;overflow-x:auto;max-width:1200px;scrollbar-width:none}
+nav.missions li{flex:none}
+nav.missions a{display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:600;font-size:15px}
+nav.missions a .b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel);font-size:16px;filter:grayscale(1);opacity:.55}
+nav.missions a.done{border-color:var(--acc)}
+nav.missions a.done .b{background:var(--acc);filter:none;opacity:1}
+nav.missions .score{margin-left:auto;align-self:center;white-space:nowrap;font-weight:700;font-size:15px;padding-left:8px}
+
+main{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+section.mission{padding:56px 0 8px;scroll-margin-top:64px}
+.mhead{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.mhead .num{flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:24px;background:var(--acc);font-size:36px;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.mhead small{display:block;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.mhead h2{font-size:clamp(30px,4.5vw,46px)}
+.goal{font-size:20px;color:var(--soft);margin:-6px 0 22px}
+.grid{display:grid;gap:20px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h3{font-size:23px;margin-bottom:10px}
+.card.wide{grid-column:1/-1}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--panel);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.know{background:#fff6c2;border:2px dashed #e5c200}
+.know::before{content:"💡 Le savais-tu ?";display:block;font-weight:800;margin-bottom:6px}
+.adult{background:#e9f0ff;border-left:6px solid var(--blue)}
+.adult::before{content:"👤 Avec un adulte";display:block;font-weight:800;margin-bottom:4px;color:var(--blue)}
+.stage{background:var(--panel);border-radius:16px;overflow:hidden;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700}
+.btn.y{background:var(--acc);border-color:var(--acc)}
+.btn.k{background:var(--ink);color:#fff}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+label.rng{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;font-weight:600}
+input[type=range]{accent-color:var(--ink);height:28px;width:100%}
+.val{font-variant-numeric:tabular-nums;font-weight:800;min-width:4.5em;text-align:right}
+.msg{min-height:1.6em;font-weight:700}
+.msg.ok{color:var(--green)}.msg.no{color:var(--red)}
+.done-btn{display:flex;justify-content:center;margin:26px 0 6px}
+.done-btn .btn{font-size:20px;min-height:58px;padding:0 30px}
+.done-btn .btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:40px 0 10px}
+.hero .kicker{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;margin-bottom:16px}
+.hero h1{font-size:clamp(40px,6.5vw,76px)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--acc) 58%)}
+.hero p.lead{font-size:21px;margin-top:18px}
+.secret{margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;max-width:60ch}
+.secret b{color:var(--acc)}
+.hero .stage{background:linear-gradient(#fff,#f4f4f4)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+
+/* id card */
+dl.id{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+dl.id dt{font-weight:700}
+dl.id dd{margin:0;color:var(--soft)}
+
+/* anatomy info */
+.info{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--panel);min-height:84px}
+.info b{display:block;font-size:19px}
+.hot{cursor:pointer}
+.hot:hover>*,.hot.on>*{filter:brightness(1.15) drop-shadow(0 0 6px #ffd400)}
+
+/* rules */
+.rules{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.rule{border-radius:18px;padding:16px;background:var(--panel);font-weight:600}
+.rule .ic{font-size:34px;display:block;margin-bottom:6px}
+
+/* quiz */
+.quiz .q{margin:14px 0 6px;font-weight:700}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .opts button{min-height:46px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600;text-align:left}
+.quiz .opts button.good{background:#dff5e7;border-color:var(--green)}
+.quiz .opts button.bad{background:#fde3e1;border-color:var(--red);animation:shake .35s}
+.quiz .why{font-size:16px;color:var(--soft);margin-top:6px;min-height:1.4em}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* steps */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:14px;border-radius:16px;background:var(--panel)}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800}
+ol.steps li.ok{background:#dff5e7}
+ol.steps li.ok::before{content:"✓";background:var(--green)}
+ol.steps input{width:28px;height:28px;accent-color:var(--green)}
+ol.steps .who{font-size:14px;font-weight:700;color:var(--blue)}
+
+/* leds */
+.leds{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.led{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--panel)}
+.led i{flex:none;width:26px;height:26px;border-radius:50%;background:#3b82f6;box-shadow:0 0 14px #3b82f6;animation:blink var(--p) steps(1) infinite}
+@keyframes blink{50%{opacity:.12;box-shadow:none}}
+
+/* phone sim */
+.phone{width:min(100%,300px);margin:0 auto;border-radius:38px;background:#111;padding:12px;box-shadow:var(--shadow)}
+.phone .scr{border-radius:28px;background:#f3f1ec;padding:22px 16px 18px;font-family:system-ui,sans-serif;color:#1b1b1b}
+.phone h4{margin:0 0 2px;font-size:20px}
+.phone .st{font-size:13px;color:#666;margin-bottom:10px;min-height:1.3em}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{min-height:54px;font-size:20px;border-radius:14px;border:1px solid #1b1b1b;background:#fff}
+.pad button.go{background:#ffd400;border-color:#ffd400}
+.pad button.stop{background:#1b1b1b;color:#fff;font-size:15px}
+.phone .row{display:flex;gap:8px;margin-top:8px}
+.phone .row button{flex:1;min-height:44px;border-radius:12px;border:1px solid #1b1b1b;background:#fff;font-size:14px}
+
+/* trot legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-weight:600;font-size:15px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;background:var(--c)}
+
+/* badges + diploma */
+.badges{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.badge{text-align:center;padding:16px 10px;border-radius:20px;background:var(--panel);font-weight:700;font-size:15px}
+.badge .medal{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 8px;border-radius:50%;background:#ddd;font-size:38px;filter:grayscale(1);opacity:.45;border:5px solid #fff;box-shadow:var(--shadow)}
+.badge.got .medal{background:var(--acc);filter:none;opacity:1;animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.2) rotate(8deg)}}
+#cert{border:10px solid var(--ink);border-radius:24px;padding:34px;text-align:center;background:#fff;position:relative;overflow:hidden}
+#cert::before{content:"";position:absolute;inset:10px;border:3px dashed var(--acc);border-radius:14px;pointer-events:none}
+#cert svg.logo{height:90px;width:auto;color:var(--ink)}
+#cert h3{font-size:40px;margin:14px 0 4px}
+#cert .who{font-size:34px;font-weight:800;border-bottom:4px solid var(--acc);display:inline-block;min-width:60%;padding:4px 10px;margin:10px 0}
+#cert .medals{font-size:30px;letter-spacing:6px;margin:8px 0}
+#cert .pb{color:var(--soft);font-size:15px;margin-top:12px}
+
+/* misc */
+.chain .node rect{rx:16}
+.pulse{fill:var(--acc)}
+table.log{width:100%;border-collapse:collapse}
+table.log th,table.log td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.log input{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.detective{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.detective details{background:var(--panel);border-radius:16px;padding:14px 16px}
+.detective summary{cursor:pointer;font-weight:700;list-style:none}
+.detective summary::before{content:"🔎 ";}
+.detective details[open]{background:#fff6c2}
+.detective p{margin:8px 0 0;font-size:16px}
+iframe.v3d{width:100%;height:560px;border:0;border-radius:16px;background:#ecebe7;display:block}
+.timeline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:700}
+.timeline span{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.timeline .sun{border-color:var(--acc)}
+.timeline i{font-style:normal;color:var(--soft)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  nav.missions,.ctrl,.done-btn,iframe,canvas{display:none!important}
+  body.print-cert>*:not(main),body.print-cert main>*:not(#m7),body.print-cert #m7>*:not(.cert-wrap){display:none!important}
+  body.print-cert .cert-wrap>*:not(#cert){display:none!important}
+  .card{box-shadow:none}
+}
+
+.langs{margin-inline-start:auto;display:flex;gap:4px;flex:none;direction:ltr}
+.langs a{text-decoration:none;font:700 14px/1 "Hanken Grotesk",system-ui,sans-serif;padding:8px 11px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.langs a[aria-current]{background:var(--acc);border-color:var(--acc)}
+.langs a:lang(ar){font-family:"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif}
+@media print{.langs{display:none}}
+@media (max-width:600px){header.brand{flex-wrap:wrap}.langs{flex-basis:100%;margin-inline-start:0;justify-content:flex-end}}
+</style>
+</head>
+<body>
+
+<header class="brand" id="top">
+  <span data-logo></span><div class="sep"></div>
+  <div><div class="pt">Robot hexapode</div><div class="pb">powered by <a href="https://workshop-diy.org">workshop-diy.org</a></div></div>
+<nav class="langs" aria-label="Langue · Language · اللغة"><a href="../fr/atelier.html" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="../en/atelier-en.html" hreflang="en" lang="en">EN</a><a href="../ar/atelier-ar.html" hreflang="ar" lang="ar">عربي</a></nav>
+</header>
+
+<nav class="missions" aria-label="Missions">
+  <ol id="nav"></ol>
+</nav>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div>
+    <span class="kicker">Atelier · une journée · dès 12 ans</span>
+    <h1>Mission&nbsp;: faire marcher <em>six pattes</em>… avec six moteurs&nbsp;!</h1>
+    <p class="lead">Aujourd'hui, ton équipe devient un vrai bureau d'études robotique. Vous allez construire un robot hexapode, lui donner un cerveau, le régler et tenter ses tout premiers pas.</p>
+    <p class="secret">🧪 <b>Secret d'ingénieur :</b> ce robot est tout neuf. Personne ne l'a encore fait marcher en vrai. Tu fais partie des premiers testeurs&nbsp;!</p>
+    <div class="timeline" style="margin-top:18px" aria-label="La journée">
+      <span class="sun">☀️ Matin</span><i>→</i><span>👋 1</span><span>🦗 2</span><span>🔧 3</span><i>→ 🍽️ →</i><span class="sun">🌤️ Après-midi</span><i>→</i><span>🔌 4</span><span>🧠 5</span><span>👣 6</span><span>🏅 7</span>
+    </div>
+  </div>
+  <div class="stage" aria-label="Animation : le robot vu de derrière qui se balance">
+    <svg id="heroBot" viewBox="0 0 420 300" role="img" aria-label="Robot hexapode vu de derrière : il penche d'un côté puis de l'autre pour lever ses pattes"></svg>
+  </div>
+</section>
+
+<!-- ================= MISSION 1 ================= -->
+<section class="mission" id="m1">
+  <div class="mhead"><div class="num">👋</div><div><small>Mission 1</small><h2>Rencontre ton robot</h2></div></div>
+  <p class="goal">Découvre ton robot, ses pièces et les règles de sécurité.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Le robot en 3D</span>
+      <h3>Fais-le tourner, ouvre-le, regarde-le marcher</h3>
+      <p>Glisse avec le doigt ou la souris pour tourner autour. Le bouton <b>Vue éclatée</b> sépare les étages du robot, <b>Marcher</b> lance ou arrête sa marche.</p>
+      <iframe class="v3d" src="../robot_3d/index.html#embed" title="Robot hexapode en 3D" loading="lazy"></iframe>
+    </div>
+    <div class="card">
+      <span class="tag">Carte d'identité</span>
+      <h3>Robot hexapode</h3>
+      <dl class="id">
+        <dt>Nom</dt><dd>« hexa » = six, « pode » = pied</dd>
+        <dt>Pattes</dt><dd>6 : 4 de coin qui balancent, 2 du milieu qui appuient</dd>
+        <dt>Muscles</dt><dd>6 servomoteurs SG90, un seul par patte</dd>
+        <dt>Cerveau</dt><dd>ESP32‑C3 Super Mini, qui commande lui-même les 6 moteurs</dd>
+        <dt>Énergie</dt><dd>une batterie LiPo 2S (7,4 V), chargée par un adulte</dd>
+        <dt>Corps</dt><dd>deux plaques de 16,4 cm × 9,6 cm</dd>
+        <dt>Pas</dt><dd>le pied se lève d'environ 1,2 cm et avance d'environ 3 cm</dd>
+        <dt>Poids</dt><dd>210 à 230 g, à peu près comme un smartphone</dd>
+        <dt>Télécommande</dt><dd>un téléphone, par Wi‑Fi</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <span class="tag">Schéma</span>
+      <h3>Touche une pièce pour savoir à quoi elle sert</h3>
+      <div class="stage"><svg id="anatomy" viewBox="0 0 360 420" role="img" aria-label="Le robot vu du dessus, pièces cliquables"></svg></div>
+      <div class="info" id="anaInfo" aria-live="polite"><b>👆 Choisis une pièce</b>Le robot est vu du dessus, l'avant est en haut.</div>
+    </div>
+    <div class="card wide">
+      <span class="tag">Sécurité</span>
+      <h3>Les règles d'or de l'atelier</h3>
+      <div class="rules">
+        <div class="rule"><span class="ic">🔋</span>La batterie reste <b>débranchée</b> tant qu'un adulte n'a pas vérifié ton câblage.</div>
+        <div class="rule"><span class="ic">🚫</span>Jamais de choc, de pli ni de trou dans la batterie. Si elle gonfle, on la donne à un adulte. C'est un adulte qui la charge.</div>
+        <div class="rule"><span class="ic">🖐️</span>Doigts hors des pattes quand les moteurs sont allumés : elles peuvent bouger d'un coup.</div>
+        <div class="rule"><span class="ic">🛑</span>Si le robot s'arrête tout seul, c'est qu'il a faim : un adulte doit recharger la batterie.</div>
+      </div>
+      <div class="quiz" data-quiz="safety"></div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="1">🏅 Mission 1 accomplie&nbsp;!</button></div>
+</section>
+
+<!-- ================= MISSION 2 ================= -->
+<section class="mission" id="m2">
+  <div class="mhead"><div class="num">🦗</div><div><small>Mission 2</small><h2>Le secret de la marche</h2></div></div>
+  <p class="goal">Comprends comment un robot avec un seul moteur par patte arrive quand même à marcher.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Labo 1 · Le servomoteur</span>
+      <h3>Un moteur qui obéit à un message</h3>
+      <p>Le cerveau envoie au servo une petite impulsion électrique, <b>50 fois par seconde</b>. Plus l'impulsion est longue, plus le bras tourne.</p>
+      <div class="stage"><svg id="servo" viewBox="0 0 360 250" role="img" aria-label="Servo et son impulsion"></svg></div>
+      <div class="ctrl"><label class="rng">Impulsion <input id="us" type="range" min="500" max="2500" step="10" value="1500"><span class="val" id="usV">1500 µs</span></label></div>
+      <p class="msg" id="servoMsg"></p>
+    </div>
+    <div class="card">
+      <span class="tag">Labo 2 · La bascule</span>
+      <h3>Fais décoller les pieds de gauche</h3>
+      <p>Une patte avec un seul moteur peut balancer, mais pas se lever. L'astuce&nbsp;: <b>pencher tout le robot</b>. Fais appuyer la patte du milieu gauche et regarde les pieds de coin gauches. Objectif&nbsp;: au moins <b>10 mm</b>.</p>
+      <div class="stage"><svg id="tilt" viewBox="0 0 360 260" role="img" aria-label="Le robot vu de derrière qui penche"></svg></div>
+      <div class="ctrl">
+        <label class="rng">Patte du milieu <input id="mid" type="range" min="0" max="30" value="0"><span class="val" id="midV"></span></label>
+      </div>
+      <p class="msg" id="tiltMsg" aria-live="polite"></p>
+    </div>
+    <div class="card wide">
+      <span class="tag">Labo 3 · La marche en 4 temps</span>
+      <h3>Qui est en l'air, qui pousse&nbsp;?</h3>
+      <div class="grid" style="gap:16px">
+        <div>
+          <div class="stage"><svg id="gait" viewBox="0 0 360 400" role="img" aria-label="La marche du robot vue du dessus"></svg></div>
+          <div class="legend"><span style="--c:#ffd400">patte en l'air</span><span style="--c:#2b2c2f">pied au sol</span><span style="--c:#e0483e">patte du milieu qui appuie</span></div>
+        </div>
+        <div>
+          <p id="gaitStep" style="font-size:20px;font-weight:700;min-height:3.2em"></p>
+          <p>Quand la patte du milieu gauche appuie, le côté gauche se lève&nbsp;: les coins gauches avancent <b>en l'air</b> pendant que les coins droits poussent <b>au sol</b>. Puis on échange. Un cycle complet dure environ <b>2 secondes</b>.</p>
+          <div class="ctrl"><label class="rng">Vitesse <input id="gaitSpd" type="range" min="0.1" max="1.5" step="0.05" value="0.5"><span class="val" id="gaitSpdV"></span></label>
+            <button class="btn" id="gaitPause">⏸ Pause</button><button class="btn" id="gaitStepBtn">Temps suivant ⏭</button></div>
+          <div class="quiz" data-quiz="gait"></div>
+          <div class="card know" style="margin-top:14px;box-shadow:none">Quand un côté est en l'air, le robot tient sur <b>3 pieds</b>&nbsp;: les deux coins d'un côté et le milieu de l'autre. Les fourmis et les scarabées marchent aussi sur ce <b>trépied</b>. Trois pieds au sol, c'est stable comme un tabouret.</div>
+          <div class="card" style="margin-top:14px;box-shadow:none;background:var(--panel)"><b>🤸 À toi&nbsp;!</b> Debout, pieds écartés, penche-toi sur ta jambe droite&nbsp;: ton pied gauche devient léger et tu peux l'avancer sans frotter. Puis penche-toi à gauche. C'est exactement ce que fait le robot&nbsp;!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="2">🏅 Mission 2 accomplie&nbsp;!</button></div>
+</section>
+
+<!-- ================= MISSION 3 ================= -->
+<section class="mission" id="m3">
+  <div class="mhead"><div class="num">🔧</div><div><small>Mission 3</small><h2>Bâtisseur</h2></div></div>
+  <p class="goal">Assemble le corps et les 6 moteurs. Les pattes et les palonniers (les petits bras blancs) restent dans leur sachet&nbsp;: on les posera à la mission 5.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Les étages</span>
+      <h3>Comment le corps tient ensemble</h3>
+      <p>Les servos de coin passent dans la plaque du bas, les servos du milieu se vissent dessous. Six colonnes tiennent la plaque du haut, la batterie se cache entre les deux, et la carte se pose tout en haut.</p>
+      <div class="stage"><svg id="sandwich" viewBox="0 0 360 320" role="img" aria-label="Les étages du robot"></svg></div>
+      <div class="ctrl"><button class="btn y" id="sandBtn">Assembler</button></div>
+    </div>
+    <div class="card">
+      <span class="tag">Étapes</span>
+      <h3>Coche chaque étape quand elle est finie</h3>
+      <ol class="steps" data-steps="build">
+        <li><div>Glisse chaque <b>servo de coin</b> dans son trou de la plaque du bas, <b>par en dessous</b>. Les oreilles se posent sous la plaque, l'axe regarde <b>vers le bas</b>. Visse-le avec les 2 vis de son sachet.</div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Glisse chaque <b>servo du milieu</b> dans son support, axe vers le centre du robot. Puis visse le support <b>sous</b> la plaque du bas (4 vis M3 × 6 par le dessus).<div class="who">👤 Un adulte vérifie le sens avant que tu visses le support.</div></div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Pose la <b>batterie</b> sur la plaque du bas, entre les servos, et serre la sangle velcro. <b>Ne la branche pas&nbsp;!</b></div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Visse les <b>6 colonnes</b> M3 × 20 sur la plaque du bas, puis la <b>plaque du haut</b> dessus.</div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Visse les 4 petites colonnes M3 × 10 sur la plaque du haut, puis la <b>carte</b> dessus, prise USB‑C vers l'avant.<div class="who">👤 Le cerveau (Super Mini) est déjà en place et marqué par un adulte.</div></div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Fais monter les câbles des 6 servos jusqu'à la carte, sans les coincer.</div><input type="checkbox" aria-label="Fait"></li>
+      </ol>
+      <p class="msg" id="buildMsg"></p>
+    </div>
+    <div class="card know">Une vis perdue, c'est une patte qui boite&nbsp;! Range toutes les vis dans le petit bac de ton équipe.</div>
+    <div class="card"><b>🔄 Rôles qui tournent</b><p style="margin-top:6px">À chaque étape, changez : un <b>lecteur</b> lit l'étape à voix haute, un <b>monteur</b> visse, et tout le monde <b>contrôle</b> avant de cocher.</p></div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="3">🏅 Mission 3 accomplie&nbsp;!</button></div>
+</section>
+
+<!-- ================= MISSION 4 ================= -->
+<section class="mission" id="m4">
+  <div class="mhead"><div class="num">🔌</div><div><small>Mission 4</small><h2>Électricien</h2></div></div>
+  <p class="goal">Branche chaque moteur sur la bonne prise. Le cerveau doit savoir quel moteur commande quelle patte&nbsp;!</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Le chemin d'un ordre et du courant</span>
+      <h3>Du téléphone jusqu'aux pattes</h3>
+      <div class="stage"><svg id="chain" viewBox="0 0 900 330" role="img" aria-label="Chemin des ordres : téléphone, Wi-Fi, cerveau, 6 servos. Chemin du courant : batterie, convertisseurs 5,9 V et 3,3 V"></svg></div>
+      <p style="margin-top:12px">Pas de chef d'orchestre sur ce robot&nbsp;: l'ESP32‑C3 a <b>exactement 6 sorties</b> pour piloter des moteurs. Une par patte, pile ce qu'il faut&nbsp;!</p>
+    </div>
+    <div class="card">
+      <span class="tag">Plan de câblage</span>
+      <h3>Touche une prise S1 à S6</h3>
+      <div class="stage"><svg id="wiring" viewBox="0 0 420 440" role="img" aria-label="Plan de câblage des 6 servos"></svg></div>
+      <p class="msg" id="wireInfo" aria-live="polite">👆 Touche une prise pour voir son moteur.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Jeu</span>
+      <h3>Trouve la bonne prise</h3>
+      <p id="wq" style="font-size:22px;font-weight:700;min-height:2.6em"></p>
+      <div class="ctrl" id="wqBtns" style="display:grid;grid-template-columns:repeat(3,1fr)"></div>
+      <p class="msg" id="wqMsg" aria-live="polite"></p>
+      <p><b>Score :</b> <span id="wqScore">0</span> / 5</p>
+      <div class="card" style="box-shadow:none;background:var(--panel);margin-top:12px">
+        <b>🎨 Le code des couleurs</b>
+        <p style="margin:6px 0 0">Chaque prise a 3 broches : <b>–</b>, <b>+</b> et <b>S</b>. Le fil <b style="color:#7a4a1e">marron</b> va sur <b>–</b>, le <b style="color:#d62828">rouge</b> sur <b>+</b>, l'<b style="color:#f08c00">orange</b> sur <b>S</b> (le signal). Le <b>–</b> est du côté du bord de la carte&nbsp;: le fil marron regarde vers l'extérieur. Suis les lettres imprimées sur la carte.</p>
+      </div>
+      <div class="card adult" style="box-shadow:none;margin-top:12px">Un adulte vérifie les 6 prises, le sens des fils et le cerveau avant de brancher la batterie.</div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="4">🏅 Mission 4 accomplie&nbsp;!</button></div>
+</section>
+
+<!-- ================= MISSION 5 ================= -->
+<section class="mission" id="m5">
+  <div class="mhead"><div class="num">🧠</div><div><small>Mission 5</small><h2>Cerveau</h2></div></div>
+  <p class="goal">Installe le programme, connecte ton téléphone, pose les pattes et apprends au robot sa position de repos.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Connexion</span>
+      <h3>Parle à ton robot</h3>
+      <ol class="steps" data-steps="brain">
+        <li><div>Avec l'animateur, branche le robot à l'ordinateur en USB‑C et clique sur <b>Téléverser</b>.</div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Sur le téléphone, rejoins le Wi‑Fi <b>Hexapod‑XXXX</b> écrit sur l'étiquette de ton robot (le mot de passe est sur l'étiquette).</div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Ouvre la page <b>http://192.168.4.1</b> : c'est la télécommande&nbsp;!</div><input type="checkbox" aria-label="Fait"></li>
+      </ol>
+      <h3 style="margin-top:20px">Ce que la lumière bleue te dit</h3>
+      <div class="leds">
+        <div class="led"><i style="--p:3s"></i>Lente : debout, prêt</div>
+        <div class="led"><i style="--p:.8s"></i>Rapide : il marche</div>
+        <div class="led"><i style="--p:.3s"></i>Très rapide : batterie faible, moteurs coupés → appelle un adulte</div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Simulateur</span>
+      <h3>Règle la patte comme un pro</h3>
+      <p>Chaque moteur est un peu différent. Le <b>réglage fin</b> (« Trim ») corrige ça. Bouge le curseur jusqu'à ce que la patte jaune recouvre la patte fantôme, puis sauvegarde.</p>
+      <div class="stage"><svg id="calib" viewBox="0 0 360 260" role="img" aria-label="Simulateur de calibration"></svg></div>
+      <div class="ctrl"><label class="rng">Trim <input id="trim" type="range" min="-30" max="30" step="0.5" value="0"><span class="val" id="trimV">0</span></label>
+        <button class="btn k" id="saveTrim">Save trims</button><button class="btn" id="newLeg">Autre patte</button></div>
+      <p class="msg" id="calibMsg" aria-live="polite"></p>
+    </div>
+    <div class="card wide">
+      <span class="tag">La position de repos</span>
+      <h3>Pose les pattes dans cette position</h3>
+      <div class="grid" style="gap:16px">
+        <div class="stage"><svg id="pose" viewBox="0 0 360 362" role="img" aria-label="Position de repos : pattes de coin à 40 degrés, pieds du milieu à la hauteur des coins"></svg></div>
+        <ol class="steps" data-steps="calib">
+          <li><div>Appuie sur <b>Centre all</b> : tous les moteurs vont au milieu.</div><input type="checkbox" aria-label="Fait"></li>
+          <li><div>Pose les pattes : chaque <b>patte de coin à 40°</b> de la ligne « tout droit sur le côté » (avant vers l'avant, arrière vers l'arrière), et les <b>pieds du milieu à la même hauteur</b> que les pieds des coins.<div class="who">👤 Un adulte vérifie avant que tu visses.</div></div><input type="checkbox" aria-label="Fait"></li>
+          <li><div>Choisis un moteur et appuie sur <b>Test</b> : une patte de coin part <b>vers l'avant</b>, une patte du milieu <b>appuie vers le bas</b>. Si ça part à l'envers : <b>Flip direction</b>, <b>une seule fois</b>.</div><input type="checkbox" aria-label="Fait"></li>
+          <li><div>Règle le <b>Trim</b> de chaque moteur, puis <b>Save trims</b>. Le robot s'en souviendra même éteint.</div><input type="checkbox" aria-label="Fait"></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="5">🏅 Mission 5 accomplie&nbsp;!</button></div>
+</section>
+
+<!-- ================= MISSION 6 ================= -->
+<section class="mission" id="m6">
+  <div class="mhead"><div class="num">👣</div><div><small>Mission 6</small><h2>Premiers pas</h2></div></div>
+  <p class="goal">Entraîne-toi sur le robot virtuel, puis tente les premiers pas du vrai robot et note tout ce que tu observes.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Entraînement</span>
+      <h3>Amène le robot jusqu'au drapeau 🏁</h3>
+      <p>Utilise la télécommande. Évite les cartons&nbsp;! Astuce : ▼ fait reculer sans tourner. Défi expert : le record est de <b>14 commandes</b>.</p>
+      <div class="stage"><svg id="game" viewBox="0 0 490 350" role="img" aria-label="Jeu : pilote le robot jusqu'au drapeau"></svg></div>
+      <p class="msg" id="gameMsg" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <div class="phone"><div class="scr">
+        <h4>Hexapod</h4><div class="st" id="gSt">standing · 7.9 V</div>
+        <div class="pad">
+          <span></span><button class="go" data-g="f" aria-label="Avancer">▲</button><span></span>
+          <button class="go" data-g="l" aria-label="Tourner à gauche">⟲</button><button class="stop" data-g="s">STOP</button><button class="go" data-g="r" aria-label="Tourner à droite">⟳</button>
+          <span></span><button class="go" data-g="b" aria-label="Reculer">▼</button><span></span>
+        </div>
+        <div class="row"><button data-g="reset">Recommencer</button></div>
+      </div></div>
+      <p style="margin-top:12px;font-size:16px;color:var(--soft)">C'est la même télécommande que sur le vrai robot. Sur le vrai, le curseur <b>Speed</b> règle la vitesse des pas.</p>
+    </div>
+    <div class="card wide">
+      <span class="tag">Carnet d'essais</span>
+      <h3>Un robot qui tombe ou qui tourne en rond, ce n'est pas un échec&nbsp;: c'est une information&nbsp;!</h3>
+      <p>Pose le robot au sol, appuie sur <b>Servos on</b>, puis essaie les flèches. À chaque essai, note ce que tu as changé et ce que tu as vu : il avance&nbsp;? il tourne&nbsp;? les pieds des coins décollent&nbsp;? une patte frotte&nbsp;?</p>
+      <table class="log"><thead><tr><th>Essai</th><th>Ce que j'ai changé</th><th>Ce que j'ai vu</th></tr></thead><tbody id="logBody"></tbody></table>
+    </div>
+    <div class="card wide">
+      <span class="tag">Enquête</span>
+      <h3>Ton robot fait quelque chose de bizarre&nbsp;? Mène l'enquête</h3>
+      <div class="detective">
+        <details><summary>Un moteur tremble ou grésille</summary><p>Il force contre quelque chose. Vérifie que la patte ne frotte pas et que le palonnier est bien posé. Puis refais son Trim.</p></details>
+        <details><summary>Les pieds des coins frottent au sol</summary><p>Les pieds du milieu sont trop hauts&nbsp;: le robot ne penche pas assez. Refais le Trim des deux pattes du milieu, ou appelle un adulte.</p></details>
+        <details><summary>Il tourne au lieu d'aller tout droit</summary><p>Refais les Trims des pattes de coin, puis essaie un autre sol (tapis, carton).</p></details>
+        <details><summary>Les pieds du milieu glissent un peu</summary><p>C'est normal&nbsp;: ils glissent à chaque pas, c'est prévu. Note-le quand même dans ton carnet&nbsp;!</p></details>
+        <details><summary>Une seule patte part à l'envers</summary><p>Son moteur est monté dans le mauvais sens. Appelle un adulte pour revoir le montage.</p></details>
+        <details><summary>Le téléphone ne trouve pas le Wi‑Fi</summary><p>La batterie est-elle branchée&nbsp;? La lumière bleue clignote-t-elle&nbsp;? Vérifie le nom sur l'étiquette de ton robot, et rapproche-toi.</p></details>
+        <details><summary>La lumière bleue clignote très vite</summary><p>Batterie faible&nbsp;: le robot a coupé ses moteurs pour la protéger. Appelle un adulte pour la recharger.</p></details>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="6">🏅 Mission 6 accomplie&nbsp;!</button></div>
+</section>
+
+<!-- ================= MISSION 7 ================= -->
+<section class="mission" id="m7">
+  <div class="mhead"><div class="num">🏅</div><div><small>Mission 7</small><h2>Ingénieur</h2></div></div>
+  <p class="goal">Présente ton robot, réponds au grand quiz et récupère ton diplôme.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Présentation</span>
+      <h3>2 minutes pour ton équipe</h3>
+      <ol class="steps" data-steps="pitch">
+        <li><div>Présente ton robot : son nom, sa couleur, son caractère.</div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Raconte <b>une réussite</b> de la journée.</div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Raconte <b>un problème</b> et comment vous l'avez cherché.</div><input type="checkbox" aria-label="Fait"></li>
+        <li><div>Débranche la batterie et range les outils et les vis.</div><input type="checkbox" aria-label="Fait"></li>
+      </ol>
+    </div>
+    <div class="card quiz" data-quiz="final"><span class="tag">Grand quiz</span><h3>Es-tu prêt pour le diplôme&nbsp;?</h3></div>
+    <div class="card wide">
+      <span class="tag">Mes badges</span>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="card wide cert-wrap">
+      <span class="tag">Diplôme</span>
+      <div class="ctrl" style="margin:0 0 14px"><label class="rng" style="grid-template-columns:auto 1fr">Ton prénom <input id="certName" type="text" maxlength="30" style="border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff" placeholder="Écris ton prénom"></label>
+        <button class="btn y" id="printCert">🖨️ Imprimer mon diplôme</button></div>
+      <div id="cert">
+        <span data-logo class="logo-slot"></span>
+        <h3>Diplôme d'ingénieur robotique</h3>
+        <div>décerné à</div>
+        <div class="who" id="certWho">…</div>
+        <div>pour avoir construit, branché, programmé et testé le</div>
+        <div style="font-size:26px;font-weight:800;margin-top:6px">Robot hexapode</div>
+        <div class="medals" id="certMedals"></div>
+        <div id="certDate"></div>
+        <div class="pb">powered by workshop-diy.org</div>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="7">🏅 Mission 7 accomplie&nbsp;!</button></div>
+</section>
+
+</main>
+
+<footer class="brand">
+  <span data-logo></span><div class="sep"></div>
+  <div><div class="pt">Robot hexapode</div><div class="pb">powered by <a href="https://workshop-diy.org">workshop-diy.org</a> · <a href="https://github.com/abourdim/hexapod-robot">le projet sur GitHub</a></div></div>
+</footer>
+<canvas id="confetti"></canvas>
+
+<script>
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const txt = (parent, x, y, s, attrs = {}) => { const t = el('text', Object.assign({x, y}, attrs), parent); t.textContent = s; return t; };
+const RAD = Math.PI / 180, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {acc: '#ffd400', blue: '#2f62d6', frame: '#2b2c2f', horn: '#f3f3ef', pcb: '#2e4a2f', ink: '#17181a', soft: '#8a877e', green: '#1f9d55', red: '#e0483e'};
+
+/* ---------- logo (workshop-diy) ---------- */
+const LOGO = `<svg role="img" aria-label="workshop-diy" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="77.139885 78.322945 253.991455 136.254120">
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M187.423706,152.869797C187.478333,152.738831,187.655853,152.631668,187.818207,152.631668C188.090317,152.631668,190.483124,151.543793,191.616806,150.904663C191.883423,150.754349,193.032593,149.992432,194.170502,149.211517C197.431274,146.973755,199.240906,146.236755,202.587189,145.783752C203.799835,145.619583,204.629318,145.619736,205.933762,145.784378C212.620331,146.628281,217.423569,150.723984,219.325882,157.203781C219.72139,158.550934,219.771454,162.692093,219.406631,163.88208C218.187943,167.857361,216.579514,170.301239,213.792847,172.411835C209.455261,175.697083,203.83429,176.563141,198.809494,174.720413C197.244873,174.146637,196.144424,173.544434,194.478638,172.350433C191.905991,170.506454,190.53334,169.740753,188.031555,168.754135L187.293335,168.462997L187.308884,160.785461C187.317429,156.56282,187.36911,153.000763,187.423706,152.869797zM208.415588,151.261307L201.927002,151.261307L201.927002,154.5056L208.415588,154.5056L208.415588,151.261307zM195.438385,167.485199L192.194092,167.485199L192.194092,151.263702L195.438385,151.263702L195.438385,167.485199zM214.904205,167.485199L211.659897,167.485199L211.659897,151.263702L214.904205,151.263702L214.904205,167.485199zM201.927002,173.973801L198.682693,173.973801L198.682693,164.240906L205.171295,164.240906L205.171295,160.996597L201.927002,160.996597L201.927002,157.752304L208.415588,157.752304L208.415588,167.485199L201.927002,167.485199L201.927002,173.973801z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M173.301086,159.585083C173.612106,158.491119,173.874039,158.032059,174.626434,157.262268C175.395889,156.475021,176.401733,155.870239,176.941635,155.870239C177.36203,155.870239,177.647339,155.263535,177.647339,154.369537C177.647339,153.240067,178.097351,153.01268,180.332611,153.01268C181.328247,153.01268,182.282974,153.064713,182.454239,153.128311C182.730774,153.231003,182.765625,154.070618,182.765625,160.629913C182.765625,166.947327,182.723099,168.050049,182.471725,168.251938C182.069794,168.574738,178.407364,168.435822,177.965607,168.081009C177.75119,167.908813,177.647324,167.518738,177.647324,166.885712L177.647324,165.94603L176.584106,165.490997C175.198334,164.897919,174.243912,164.070435,173.733398,163.019424C173.265182,162.055481,173.060654,160.43071,173.301086,159.585083z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M153.601929,182.059692C154.740814,179.364502,156.707062,177.959259,159.536469,177.818451C160.701721,177.760437,161.251312,177.831604,162.144165,178.156082C163.450592,178.630859,165.150406,180.036514,165.749542,181.137527L166.150391,181.874146L171.23761,181.874146C175.554565,181.874146,176.349976,181.830872,176.490891,181.588379C176.673401,181.274307,177.547806,179.367874,178.631622,176.921021C179.274582,175.469437,179.523499,174.921753,180.081848,173.730072L180.595093,172.634674L182.95993,172.634674C184.912933,172.634674,185.324768,172.683594,185.324768,172.915649C185.324768,173.07019,185.049423,173.777435,184.712891,174.487305C184.376358,175.197189,183.943024,176.163757,183.749908,176.635269C183.556793,177.106766,183.115692,178.092621,182.769699,178.826065C182.423691,179.559509,182.025787,180.416779,181.885452,180.73111C181.745102,181.045441,181.453796,181.6884,181.238083,182.159897C181.022369,182.631409,180.643311,183.488678,180.395737,184.064957C179.824722,185.394073,179.204605,186.048218,178.254486,186.3237C177.765457,186.465485,175.502716,186.541504,171.771988,186.541504L166.040741,186.541504L165.659912,187.255905C165.138397,188.234222,163.85675,189.437042,162.748398,189.988312C161.961212,190.379837,161.551163,190.446259,159.943237,190.442749C158.273651,190.439087,157.93721,190.378052,156.97731,189.904602C155.279343,189.067123,154.253754,187.938721,153.568604,186.154144C153.151855,185.06868,153.167999,183.086639,153.601929,182.059692z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M153.70961,134.681961C154.933441,131.8022,158.021027,130.114639,160.98288,130.70665C163.119888,131.133804,164.512604,132.063324,165.540604,133.74852L166.13118,134.71666L172.036896,134.724625C179.724121,134.734985,179.189514,134.531769,180.806213,138.05806C181.046387,138.58194,181.506516,139.56781,181.828705,140.248856C182.150894,140.929916,182.572266,141.873413,182.765106,142.34552C182.957932,142.817627,183.418945,143.846344,183.789566,144.631577C184.160187,145.416794,184.582855,146.359299,184.72879,146.726013C184.874741,147.092743,185.068542,147.474228,185.159454,147.573761C185.250381,147.673309,185.324768,147.911697,185.324768,148.103516C185.324768,148.42543,185.139572,148.448166,182.920441,148.398804C180.143387,148.337021,180.601318,148.697861,179.105072,145.392487C178.607056,144.292328,177.979095,142.920685,177.709595,142.344406C177.440109,141.768127,177.087021,140.996597,176.924942,140.629868C176.762878,140.263153,176.561615,139.834503,176.477676,139.677338C176.349091,139.436539,175.522827,139.383606,171.225388,139.340881L166.125702,139.290192L165.734726,140.000244C165.222015,140.931427,163.772217,142.287949,162.807831,142.738846C160.99057,143.588516,158.677109,143.612717,156.992996,142.799698C155.47348,142.066116,154.281479,140.67366,153.456284,138.668228C153.079697,137.753036,153.198425,135.884811,153.70961,134.681961z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M142.359467,157.940231C142.509399,157.475464,142.773041,156.807739,142.945313,156.45639C143.301086,155.73085,144.960602,154.086121,145.719666,153.706772C147.453094,152.840485,150.120728,152.779083,151.897141,153.564621C153.038162,154.069183,154.633179,155.561859,155.143616,156.602798L155.49057,157.310364L162.396606,157.310364L169.302643,157.310364L169.245392,159.621033L169.188141,161.931702L162.336823,161.983459L155.485474,162.035233L154.951477,162.917023C154.333344,163.937775,152.845825,165.267944,151.815979,165.720886C151.320953,165.938599,150.48027,166.037445,149.070404,166.043716C147.337799,166.051422,146.909668,165.986923,146.165497,165.606079C144.226196,164.613617,142.876617,163.016098,142.361877,161.103683C141.998642,159.754135,141.998108,159.060349,142.359467,157.940231z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M259.791718,157.665863L264.87912,148.034195L272.338226,148.034195L263.03244,163.730896L263.03244,174.991974L256.261322,174.991974L256.261322,164.07489L246.792618,148.034195L254.505173,148.034195L259.791718,157.665863z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M240.369812,152.741394L236.495438,152.741394L236.495438,170.284775L240.369812,170.284775L240.369812,174.991974L225.849915,174.991974L225.849915,170.284775L229.724304,170.284775L229.724304,152.741394L225.849915,152.741394L225.849915,148.034195L240.369812,148.034195L240.369812,152.741394z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.789734,195.730286L203.964523,195.730286L203.964523,199.334839L330.789734,199.334839L330.789734,195.730286z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.789551,203.350861L161.68924,203.350861L161.68924,206.955414L330.789551,206.955414L330.789551,203.350861z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.790314,210.972504L77.139885,210.972504L77.139885,214.577057L330.790314,214.577057L330.790314,210.972504z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M199.007599,92.751289L211.076767,107.812828L202.108658,108.433113L193.221268,96.996552L191.912918,99.119194L192.604614,109.090935L185.184021,109.604782L183.137482,80.08474L190.55806,79.571373L191.466415,92.675797L200.002396,78.91729L208.593674,78.322945L199.007599,92.751289z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M234.138016,81.615562C236.040375,81.751511,237.914093,82.153725,239.704468,82.81044C242.302017,83.709618,244.733612,85.0299,246.901871,86.718407L245.150757,93.244476L244.516693,93.074516L244.196808,92.630768C242.70787,90.69416,240.767151,89.152077,238.543442,88.138672C237.43634,87.647743,236.259094,87.333046,235.05455,87.206039C234.227158,87.13401,233.394257,87.239655,232.611099,87.515953C232.1866,87.685104,231.808258,87.952736,231.507553,88.296593C230.788803,89.172775,230.813843,90.439911,231.566635,91.287064C232.032272,91.758965,232.559708,92.165504,233.134735,92.49572C233.880844,92.934601,234.641342,93.348839,235.414795,93.73764L236.692566,94.414246C238.063751,95.136879,239.357956,95.996429,240.555618,96.979881C241.421173,97.700912,242.148926,98.572769,242.70343,99.552994C243.199982,100.455551,243.47139,101.464417,243.494675,102.49408C243.516479,104.315857,243.04805,106.109734,242.138275,107.688644C241.268204,109.142014,239.979233,110.299194,238.440216,111.008636C236.697495,111.816132,234.786774,112.195747,232.867447,112.115822C231.006363,112.044464,229.16304,111.7258,227.386139,111.168236C225.295883,110.581566,223.299759,109.70047,221.458069,108.551567C220.391022,107.90168,219.366867,107.183914,218.391983,106.402733L220.215729,99.607994L220.868774,99.782715L221.294846,100.371597C223.248032,102.98111,225.940598,104.943588,229.023956,106.004974C230.198563,106.381287,231.426422,106.56295,232.65976,106.542908C233.398315,106.50238,234.108765,106.246048,234.70285,105.805771C235.495346,105.106613,235.762222,103.987152,235.3703,103.006096C234.953918,102.254745,234.346375,101.627075,233.608734,101.186172C232.310593,100.437439,230.990005,99.728287,229.648743,99.059662L228.913788,98.6465C227.703781,97.972984,226.583435,97.149826,225.579315,96.196541C224.730804,95.402397,224.063187,94.435135,223.621811,93.360443C223.239136,92.341805,223.078842,91.253273,223.151657,90.167679C223.224899,88.937332,223.518707,87.730194,224.019104,86.603645C224.773438,84.973534,226.068161,83.653664,227.684143,82.867416C229.688202,81.891472,231.914063,81.459724,234.138016,81.615562z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M158.184418,89.408417L158.63797,89.460617C160.159576,89.664032,161.581177,90.331436,162.709152,91.371941C163.457062,92.134872,164.054443,93.031792,164.469971,94.015739C164.905151,94.958809,165.210938,95.956268,165.379028,96.981071C165.586273,98.309639,165.448776,99.669395,164.979736,100.929688C164.526001,102.206253,163.843109,103.389481,162.9646,104.421295L177.202927,111.835213L168.925079,115.537735L156.954742,109.003616L154.522186,110.091713L158.959137,119.99498L152.206207,123.015327L140.106628,96.007126L150.980728,91.143959C152.423172,90.469635,153.929443,89.940933,155.477051,89.56575C156.366608,89.378746,157.27916,89.325714,158.184418,89.408417zM154.518402,95.879517C153.797302,95.981628,153.094345,96.184746,152.429993,96.482941C151.30661,96.954544,150.192154,97.445801,149.086243,97.956879L152.344727,105.230492C153.226166,104.854858,154.099228,104.460068,154.963409,104.046356C155.701569,103.707794,156.398712,103.2864,157.041443,102.79026C157.931732,102.040565,158.426819,100.923943,158.384399,99.761368C158.265366,98.633255,157.799194,97.57048,157.049652,96.718483C156.493423,96.132034,155.708206,95.817314,154.900574,95.857086L154.518402,95.879517z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M272.812744,97.204483L266.643219,106.109734L274.967194,111.866898L281.13623,102.961639L287.252136,107.192093L270.397125,131.522263L264.281219,127.291809L271.751953,116.507477L263.428467,110.75032L255.957245,121.534653L249.841339,117.304688L266.69635,92.974518L272.812744,97.204483z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M123.532295,113.696442L124.230148,113.777771C126.158524,114.073517,128.005737,114.761353,129.657501,115.798744C132.481201,117.587387,134.876709,119.973488,136.675644,122.789276C137.85083,124.63147,138.576599,126.723907,138.794327,128.897644C139.033569,131.465439,138.466858,134.044128,137.172913,136.275513C135.587463,138.969635,133.343018,141.21608,130.649414,142.80484C127.777443,144.458344,124.36438,144.902039,121.164574,144.037842C119.23671,143.51442,117.427086,142.626587,115.833755,141.422424C113.593025,139.763062,111.674324,137.709213,110.171577,135.361511C108.996712,133.520187,108.266281,131.430969,108.038124,129.259201C107.781654,126.690132,108.338432,124.10524,109.629959,121.869064C111.213356,119.173782,113.45533,116.925095,116.146744,115.332764C118.378197,114.032959,120.960136,113.460907,123.532295,113.696442zM120.237076,120.379318L119.887573,120.406281C118.354965,120.610733,116.961685,121.401001,116.000389,122.611092C115.056374,123.703064,114.59684,125.132736,114.727959,126.569733C114.794571,127.523895,115.040863,128.456757,115.453972,129.31958C116.053543,130.618454,116.854576,131.814713,117.827431,132.864029C118.900902,134.079971,120.115646,135.163635,121.446014,136.092072C122.648727,136.917191,124.021584,137.461685,125.463211,137.685394C127.280067,137.943146,129.110855,137.312714,130.383087,135.991302C131.89679,134.496063,132.46991,132.291229,131.875671,130.248962C131.491013,128.764099,130.784729,127.381737,129.806686,126.199554C128.542725,124.617355,127.058746,123.224152,125.399681,122.062111C124.287796,121.300659,123.037567,120.763733,121.719482,120.481628C121.230911,120.390747,120.733513,120.356422,120.237076,120.379318z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M301.601013,126.300751L302.299225,126.387955C304.863129,126.784752,307.239716,127.969833,309.098511,129.778381C311.170715,131.775146,312.75058,134.224945,313.714081,136.935547C314.870911,140.295837,314.546234,143.989166,312.820984,147.096512C311.958069,148.639557,310.845917,150.029465,309.529388,151.210129C307.452698,153.100769,305.048676,154.597107,302.434753,155.626007C300.399414,156.423401,298.204712,156.731628,296.028259,156.525696C293.460388,156.265411,291.037109,155.212799,289.095093,153.514084C286.754761,151.440582,284.981323,148.806931,283.940704,145.859634C282.870056,142.725098,283.092163,139.293045,284.557861,136.322372C285.44342,134.53299,286.664185,132.92984,288.153931,131.599777C290.215515,129.722946,292.602142,128.237671,295.197113,127.216599C297.231812,126.41954,299.424255,126.105988,301.601013,126.300751zM301.796417,133.319016L301.395599,133.345963C299.740631,133.540878,298.142822,134.070938,296.699768,134.903717C295.098816,135.78006,293.62146,136.865036,292.306549,138.130219C291.264404,139.150299,290.465088,140.391296,289.96759,141.761612C289.36438,143.493225,289.630615,145.409592,290.682953,146.911621C291.859528,148.684113,293.91449,149.671082,296.034698,149.48201C297.567047,149.390991,299.06073,148.964966,300.410278,148.234055C302.207336,147.299255,303.861511,146.112946,305.322906,144.710876C306.284607,143.767151,307.052765,142.644867,307.584167,141.407135C308.377655,139.487228,308.077698,137.288376,306.798889,135.650696C305.90625,134.37352,304.502838,133.544434,302.952667,133.378418C302.570068,133.321472,302.182861,133.301575,301.796417,133.319016z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.52771,174.938004C330.907135,176.376419,331.109863,177.855667,331.131348,179.343048C331.140991,180.913391,330.788269,182.464722,330.100525,183.876755C329.284912,185.402817,327.990417,186.61911,326.415833,187.338638C324.171936,188.395706,321.654877,188.72998,319.212524,188.295227C317.964203,188.048447,316.787842,187.521973,315.772491,186.755524C314.332245,185.751999,313.161652,184.409088,312.364532,182.845856C311.819153,181.800247,311.407227,180.69043,311.138458,179.542328L310.207031,175.759995L300.801575,178.072845L299.023926,170.85611L327.780579,163.784363L330.52771,174.938004zM315.575714,174.43985L315.699463,174.941345C315.911407,175.872101,316.160706,176.794067,316.446716,177.704803C316.734985,178.68222,317.291321,179.559418,318.052795,180.237213C318.620514,180.667114,319.293762,180.936279,320.001617,181.016113C321.123322,181.060883,322.237854,180.828857,323.248352,180.340271C324.14624,179.851425,324.777618,178.986908,324.96933,177.983337C325.126617,177.021484,325.083862,176.037781,324.843781,175.09317C324.644379,174.164948,324.426147,173.241089,324.189056,172.321732L315.575714,174.43985z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M116.693192,163.543213L113.851212,171.179825L95.025467,169.25325L110.58651,179.953522L107.74453,187.590118L77.373581,184.299744L80.062973,177.072876L100.10704,180.173035L83.216843,168.597382L85.788689,161.686646L106.05442,164.191376L88.928635,153.248993L91.548454,146.207825L116.693192,163.543213z"/>
+</svg>`;
+document.querySelectorAll('[data-logo]').forEach(s => { s.outerHTML = LOGO; });
+document.querySelectorAll('#cert svg').forEach(s => s.classList.add('logo'));
+
+/* ---------- every text the script writes (translate this block for another language) ---------- */
+const LOC = 'fr-FR';
+const L = {
+  missions: [['👋', 'Rencontre ton robot'], ['🦗', 'Le secret de la marche'], ['🔧', 'Bâtisseur'], ['🔌', 'Électricien'], ['🧠', 'Cerveau'], ['👣', 'Premiers pas'], ['🏅', 'Ingénieur']],
+  badgesOf: n => `${n} / 7 badges`,
+  doneOn: n => `✅ Mission ${n} accomplie`, doneOff: n => `🏅 Mission ${n} accomplie !`,
+  buildDone: '🎉 Le corps est prêt ! Montre-le à un adulte.',
+  bravo: '✅ Bravo ! ', notQuite: '❌ Pas tout à fait. ', tryAgain: 'Essaie encore.',
+  back: 'vu de derrière', left: 'gauche', right: 'droite', front: '↑ avant', rear: 'arrière',
+  // anatomy
+  parts: {
+    frame: ['Le châssis', 'Deux plaques de 16,4 × 9,6 cm reliées par 6 colonnes. C\'est le squelette du robot.'],
+    board: ['La carte', 'Elle relie la batterie, le cerveau et les 6 prises des moteurs. Elle fabrique aussi 5,9 V pour les moteurs et 3,3 V pour le cerveau.'],
+    brain: ['Le cerveau : ESP32‑C3', 'Il crée le Wi‑Fi, affiche la télécommande sur ton téléphone et envoie à chaque moteur sa position. Il a exactement 6 sorties pour les moteurs.'],
+    cservo: ['Servo de coin (× 4)', 'Il balance sa patte vers l\'avant ou vers l\'arrière.'],
+    mservo: ['Servo du milieu (× 2)', 'Il appuie sa patte vers le bas ou la remonte : c\'est lui qui fait pencher le robot.'],
+    cleg: ['Patte de coin (× 4)', 'Une patte en L. Au repos, elle pointe à 40° de la ligne « tout droit sur le côté ».'],
+    mleg: ['Patte du milieu (× 2)', 'Quand elle appuie, le corps bascule sur les pieds de l\'autre côté, et les pieds de coin de son côté décollent.'],
+    batt: ['La batterie', 'Une LiPo 2S de 7,4 V, cachée entre les deux plaques. Un adulte la charge avec un chargeur spécial.']
+  },
+  // servo lab
+  servoMsg: us => Math.abs(us - 1500) <= 20 ? '🎯 1 500 µs : le milieu ! C\'est la position « Centre all ».' : us < 1000 ? 'Impulsion courte → le bras va d\'un côté.' : us > 2000 ? 'Impulsion longue → le bras va de l\'autre côté.' : 'Cherche la position du milieu…',
+  pulse: 'Le message (impulsion)', angle: a => `Angle : ${a}°`, ms: v => `${v} milliseconde`,
+  // tilt lab
+  tiltMsg: (a, mm) => a === 0 ? 'Bouge le curseur : la patte du milieu gauche va appuyer.' : mm < 10 ? `Les pieds de gauche montent de ${mm} mm. Encore !` : a <= 22 ? `✅ ${mm} mm : assez pour avancer les pattes en l'air ! Le robot utilise 20°.` : `${mm} mm : ça marche aussi, mais le moteur du milieu force plus. Le robot utilise 20°.`,
+  lifted: mm => `↑ ${mm} mm`, push: 'appuie', pivot: 'il bascule ici',
+  // gait lab
+  steps: ['Temps 1 · La patte du milieu gauche appuie : le côté gauche se lève.', 'Temps 2 · Les coins gauches avancent en l\'air, les coins droits poussent au sol.', 'Temps 3 · La patte du milieu droite appuie : le côté droit se lève.', 'Temps 4 · Les coins droits avancent en l\'air, les coins gauches poussent au sol.'],
+  pause: '⏸ Pause', play: '▶ Lecture', times: v => '× ' + v.toLocaleString(LOC),
+  // sandwich
+  layers: ['La carte + le cerveau', '4 petites colonnes M3 × 10', 'Plaque du haut', '6 colonnes M3 × 20 + la batterie', 'Plaque du bas + 4 servos de coin', '2 supports + servos du milieu'],
+  assemble: 'Assembler', disassemble: 'Démonter', together: '✅ Tout tient ensemble !', dashed: 'Pointillés : les colonnes',
+  // chain
+  chain: [['📱', 'Téléphone', 'tu appuies sur ▲'], ['📶', 'Wi‑Fi', 'le message voyage'], ['🧠', 'Cerveau', 'ESP32‑C3 calcule'], ['🦵', '6 servos', 'les pattes bougent']],
+  chainLinks: ['ondes radio', '', '6 fils de signal'],
+  power: [['🔋', 'Batterie 2S', '7,4 V'], ['⬇️', '3,3 V', 'pour le cerveau'], ['⬇️', '5,9 V', 'pour les moteurs']],
+  orders: 'Les ordres', current: 'Le courant',
+  // wiring
+  ch: ['moteur du coin avant gauche', 'moteur du milieu gauche', 'moteur du coin arrière gauche', 'moteur du coin avant droit', 'moteur du milieu droit', 'moteur du coin arrière droit'],
+  board: 'carte', leftLegs: 'LEFT LEGS', rightLegs: 'RIGHT LEGS', legend: 'C = patte de coin · M = patte du milieu', C: 'C', M: 'M',
+  wq: n => `Où brancher le ${n} ?`, wqYes: s => `✅ Oui, ${s} !`, wqNo: s => `❌ Non, c'est ${s}.`, wqPerfect: '🏆 Parfait, électricien !', wqEnd: '👍 Fini ! Rejoue pour faire 5/5.',
+  // calibration
+  legNames: ['coin avant gauche', 'coin avant droit', 'coin arrière gauche', 'coin arrière droit'],
+  calibLeg: n => `Patte : ${n}`, ghost: 'gris = position parfaite (40°)',
+  calibOk: '🎯 Pile dessus ! Appuie sur Save trims.', calibOff: v => `Écart : ${v.toLocaleString(LOC)}°`,
+  saved: '💾 Sauvegardé ! Le robot s\'en souviendra même éteint.', savedBad: '⚠️ Sauvegardé… mais la patte est encore de travers. Recommence !',
+  poseTop: 'Vu du dessus : les coins à 40°', poseBack: 'Vu de derrière : les 6 pieds à la même hauteur', sameH: 'même hauteur',
+  // game
+  standing: 'standing · 7.9 V', walking: 'walking · 7.9 V', stopped: 'stopped · 7.9 V',
+  moves: n => `Commandes : ${n}`, bonk: n => `Bonk ! Un obstacle. Commandes : ${n}`,
+  win: n => n <= 14 ? `🏆 Drapeau en ${n} commandes : record parfait !` : `🏁 Arrivé en ${n} commandes. Le record est 14 : réessaie !`,
+  // log
+  logA: i => `Essai ${i} : ce que j'ai changé`, logB: i => `Essai ${i} : ce que j'ai vu`
+};
+const QUIZ = {
+  safety: [
+    ['Je peux brancher la batterie dès que j\'ai fini de visser.', ['Vrai', 'Faux'], 1, 'Faux : un adulte vérifie d\'abord le câblage.'],
+    ['Le robot s\'arrête tout seul : je dois…', ['Le secouer', 'Appeler un adulte pour recharger', 'Appuyer plus fort'], 1, 'Il coupe ses moteurs quand la batterie est faible, pour la protéger.'],
+    ['Quand les moteurs sont allumés, je garde mes doigts…', ['Dans les pattes', 'Loin des pattes'], 1, 'Un moteur peut bouger d\'un coup.']
+  ],
+  gait: [
+    ['La patte du milieu gauche appuie. Quels pieds se lèvent ?', ['Les coins droits', 'Les coins gauches', 'Tous les pieds'], 1, 'Le corps bascule sur les pieds de droite : les coins gauches décollent.'],
+    ['Combien de pieds restent au sol quand un côté est en l\'air ?', ['2', '3', '6'], 1, 'Deux coins d\'un côté + le milieu de l\'autre : un trépied !']
+  ],
+  final: [
+    ['Combien de moteurs a le robot ?', ['6', '12', '18'], 0, 'Un seul moteur par patte.'],
+    ['Que font les deux pattes du milieu ?', ['Elles font avancer le robot', 'Elles appuient pour le pencher', 'Rien du tout'], 1, 'Le robot bascule sur les pieds de l\'autre côté, et les pieds de coin du côté qui appuie décollent.'],
+    ['Une impulsion de 1 500 µs met le servo…', ['Tout à gauche', 'Au milieu', 'Tout à droite'], 1, '1 500 µs = 1,5 millième de seconde = le milieu.'],
+    ['La patte du milieu gauche appuie. Quels pieds se lèvent ?', ['Les coins gauches', 'Les coins droits', 'Tous'], 0, 'Le robot bascule sur ses pieds de droite.'],
+    ['Sur combien de pieds tient le robot quand un côté est en l\'air ?', ['2', '3', '6'], 1, 'Un trépied, comme une fourmi.'],
+    ['Le robot tombe pendant un essai. C\'est…', ['Un échec', 'Une information utile'], 1, 'On note, on change un réglage, on réessaie !']
+  ]
+};
+
+/* ---------- progress + badges ---------- */
+const MISSIONS = L.missions;
+const KEY = 'hexa-atelier-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+state.done = state.done || []; state.steps = state.steps || {}; state.log = state.log || []; state.name = state.name || '';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+function renderProgress() {
+  $('#nav').innerHTML = MISSIONS.map(([e, n], i) => `<li><a href="#m${i + 1}" class="${state.done.includes(i + 1) ? 'done' : ''}"><span class="b">${e}</span>${i + 1}. ${n}</a></li>`).join('')
+    + `<li class="score">${L.badgesOf(state.done.length)}</li>`;
+  $('#badges').innerHTML = MISSIONS.map(([e, n], i) => `<div class="badge ${state.done.includes(i + 1) ? 'got' : ''}"><div class="medal">${e}</div>${n}</div>`).join('');
+  $('#certMedals').textContent = MISSIONS.filter((m, i) => state.done.includes(i + 1)).map(m => m[0]).join(' ');
+  document.querySelectorAll('[data-done]').forEach(b => {
+    const on = state.done.includes(+b.dataset.done);
+    b.setAttribute('aria-pressed', on);
+    b.textContent = on ? L.doneOn(b.dataset.done) : L.doneOff(b.dataset.done);
+  });
+}
+document.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', () => {
+  const n = +b.dataset.done;
+  if (state.done.includes(n)) state.done = state.done.filter(x => x !== n);
+  else { state.done.push(n); confetti(b); }
+  save(); renderProgress();
+}));
+
+/* ---------- confetti ---------- */
+const cv = $('#confetti'), cx = cv.getContext('2d');
+let parts = [];
+function confetti(from) {
+  if (reduced) return;
+  const r = from.getBoundingClientRect();
+  cv.width = innerWidth; cv.height = innerHeight;
+  const start = !parts.length;
+  for (let i = 0; i < 120; i++) parts.push({x: r.left + r.width / 2, y: r.top, vx: (Math.random() - .5) * 12, vy: -Math.random() * 13 - 4, c: ['#ffd400', '#2f62d6', '#1f9d55', '#e0483e', '#17181a'][i % 5], s: 5 + Math.random() * 6, a: Math.random() * 6, life: 90 + Math.random() * 40});
+  if (start) requestAnimationFrame(tick);
+}
+function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; p.life--; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+  parts = parts.filter(p => p.life > 0 && p.y < cv.height + 20);
+  if (parts.length) requestAnimationFrame(tick); else cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+/* ---------- checklists ---------- */
+document.querySelectorAll('[data-steps]').forEach(ol => {
+  const id = ol.dataset.steps, boxes = [...ol.querySelectorAll('input')];
+  const saved = state.steps[id] || [];
+  boxes.forEach((b, i) => {
+    b.checked = !!saved[i]; b.closest('li').classList.toggle('ok', b.checked);
+    b.addEventListener('change', () => {
+      b.closest('li').classList.toggle('ok', b.checked);
+      state.steps[id] = boxes.map(x => x.checked); save();
+      if (id === 'build') $('#buildMsg').textContent = boxes.every(x => x.checked) ? L.buildDone : '';
+    });
+  });
+});
+
+/* ---------- quizzes ---------- */
+document.querySelectorAll('[data-quiz]').forEach(box => {
+  QUIZ[box.dataset.quiz].forEach(([q, opts, good, why]) => {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<p class="q">${q}</p><div class="opts">${opts.map((o, i) => `<button type="button" data-i="${i}">${o}</button>`).join('')}</div><p class="why" aria-live="polite"></p>`;
+    wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const ok = +b.dataset.i === good;
+      b.classList.remove('bad'); void b.offsetWidth;
+      b.classList.add(ok ? 'good' : 'bad');
+      wrap.querySelector('.why').textContent = (ok ? L.bravo : L.notQuite) + (ok ? why : L.tryAgain);
+    }));
+    box.appendChild(wrap);
+  });
+});
+
+/* ---------- real geometry (mm), from mechanical/BUILD.md and build_report.json ---------- */
+// Back view: corner feet 82 mm and middle feet 95 mm from the centre line, feet 55 mm under the bottom plate.
+const CF = 82, MF = 95, PW = 48, FOOT = 55;
+// How far the middle foot goes down for a push of a degrees (build_report.json: 0→0, 10→7.2, 20→12.8, 30→16.8 mm)
+const DROP = [[0, 0], [10, 7.2], [20, 12.8], [30, 16.8]];
+function midDrop(a) {
+  a = clamp(Math.abs(a), 0, 30);
+  for (let i = 1; i < DROP.length; i++) if (a <= DROP[i][0]) { const [a0, d0] = DROP[i - 1], [a1, d1] = DROP[i]; return d0 + (d1 - d0) * (a - a0) / (a1 - a0); }
+  return 16.8;
+}
+// The body pivots on the opposite corner feet: the lifted corner feet rise by 2·CF·sin(θ), with tan(θ) = drop / (MF + CF)
+const tiltOf = d => Math.atan2(d, MF + CF);
+const liftOf = d => 2 * CF * Math.sin(tiltOf(d));
+const GAIT = {T: 2.0, A: 22, M: 20};   // firmware: GAIT_PERIOD_S, CORNER_AMP, MID_AMP
+
+/* back view of the robot. side = +1 lifts the left side (left middle leg pushes), -1 lifts the right side.
+   push: middle push in degrees. Screen: robot's left is on the left (we look from behind). */
+function drawBack(g, cxS, groundY, k, push, opts = {}) {
+  const d = midDrop(push), th = tiltOf(d) / RAD, side = push >= 0 ? 1 : -1;
+  const X = x => cxS + x * k, Z = z => groundY - z * k;
+  el('line', {x1: X(-140), y1: groundY + 2, x2: X(140), y2: groundY + 2, stroke: '#cfc9b9', 'stroke-width': 3}, g);
+  const pivotX = side > 0 ? X(CF) : X(-CF);
+  const body = el('g', {transform: `rotate(${side > 0 ? th : -th} ${pivotX} ${groundY})`}, g);
+  // middle legs (behind): the pushing one reaches below the ground line in the body frame (it holds the body up)
+  [[-1, side > 0 ? -d : d], [1, side > 0 ? d : -d]].forEach(([s, dz]) => {
+    const pushing = (s < 0) === (side > 0) && d > .5;
+    const col = pushing ? C.red : '#c9a400';
+    el('polyline', {points: `${X(s * 36)},${Z(44)} ${X(s * 74)},${Z(40)} ${X(s * MF)},${Z(dz)}`, fill: 'none', stroke: col, 'stroke-width': 7 * k / 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .85}, body);
+    el('rect', {x: X(s > 0 ? 26 : -44), y: Z(52), width: 18 * k, height: 14 * k, rx: 3, fill: C.blue, opacity: .85}, body);
+  });
+  // plates, battery, posts, board
+  el('rect', {x: X(-PW), y: Z(81), width: 2 * PW * k, height: 3 * k, rx: 2, fill: C.frame}, body);
+  el('rect', {x: X(-PW), y: Z(58), width: 2 * PW * k, height: 3 * k, rx: 2, fill: C.frame}, body);
+  [-40, 40].forEach(x => el('rect', {x: X(x - 1.5), y: Z(78), width: 3 * k, height: 20 * k, fill: '#b49a52'}, body));
+  el('rect', {x: X(-18), y: Z(76), width: 36 * k, height: 17 * k, rx: 2, fill: '#8c9196'}, body);
+  el('rect', {x: X(-38), y: Z(93), width: 76 * k, height: 2 * k, rx: 1, fill: C.pcb}, body);
+  el('rect', {x: X(-6), y: Z(101), width: 12 * k, height: 8 * k, rx: 1, fill: '#1b2550'}, body);
+  // corner servos + corner legs (in front)
+  [-1, 1].forEach(s => {
+    el('rect', {x: X(s > 0 ? 34 : -46), y: Z(78), width: 12 * k, height: 24 * k, rx: 2, fill: C.blue}, body);
+    el('polyline', {points: `${X(s * 44)},${Z(52)} ${X(s * 70)},${Z(46)} ${X(s * CF)},${Z(0)}`, fill: 'none', stroke: C.acc, 'stroke-width': 8 * k / 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, body);
+  });
+  if (opts.labels && d > .5) {
+    const lift = liftOf(d), lx = side > 0 ? cxS - CF * k : cxS + CF * k;
+    el('line', {x1: lx, y1: groundY, x2: lx, y2: groundY - lift * k, stroke: C.ink, 'stroke-width': 2}, g);
+    txt(g, lx + (side > 0 ? -8 : 8), groundY - lift * k / 2 + 5, L.lifted(Math.round(lift)), {'text-anchor': side > 0 ? 'end' : 'start', 'font-size': 14, 'font-weight': 800, fill: C.ink});
+    txt(g, pivotX, groundY + 22, '▲ ' + L.pivot, {'text-anchor': 'middle', 'font-size': 12, fill: C.soft});
+  }
+  return d;
+}
+
+/* ---------- hero: back view, rocking ---------- */
+(function hero() {
+  const svg = $('#heroBot');
+  let t = 0, last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    svg.innerHTML = '';
+    const s = Math.sin(2 * Math.PI * t / GAIT.T);
+    drawBack(svg, 210, 250, 1.45, GAIT.M * s, {});
+    txt(svg, 210, 34, L.back, {'text-anchor': 'middle', 'font-size': 14, fill: C.soft, 'font-weight': 700});
+    txt(svg, 20, 34, L.left, {'font-size': 14, fill: C.soft}); txt(svg, 400, 34, L.right, {'font-size': 14, fill: C.soft, 'text-anchor': 'end'});
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- mission 1: anatomy (top view, front up) ---------- */
+(function anatomy() {
+  const svg = $('#anatomy'), info = $('#anaInfo'), P = L.parts;
+  const groups = {};
+  const hot = key => { const g = el('g', {class: 'hot', tabindex: 0, role: 'button', 'aria-label': P[key][0]}, svg); (groups[key] = groups[key] || []).push(g); return g; };
+  const cx0 = 180, cy0 = 215, k = 1.5;          // plate 96 × 164 mm → 144 × 246 px
+  let g = hot('batt'); el('rect', {x: cx0 - 30, y: cy0 - 55, width: 60, height: 110, rx: 6, fill: '#8c9196', opacity: .35, stroke: '#8c9196', 'stroke-dasharray': '6 5', 'stroke-width': 2}, g);
+  // legs first (under the frame)
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sf]) => {
+    const hx = cx0 + sx * 40 * k * .9, hy = cy0 + sf * 64 * k, a = 40 * RAD;
+    g = hot('cleg'); el('line', {x1: hx, y1: hy, x2: hx + sx * Math.cos(a) * 60 * k, y2: hy + sf * Math.sin(a) * 60 * k, stroke: C.acc, 'stroke-width': 14, 'stroke-linecap': 'round'}, g);
+  });
+  [-1, 1].forEach(sx => { g = hot('mleg'); el('line', {x1: cx0 + sx * 40 * k, y1: cy0, x2: cx0 + sx * MF * k, y2: cy0, stroke: '#c9a400', 'stroke-width': 13, 'stroke-linecap': 'round'}, g); });
+  g = hot('frame'); el('rect', {x: cx0 - PW * k, y: cy0 - 82 * k, width: 2 * PW * k, height: 164 * k, rx: 14, fill: C.frame}, g);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sf]) => {
+    g = hot('cservo'); el('rect', {x: cx0 + sx * 40 * k * .9 - 12, y: cy0 + sf * 64 * k - 16, width: 24, height: 32, rx: 4, fill: '#4c7ef0'}, g);
+  });
+  [-1, 1].forEach(sx => { g = hot('mservo'); el('rect', {x: cx0 + sx * 38 * k - 13, y: cy0 - 22, width: 26, height: 44, rx: 4, fill: C.blue}, g); });
+  g = hot('board'); el('rect', {x: cx0 - 38 * k * .75, y: cy0 - 42 * k * .8, width: 76 * k * .75, height: 84 * k * .8, rx: 6, fill: C.pcb}, g);
+  for (let i = 0; i < 3; i++) { el('rect', {x: cx0 - 38, y: cy0 - 6 + i * 16, width: 14, height: 8, fill: '#111'}, g); el('rect', {x: cx0 + 24, y: cy0 - 6 + i * 16, width: 14, height: 8, fill: '#111'}, g); }
+  g = hot('brain'); el('rect', {x: cx0 - 16, y: cy0 - 64, width: 32, height: 40, rx: 3, fill: '#1b2550'}, g); el('rect', {x: cx0 - 7, y: cy0 - 70, width: 14, height: 9, rx: 2, fill: '#c8c8cc'}, g);
+  txt(svg, cx0, 22, L.front, {'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: C.soft});
+  txt(svg, cx0, 412, L.rear, {'text-anchor': 'middle', 'font-size': 14, fill: C.soft});
+  function pick(key) {
+    Object.values(groups).flat().forEach(n => n.classList.remove('on'));
+    groups[key].forEach(n => n.classList.add('on'));
+    info.innerHTML = `<b>${P[key][0]}</b>${P[key][1]}`;
+  }
+  Object.keys(groups).forEach(key => groups[key].forEach(n => {
+    n.addEventListener('click', () => pick(key));
+    n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(key); } });
+  }));
+})();
+
+/* ---------- mission 2: servo explorer ---------- */
+(function servo() {
+  const svg = $('#servo'), r = $('#us'), v = $('#usV'), msg = $('#servoMsg');
+  function draw() {
+    const us = +r.value, ang = (us - 500) / 2000 * 180;   // about 0–180° for 500–2500 µs
+    v.textContent = us + ' µs';
+    svg.innerHTML = '';
+    el('rect', {x: 40, y: 50, width: 110, height: 60, rx: 8, fill: C.blue}, svg);
+    el('rect', {x: 26, y: 70, width: 138, height: 10, rx: 3, fill: C.blue}, svg);
+    txt(svg, 95, 100, 'SG90', {'text-anchor': 'middle', fill: '#fff', 'font-weight': 800, 'font-size': 14});
+    const cxh = 120, cyh = 50;
+    el('path', {d: `M ${cxh - 50} ${cyh} A 50 50 0 0 1 ${cxh + 50} ${cyh}`, fill: 'none', stroke: '#cfc9b9', 'stroke-width': 3, 'stroke-dasharray': '4 6'}, svg);
+    [0, 90, 180].forEach(a => { const x = cxh - Math.cos(a * RAD) * 62, y = cyh - Math.sin(a * RAD) * 62; txt(svg, x, y - 2, a + '°', {'text-anchor': 'middle', 'font-size': 12, fill: C.soft}); });
+    const hx = cxh - Math.cos(ang * RAD) * 44, hy = cyh - Math.sin(ang * RAD) * 44;
+    el('line', {x1: cxh, y1: cyh, x2: hx, y2: hy, stroke: C.horn, 'stroke-width': 12, 'stroke-linecap': 'round'}, svg);
+    el('line', {x1: cxh, y1: cyh, x2: hx, y2: hy, stroke: '#b9b5aa', 'stroke-width': 1.5}, svg);
+    el('circle', {cx: cxh, cy: cyh, r: 8, fill: '#fff', stroke: '#b9b5aa'}, svg);
+    const x0 = 200, w = 150, y0 = 200, h = 50, per = w / 2;
+    txt(svg, x0, 140, L.pulse, {'font-size': 13, 'font-weight': 700, fill: C.ink});
+    let d = `M ${x0} ${y0}`;
+    for (let p = 0; p < 2; p++) { const s = x0 + p * per, hi = us / 20000 * per; d += ` L ${s} ${y0 - h} L ${s + hi} ${y0 - h} L ${s + hi} ${y0} L ${s + per} ${y0}`; }
+    el('path', {d, fill: 'none', stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round'}, svg);
+    el('rect', {x: x0, y: y0 - h, width: us / 20000 * per, height: h, fill: C.acc, opacity: .6}, svg);
+    txt(svg, x0, y0 + 20, '0', {'font-size': 12, fill: C.soft}); txt(svg, x0 + per, y0 + 20, '20 ms', {'font-size': 12, fill: C.soft, 'text-anchor': 'middle'});
+    txt(svg, 40, 160, L.angle(Math.round(ang)), {'font-size': 22, 'font-weight': 800, fill: C.ink});
+    txt(svg, 40, 186, L.ms((us / 1000).toLocaleString(LOC)), {'font-size': 14, fill: C.soft});
+    msg.className = 'msg' + (Math.abs(us - 1500) <= 20 ? ' ok' : '');
+    msg.textContent = L.servoMsg(us);
+  }
+  r.addEventListener('input', draw); draw();
+})();
+
+/* ---------- mission 2: tilt lab ---------- */
+(function tiltLab() {
+  const svg = $('#tilt'), r = $('#mid'), msg = $('#tiltMsg');
+  let won = false;
+  function draw() {
+    const a = +r.value; $('#midV').textContent = a + '°';
+    svg.innerHTML = '';
+    const d = drawBack(svg, 180, 210, 1.3, a, {labels: true});
+    txt(svg, 180, 24, L.back, {'text-anchor': 'middle', 'font-size': 13, fill: C.soft, 'font-weight': 700});
+    txt(svg, 12, 24, L.left, {'font-size': 13, fill: C.soft}); txt(svg, 348, 24, L.right, {'font-size': 13, fill: C.soft, 'text-anchor': 'end'});
+    const mm = Math.round(liftOf(d));
+    msg.className = 'msg' + (mm >= 10 ? ' ok' : '');
+    msg.textContent = L.tiltMsg(a, mm);
+    if (mm >= 10 && !won) { won = true; confetti(svg); }
+  }
+  r.addEventListener('input', draw); draw();
+})();
+
+/* ---------- mission 2: gait, top view ---------- */
+(function gait() {
+  const svg = $('#gait'), spd = $('#gaitSpd'), btn = $('#gaitPause'), stepTxt = $('#gaitStep');
+  let w = Math.PI / 4, last = performance.now(), run = !reduced, off = 0;
+  const setBtn = () => { btn.textContent = run ? L.pause : L.play; };
+  setBtn();
+  btn.addEventListener('click', () => { run = !run; setBtn(); if (run) { last = performance.now(); requestAnimationFrame(frame); } });
+  $('#gaitStepBtn').addEventListener('click', () => { run = false; setBtn(); const q = Math.floor(((w % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (Math.PI / 2)); w = (q + 1) * Math.PI / 2 + Math.PI / 4; draw(); });
+  const cx0 = 180, cy0 = 205, k = 1.25;
+  function draw() {
+    $('#gaitSpdV').textContent = L.times(+spd.value);
+    svg.innerHTML = '';
+    for (let y = -40 + off % 40; y < 400; y += 40) el('line', {x1: 0, y1: y, x2: 360, y2: y, stroke: '#e2ddd0', 'stroke-width': 2}, svg);
+    txt(svg, cx0, 22, L.front, {'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: C.soft});
+    const s = Math.sin(w), c = Math.cos(w);
+    const liftL = Math.max(0, s), liftR = Math.max(0, -s);
+    // middle legs
+    [[-1, s], [1, -s]].forEach(([sx, push]) => {
+      const pushing = push > .05, x2 = cx0 + sx * MF * k;
+      el('line', {x1: cx0 + sx * 40 * k, y1: cy0, x2, y2: cy0, stroke: pushing ? C.red : '#c9a400', 'stroke-width': 13, 'stroke-linecap': 'round', opacity: pushing ? 1 : .55}, svg);
+      el('circle', {cx: x2, cy: cy0, r: 11 + (pushing ? 3 : 0), fill: pushing ? C.red : '#d8d2c2', stroke: '#fff', 'stroke-width': 3}, svg);
+      if (pushing) txt(svg, x2, cy0 + 32, '⬇ ' + L.push, {'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: C.red});
+    });
+    el('rect', {x: cx0 - PW * k, y: cy0 - 82 * k, width: 2 * PW * k, height: 164 * k, rx: 12, fill: C.frame}, svg);
+    el('rect', {x: cx0 - 30 * k, y: cy0 - 36 * k, width: 60 * k, height: 72 * k, rx: 6, fill: C.pcb}, svg);
+    // corner legs: angle from the sideways line, + = forward
+    [[-1, -1, 'FL'], [1, -1, 'FR'], [-1, 1, 'RL'], [1, 1, 'RR']].forEach(([sx, sf, n]) => {
+      const a = ((sf < 0 ? 40 : -40) + (sx < 0 ? -GAIT.A * c : GAIT.A * c)) * RAD;   // firmware: left corners −A·cos, right corners +A·cos (+ = forward)
+      const up = sx < 0 ? liftL : liftR;
+      const hx = cx0 + sx * 36 * k, hy = cy0 + sf * 62 * k, fx = hx + sx * Math.cos(a) * 58 * k, fy = hy - Math.sin(a) * 58 * k;
+      el('line', {x1: hx, y1: hy, x2: fx, y2: fy, stroke: up > .15 ? C.acc : '#55575c', 'stroke-width': 13, 'stroke-linecap': 'round'}, svg);
+      el('circle', {cx: hx, cy: hy, r: 11, fill: C.blue}, svg);
+      if (up > .15) el('ellipse', {cx: fx, cy: fy + 12, rx: 14, ry: 5, fill: '#0002'}, svg);
+      el('circle', {cx: fx, cy: fy - up * 8, r: 12 + up * 6, fill: up > .15 ? C.acc : C.frame, stroke: '#fff', 'stroke-width': 3}, svg);
+    });
+    const q = Math.floor(((w % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (Math.PI / 2));
+    stepTxt.textContent = L.steps[q];
+  }
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    w += dt * +spd.value * 2 * Math.PI / GAIT.T; off += dt * +spd.value * 30; draw();
+    if (run) requestAnimationFrame(frame);
+  }
+  spd.addEventListener('input', draw);
+  draw(); if (run) requestAnimationFrame(frame);
+})();
+
+/* ---------- mission 3: layers ---------- */
+(function sandwich() {
+  const svg = $('#sandwich'), btn = $('#sandBtn');
+  // name, colour, height, y (assembled)
+  const layers = [[L.layers[0], C.pcb, 10, 40], [L.layers[1], 'posts', 12, 50], [L.layers[2], C.frame, 10, 62], [L.layers[3], 'mid', 40, 72], [L.layers[4], C.frame, 12, 112], [L.layers[5], 'brk', 22, 124]];
+  const gap = [-70, -46, -24, 0, 26, 52];
+  let open = 1, cur = 1;
+  function draw() {
+    svg.innerHTML = '';
+    layers.forEach(([name, col, h, y], i) => {
+      const yy = y + 60 + gap[i] * cur;
+      if (col === 'posts') [34, 118].forEach(x => el('rect', {x, y: yy, width: 8, height: h, fill: '#b49a52'}, svg));
+      else if (col === 'mid') {
+        [18, 126].forEach(x => el('rect', {x, y: yy, width: 8, height: h, fill: '#b49a52'}, svg));
+        el('rect', {x: 50, y: yy + 12, width: 46, height: 26, rx: 3, fill: '#8c9196'}, svg);
+      } else if (col === 'brk') [30, 94].forEach(x => el('rect', {x, y: yy, width: 30, height: h, rx: 4, fill: C.blue}, svg));
+      else el('rect', {x: 14, y: yy, width: 120, height: h, rx: 5, fill: col}, svg);
+      if (i === 4) [16, 112].forEach(x => el('rect', {x, y: yy - 18, width: 20, height: 30, rx: 4, fill: '#4c7ef0'}, svg));
+      const ly = y + 60 + gap[i] + h / 2;                     // labels stay where the exploded layer is
+      el('line', {x1: 136, y1: yy + h / 2, x2: 144, y2: ly, stroke: '#b9b5aa', 'stroke-width': 1.5}, svg);
+      txt(svg, 146, ly + 5, name, {'font-size': 12.5, 'font-weight': 700, fill: C.ink});
+    });
+    txt(svg, 20, 18, cur < .05 ? L.together : L.dashed, {'font-size': 13, 'font-weight': 700, fill: cur < .05 ? C.green : C.soft});
+  }
+  btn.textContent = L.assemble;
+  btn.addEventListener('click', () => {
+    const from = cur, to = open ? 0 : 1, t0 = performance.now(); open = !open;
+    btn.textContent = open ? L.assemble : L.disassemble;
+    (function step(now) { const u = reduced ? 1 : clamp((now - t0) / 800, 0, 1); cur = from + (to - from) * (1 - Math.pow(1 - u, 3)); draw(); if (u < 1) requestAnimationFrame(step); })(t0);
+  });
+  draw();
+})();
+
+/* ---------- mission 4: orders and power ---------- */
+(function chain() {
+  const svg = $('#chain'), N = L.chain, xs = [20, 250, 480, 710];
+  const node = (x, y, [e, a, b], hi) => {
+    const g = el('g', {}, svg);
+    el('rect', {x, y, width: 170, height: 96, rx: 18, fill: hi ? C.acc : '#fff', stroke: '#e4dfd3', 'stroke-width': 2}, g);
+    txt(g, x + 85, y + 38, e, {'text-anchor': 'middle', 'font-size': 28});
+    txt(g, x + 85, y + 64, a, {'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: C.ink});
+    txt(g, x + 85, y + 84, b, {'text-anchor': 'middle', 'font-size': 12, fill: '#5d5c57'});
+  };
+  txt(svg, 20, 20, L.orders, {'font-size': 14, 'font-weight': 800, fill: C.soft});
+  txt(svg, 20, 196, L.current, {'font-size': 14, 'font-weight': 800, fill: C.soft});
+  el('line', {x1: xs[0] + 85, y1: 78, x2: xs[3] + 85, y2: 78, stroke: '#d9d3c4', 'stroke-width': 6, 'stroke-linecap': 'round'}, svg);
+  N.forEach((n, i) => node(xs[i], 30, n, i === 2));
+  L.chainLinks.forEach((s, i) => { if (s) txt(svg, xs[i] + 210, 148, s, {'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#8a877e'}); });
+  // power row: battery → 3.3 V (up to the brain) and → 5.9 V (up to the servos)
+  // two separate feeds from the battery: one to the 3.3 V converter, one (below) to the 5.9 V converters
+  const feeds = [`M ${xs[0] + 170} 258 L ${xs[2]} 258`, `M ${xs[0] + 85} 306 L ${xs[0] + 85} 320 L ${xs[3] + 85} 320 L ${xs[3] + 85} 306`].map(d => el('path', {d, stroke: '#f2c6c2', 'stroke-width': 6, fill: 'none', 'stroke-linejoin': 'round'}, svg));
+  el('path', {d: `M ${xs[2] + 85} 210 L ${xs[2] + 85} 126 M ${xs[3] + 85} 210 L ${xs[3] + 85} 126`, stroke: '#f2c6c2', 'stroke-width': 6, fill: 'none', 'stroke-dasharray': '2 8', 'stroke-linecap': 'round'}, svg);
+  node(xs[0], 210, L.power[0]); node(xs[2], 210, L.power[1]); node(xs[3], 210, L.power[2]);
+  const dots = [0, 1, 2].map(() => el('circle', {r: 9, cy: 78, class: 'pulse', stroke: C.ink, 'stroke-width': 2}, svg));
+  const pdots = [0, 1].map(() => el('circle', {r: 7, fill: C.red, opacity: .8}, svg));
+  let t = 0, last = performance.now();
+  (function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    dots.forEach((d, i) => { const u = ((t * .25 + i / 3) % 1); d.setAttribute('cx', xs[0] + 85 + u * (xs[3] - xs[0])); d.setAttribute('opacity', Math.sin(u * Math.PI)); });
+    pdots.forEach((d, i) => { const f = feeds[i], u = (t * (i ? .15 : .3)) % 1, pt = f.getPointAtLength(u * f.getTotalLength()); d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y); });
+    if (!reduced) requestAnimationFrame(frame);
+  })(last);
+})();
+
+/* ---------- mission 4: wiring map + game ---------- */
+const CH = [['S1', 'FL'], ['S2', 'ML'], ['S3', 'RL'], ['S4', 'FR'], ['S5', 'MR'], ['S6', 'RR']].map(([s, leg], i) => [s, leg, L.ch[i]]);
+(function wiring() {
+  const svg = $('#wiring'), info = $('#wireInfo');
+  // robot from above, front up; joints where the servos sit
+  const J = {FL: [128, 96], RL: [128, 344], ML: [104, 220], FR: [292, 96], RR: [292, 344], MR: [316, 220]};
+  txt(svg, 210, 24, L.front, {'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: C.soft});
+  [['FL', -1, -1], ['RL', -1, 1], ['FR', 1, -1], ['RR', 1, 1]].forEach(([n, sx, sf]) => { const [x, y] = J[n]; el('line', {x1: x, y1: y, x2: x + sx * 60, y2: y + sf * 50, stroke: C.acc, 'stroke-width': 12, 'stroke-linecap': 'round'}, svg); });
+  [['ML', -1], ['MR', 1]].forEach(([n, sx]) => { const [x, y] = J[n]; el('line', {x1: x, y1: y, x2: x + sx * 80, y2: y, stroke: '#c9a400', 'stroke-width': 12, 'stroke-linecap': 'round'}, svg); });
+  el('rect', {x: 112, y: 56, width: 196, height: 330, rx: 16, fill: C.frame}, svg);
+  el('rect', {x: 134, y: 120, width: 152, height: 200, rx: 8, fill: C.pcb}, svg);
+  el('rect', {x: 190, y: 124, width: 40, height: 46, rx: 3, fill: '#1b2550'}, svg);
+  txt(svg, 210, 312, L.board, {'text-anchor': 'middle', 'font-size': 13, fill: '#cfe3cf', 'font-weight': 700});
+  txt(svg, 142, 190, L.leftLegs, {'font-size': 10, fill: '#cfe3cf', 'font-weight': 700});
+  txt(svg, 278, 190, L.rightLegs, {'font-size': 10, fill: '#cfe3cf', 'font-weight': 700, 'text-anchor': 'end'});
+  const wires = el('g', {}, svg);
+  for (const n in J) {
+    const [x, y] = J[n], mid = n[0] === 'M';
+    el('rect', {x: x - 13, y: y - 16, width: 26, height: 32, rx: 4, fill: mid ? C.blue : '#4c7ef0'}, svg);
+    txt(svg, x, y + 5, mid ? L.M : L.C, {'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff'});
+  }
+  txt(svg, 210, 424, L.legend, {'text-anchor': 'middle', 'font-size': 13, fill: C.soft});
+  const ports = {};
+  CH.forEach(([s, leg, name], i) => {
+    const left = i < 3, y = 200 + (i % 3) * 32, x = left ? 142 : 248;
+    const g = el('g', {class: 'hot', tabindex: 0, role: 'button', 'aria-label': `${s} : ${name}`}, svg);
+    el('rect', {x, y, width: 30, height: 20, rx: 4, fill: '#111'}, g);
+    txt(g, x + 15, y + 15, s, {'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: C.acc});
+    ports[s] = [left ? x : x + 30, y + 10];
+    const show = () => {
+      wires.innerHTML = '';
+      const [px, py] = ports[s], [jx, jy] = J[leg];
+      const p = el('path', {d: `M ${px} ${py} C ${left ? px - 40 : px + 40} ${py}, ${jx} ${(py + jy) / 2}, ${jx} ${jy}`, fill: 'none', stroke: '#f08c00', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-dasharray': '10 8'}, wires);
+      if (p.animate && !reduced) p.animate([{strokeDashoffset: 36}, {strokeDashoffset: 0}], {duration: 600, iterations: Infinity});
+      info.textContent = `🔌 ${s} → ${name}`;
+    };
+    g.addEventListener('click', show);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  });
+  // game
+  const q = $('#wq'), btns = $('#wqBtns'), m = $('#wqMsg');
+  let score = 0, round = 0, cur;
+  btns.innerHTML = CH.map(c => `<button class="btn" type="button" data-s="${c[0]}">${c[0]}</button>`).join('');
+  function next() {
+    if (round >= 5) { q.textContent = score === 5 ? L.wqPerfect : L.wqEnd; round = 0; score = 0; setTimeout(() => { $('#wqScore').textContent = 0; next(); }, 2500); return; }
+    cur = CH[Math.floor(Math.random() * CH.length)];
+    q.textContent = L.wq(cur[2]);
+  }
+  btns.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    round++;
+    if (b.dataset.s === cur[0]) { score++; m.className = 'msg ok'; m.textContent = L.wqYes(cur[0]); }
+    else { m.className = 'msg no'; m.textContent = L.wqNo(cur[0]); }
+    $('#wqScore').textContent = score; next();
+  });
+  next();
+})();
+
+/* ---------- mission 5: calibration sim (corner leg seen from above) + rest pose ---------- */
+(function calib() {
+  const svg = $('#calib'), r = $('#trim'), msg = $('#calibMsg');
+  let err = 0, saved = false, leg = 0;
+  const newErr = () => { do { err = Math.round((Math.random() * 36 - 18) * 2) / 2; } while (Math.abs(err) < 5); r.value = 0; saved = false; leg = (leg + 1) % 4; };
+  function draw() {
+    const tr = +r.value; $('#trimV').textContent = tr.toLocaleString(LOC);
+    svg.innerHTML = '';
+    const sx = leg % 2 ? 1 : -1, sf = leg < 2 ? -1 : 1;       // which corner
+    const hx = 180 - sx * 70, hy = 130 - sf * 40;
+    el('rect', {x: sx < 0 ? hx - 6 : hx - 104, y: hy - (sf < 0 ? 0 : 140), width: 110, height: 140, rx: 10, fill: C.frame, opacity: .9}, svg);
+    el('line', {x1: hx, y1: hy, x2: hx + sx * 150, y2: hy, stroke: '#9aa', 'stroke-width': 2, 'stroke-dasharray': '5 5'}, svg);
+    const leg2 = (ang, col, op) => { const a = ang * RAD; el('line', {x1: hx, y1: hy, x2: hx + sx * Math.cos(a) * 130, y2: hy + sf * Math.sin(a) * 130, stroke: col, 'stroke-width': 16, 'stroke-linecap': 'round', opacity: op}, svg); };
+    leg2(40, '#b9b5aa', .55);
+    leg2(40 + err + tr, C.acc, 1);
+    el('circle', {cx: hx, cy: hy, r: 12, fill: C.blue}, svg);
+    txt(svg, 12, 22, L.calibLeg(L.legNames[leg]), {'font-size': 14, 'font-weight': 800, fill: C.ink});
+    txt(svg, 12, 246, L.ghost, {'font-size': 12, fill: C.soft});
+    const off = Math.abs(err + tr);
+    if (!saved) { msg.className = 'msg' + (off <= 1 ? ' ok' : ''); msg.textContent = off <= 1 ? L.calibOk : L.calibOff(off); }
+  }
+  r.addEventListener('input', () => { saved = false; draw(); });
+  $('#saveTrim').addEventListener('click', () => {
+    const off = Math.abs(err + +r.value);
+    saved = true;
+    msg.className = 'msg ' + (off <= 1 ? 'ok' : 'no');
+    msg.textContent = off <= 1 ? L.saved : L.savedBad;
+  });
+  $('#newLeg').addEventListener('click', () => { newErr(); draw(); });
+  newErr(); leg = 0; draw();
+
+  // rest pose: top view with the 40° angles, back view with the feet level
+  const p = $('#pose'), cx0 = 180, cy0 = 130, k = .9;
+  txt(p, 12, 18, L.poseTop, {'font-size': 13, 'font-weight': 800, fill: C.ink});
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sf]) => {
+    const hx = cx0 + sx * 36 * k, hy = cy0 + sf * 62 * k, a = 40 * RAD;
+    el('line', {x1: hx, y1: hy, x2: hx + sx * 80, y2: hy, stroke: '#9aa', 'stroke-width': 1.5, 'stroke-dasharray': '4 4'}, p);
+    el('line', {x1: hx, y1: hy, x2: hx + sx * Math.cos(a) * 66, y2: hy + sf * Math.sin(a) * 66, stroke: C.acc, 'stroke-width': 10, 'stroke-linecap': 'round'}, p);
+    const R = 34, x1 = hx + sx * R, y1 = hy, x2 = hx + sx * Math.cos(a) * R, y2 = hy + sf * Math.sin(a) * R;
+    el('path', {d: `M ${x1} ${y1} A ${R} ${R} 0 0 ${sx * sf > 0 ? 1 : 0} ${x2} ${y2}`, fill: 'none', stroke: C.red, 'stroke-width': 2.5}, p);
+    txt(p, hx + sx * 50, hy + sf * 20 + 4, '40°', {'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: C.red});
+  });
+  [-1, 1].forEach(sx => el('line', {x1: cx0 + sx * 40 * k, y1: cy0, x2: cx0 + sx * MF * k, y2: cy0, stroke: '#c9a400', 'stroke-width': 9, 'stroke-linecap': 'round'}, p));
+  el('rect', {x: cx0 - PW * k, y: cy0 - 82 * k, width: 2 * PW * k, height: 164 * k, rx: 10, fill: C.frame}, p);
+  txt(p, cx0, cy0 - 82 * k - 4, '↑', {'text-anchor': 'middle', 'font-size': 14, fill: C.soft, 'font-weight': 800});
+  txt(p, 12, 246, L.poseBack, {'font-size': 13, 'font-weight': 800, fill: C.ink});
+  const g2 = el('g', {}, p);
+  drawBack(g2, 180, 350, .95, 0, {});
+  el('line', {x1: 40, y1: 350, x2: 320, y2: 350, stroke: C.red, 'stroke-width': 2, 'stroke-dasharray': '6 5'}, p);
+  txt(p, 330, 344, L.sameH, {'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: C.red});
+})();
+
+/* ---------- mission 6: drive game ---------- */
+(function game() {
+  const svg = $('#game'), msg = $('#gameMsg'), st = $('#gSt');
+  const W = 7, H = 5, S = 70;
+  const BOX = [[1, 1], [2, 3], [3, 1], [4, 2], [4, 3], [5, 0], [5, 4]];
+  const FLAG = [6, 1];
+  let pos, dir, moves, busy = false, won = false;
+  const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) el('rect', {x: x * S, y: y * S, width: S, height: S, fill: (x + y) % 2 ? '#efe9db' : '#f7f2e6'}, svg);
+  BOX.forEach(([x, y]) => { el('rect', {x: x * S + 10, y: y * S + 10, width: S - 20, height: S - 20, rx: 6, fill: '#c69c6d', stroke: '#a07a4f', 'stroke-width': 3}, svg); txt(svg, x * S + S / 2, y * S + S / 2 + 6, '📦', {'text-anchor': 'middle', 'font-size': 22}); });
+  txt(svg, FLAG[0] * S + S / 2, FLAG[1] * S + S / 2 + 12, '🏁', {'text-anchor': 'middle', 'font-size': 36});
+  const bot = el('g', {}, svg);
+  [[-24, -18], [24, -18], [-26, 0], [26, 0], [-24, 18], [24, 18]].forEach(([x, y]) => el('rect', {x: x - 6, y: y - 4, width: 12, height: 8, rx: 4, fill: C.acc}, bot));
+  el('rect', {x: -16, y: -26, width: 32, height: 52, rx: 6, fill: C.frame}, bot);
+  el('rect', {x: -10, y: -14, width: 20, height: 26, rx: 3, fill: C.pcb}, bot);
+  el('path', {d: 'M -8 -26 L 0 -36 L 8 -26 Z', fill: C.red}, bot);
+  let vx, vy, va;
+  function place() { bot.setAttribute('transform', `translate(${vx * S + S / 2} ${vy * S + S / 2}) rotate(${va})`); }
+  function reset() { pos = [0, 4]; dir = 0; moves = 0; won = false; vx = 0; vy = 4; va = 0; place(); msg.className = 'msg'; msg.textContent = L.moves(0); st.textContent = L.standing; }
+  const queue = [];
+  function tween(tx, ty, ta, done) {
+    const fx = vx, fy = vy, fa = va, t0 = performance.now(); busy = true; st.textContent = L.walking;
+    (function step(now) {
+      const u = reduced ? 1 : clamp((now - t0) / 420, 0, 1), e = 1 - Math.pow(1 - u, 3);
+      vx = fx + (tx - fx) * e; vy = fy + (ty - fy) * e; va = fa + (ta - fa) * e; place();
+      if (u < 1) requestAnimationFrame(step); else { busy = false; st.textContent = L.standing; if (done) done(); if (!busy && queue.length) cmd(queue.shift()); }
+    })(t0);
+  }
+  function cmd(c) {
+    if (c === 'reset') { queue.length = 0; return reset(); }
+    if (c === 's') { queue.length = 0; st.textContent = L.stopped; return; }
+    if (won) return;
+    if (busy) { if (queue.length < 20) queue.push(c); return; }
+    moves++;
+    if (c === 'l' || c === 'r') { dir = (dir + (c === 'r' ? 1 : 3)) % 4; tween(vx, vy, va + (c === 'r' ? 90 : -90)); }
+    else {
+      const [dx, dy] = DIRS[dir], sgn = c === 'f' ? 1 : -1, nx = pos[0] + dx * sgn, ny = pos[1] + dy * sgn;
+      const blocked = nx < 0 || ny < 0 || nx >= W || ny >= H || BOX.some(b => b[0] === nx && b[1] === ny);
+      if (blocked) { tween(vx + dx * sgn * .18, vy + dy * sgn * .18, va, () => tween(pos[0], pos[1], va)); msg.className = 'msg no'; msg.textContent = L.bonk(moves); return; }
+      pos = [nx, ny];
+      tween(nx, ny, va, () => {
+        if (nx === FLAG[0] && ny === FLAG[1]) { won = true; msg.className = 'msg ok'; msg.textContent = L.win(moves); if (moves <= 14) confetti(svg); }
+      });
+    }
+    if (!won) { msg.className = 'msg'; msg.textContent = L.moves(moves); }
+  }
+  document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => cmd(b.dataset.g)));
+  reset();
+})();
+
+/* ---------- mission 6: test log ---------- */
+(function log() {
+  const body = $('#logBody');
+  for (let i = 0; i < 4; i++) {
+    const row = state.log[i] || ['', ''];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><b>${i + 1}</b></td><td><input type="text" aria-label="${L.logA(i + 1)}" value=""></td><td><input type="text" aria-label="${L.logB(i + 1)}" value=""></td>`;
+    const [a, b] = tr.querySelectorAll('input'); a.value = row[0]; b.value = row[1];
+    [a, b].forEach(inp => inp.addEventListener('input', () => { state.log[i] = [a.value, b.value]; save(); }));
+    body.appendChild(tr);
+  }
+})();
+
+/* ---------- mission 7: diploma ---------- */
+(function cert() {
+  const name = $('#certName');
+  name.value = state.name;
+  const upd = () => { $('#certWho').textContent = name.value.trim() || '…'; state.name = name.value; save(); };
+  name.addEventListener('input', upd); upd();
+  $('#certDate').textContent = new Date().toLocaleDateString(LOC, {day: 'numeric', month: 'long', year: 'numeric'});
+  $('#printCert').addEventListener('click', () => {
+    document.body.classList.add('print-cert'); window.print();
+    setTimeout(() => document.body.classList.remove('print-cert'), 500);
+  });
+})();
+
+renderProgress();
+</script>
+</body>
+</html>

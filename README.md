@@ -13,6 +13,7 @@ Un dossier par projet, avec tout ce qu'il faut pour le présenter et l'animer : 
 | Projet | Page d'accueil | Code et matériel |
 |---|---|---|
 | Robot quadrupède (atelier dès 12 ans) | [quadruped-robot/index.html](quadruped-robot/index.html) · [en ligne](https://abourdim.github.io/workshop-diy-kits/quadruped-robot/) | [github.com/abourdim/quadruped-robot](https://github.com/abourdim/quadruped-robot) |
+| Robot hexapode (atelier dès 12 ans) | [hexapod-robot/index.html](hexapod-robot/index.html) · [en ligne](https://abourdim.github.io/workshop-diy-kits/hexapod-robot/) | [github.com/abourdim/hexapod-robot](https://github.com/abourdim/hexapod-robot) |
 
 ## Rangement
 

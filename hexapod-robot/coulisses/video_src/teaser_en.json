@@ -1,0 +1,45 @@
+{
+ "name": "teaser_en",
+ "lang": "en",
+ "project": "Hexapod robot",
+ "shots": [
+  {
+   "image": "img/robot_3q.png",
+   "motion": "zoom",
+   "title": "Six legs,",
+   "highlight": "six motors."
+  },
+  {
+   "image": "img/carte.png",
+   "motion": "pan",
+   "title": "Its board:",
+   "highlight": "designed.",
+   "caption": "ESP32‑C3 · 6 servo outputs · 2S LiPo"
+  },
+  {
+   "image": "img/robot_face.png",
+   "motion": "zoom",
+   "title": "It tilts to",
+   "highlight": "lift its legs.",
+   "caption": "20° in the middle = 12 mm of lift"
+  },
+  {
+   "image": "img/telephone.png",
+   "motion": "rise",
+   "title": "You drive it",
+   "highlight": "from your phone."
+  }
+ ],
+ "end": {
+  "title": "First steps,",
+  "highlight": "coming soon.",
+  "caption": "github.com/abourdim/hexapod-robot"
+ },
+ "voice": [
+  "Six legs, and only six motors.",
+  "Its circuit board is designed.",
+  "It tilts to lift its legs.",
+  "And you drive it from your phone.",
+  "First steps, coming soon."
+ ]
+}

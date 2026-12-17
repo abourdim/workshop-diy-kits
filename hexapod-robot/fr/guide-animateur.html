@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="handmade">  <!-- interactive page: tools/md2html.py must not overwrite it -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot hexapode — guide de l'animateur · workshop-diy.org</title>
+<link href="../robot_3d/lib/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#ececec;--ink:#17181a;--soft:#5b5b5b;--line:#dcdcdc;--card:#fff;--panel:#f4f4f4;--acc:#ffd400;--blue:#2f62d6;--frame:#2b2c2f;--green:#1f9d55;--red:#e0483e;--orange:#f08c00;--pcb:#2e4a2f;--r:20px;--shadow:0 2px 0 #0000000a,0 10px 28px #0000000f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;letter-spacing:-.01em;margin:0}
+p{margin:0 0 10px;max-width:70ch}
+button,input,select{font:inherit}
+button{cursor:pointer}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:5px}
+.brand{display:flex;align-items:center;gap:18px;padding:14px max(4vw,16px)}
+.brand svg{height:56px;width:auto;flex:none;color:var(--ink)}
+.brand .sep{width:2px;align-self:stretch;background:var(--line)}
+.brand .pt{font-weight:700;font-size:21px;line-height:1.1}
+.brand .pb{font-size:14px;color:var(--soft)}
+.brand .pb a{font-weight:700;text-decoration:none;border-bottom:3px solid var(--acc)}
+footer.brand{border-top:1px solid var(--line);margin-top:40px}
+nav.toc{position:sticky;top:0;z-index:20;background:#ecececeb;backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px max(4vw,12px);display:flex;gap:6px;overflow-x:auto;max-width:1240px;scrollbar-width:none}
+nav.toc li{flex:none}
+nav.toc a{display:block;white-space:nowrap;text-decoration:none;padding:7px 13px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:600;font-size:14.5px}
+nav.toc a.on{border-color:var(--acc);background:#fff8cc}
+main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+section.s{padding:50px 0 6px;scroll-margin-top:60px}
+.shead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.shead .n{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:var(--acc);font-weight:800;font-size:26px;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.shead h2{font-size:clamp(28px,4vw,40px)}
+.shead small{display:block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.grid{display:grid;gap:18px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:22px;margin-bottom:10px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--panel);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.stage{background:var(--panel);border-radius:14px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700}
+.btn.y{background:var(--acc);border-color:var(--acc)}
+.btn.k{background:var(--ink);color:#fff}
+.btn:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+label.rng{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;font-weight:600}
+input[type=range]{accent-color:var(--ink);height:26px;width:100%}
+input[type=date],input[type=time],input[type=number]{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.val{font-variant-numeric:tabular-nums;font-weight:800;min-width:3.5em;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center;padding:36px 0 6px}
+.hero h1{font-size:clamp(38px,5.6vw,64px)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--acc) 58%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.warn{position:relative;margin-top:6px;padding:18px 20px 18px 20px;border-radius:18px;background:var(--ink);color:#fff;overflow:hidden}
+.warn b{color:var(--acc)}
+.warn .stamp{position:absolute;right:-10px;top:12px;transform:rotate(12deg);border:4px solid var(--acc);color:var(--acc);font-weight:900;padding:4px 12px;border-radius:8px;font-size:15px;letter-spacing:.06em;animation:stamp 2.6s ease-in-out infinite}
+@keyframes stamp{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(9deg) scale(1.06)}}
+.warn p{max-width:none;padding-right:110px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.warn p{padding-right:0;padding-top:30px}}
+
+/* live */
+.live{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.live .ring{width:150px;height:150px}
+.live .now{font-size:28px;font-weight:800;line-height:1.1}
+.live .next{color:var(--soft);font-weight:600;margin-top:6px}
+.timeline{position:relative;margin-top:18px}
+.timeline svg{display:block;width:100%;height:auto}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.scrollx svg{min-width:780px}.live{grid-template-columns:1fr;justify-items:start}.live .ring{width:120px;height:120px}.scrollx::after{content:'← glisse →';display:block;text-align:center;font-size:12px;color:var(--soft);padding:4px 0}}
+
+/* counters */
+.counts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px}
+.count{background:var(--panel);border-radius:16px;padding:12px 14px}
+.count b{display:block;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:14px;color:var(--soft);font-weight:600}
+.robots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:40px}
+.robots i{font-style:normal;font-size:26px;animation:popin .35s both}
+@keyframes popin{from{transform:scale(0) rotate(-20deg);opacity:0}}
+
+/* roles */
+.roles .row{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.who{display:flex;gap:4px;justify-content:flex-end}
+.who i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:17px}
+.who i.a{background:#dbe6ff}.who i.k{background:#fff1a6}
+.who i.off{opacity:.15;filter:grayscale(1)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:14.5px;margin:6px 0 4px}
+
+/* missions */
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mtabs button{min-height:44px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700}
+.mtabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc)}
+.mpanel{display:grid;grid-template-columns:200px 1fr;gap:22px}
+.mpanel[hidden]{display:none}
+.mpanel:not([hidden]){animation:popin .3s both}
+@media (max-width:760px){.mpanel{grid-template-columns:1fr}}
+.mside{text-align:center}
+.mside .emoji{font-size:54px;display:block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bubble{position:relative;background:#fff8cc;border-radius:16px;padding:10px 14px;margin:8px 0 8px 14px;font-weight:600}
+.bubble::before{content:"🗣️";position:absolute;left:-18px;top:6px;font-size:18px}
+.check{display:flex;gap:10px;align-items:flex-start;background:#e6f6ec;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:600}
+.check::before{content:"✓";display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:900}
+.mpanel ul{margin:6px 0;padding-left:20px}
+.mpanel h4{margin:14px 0 4px;font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+
+/* prep */
+.prep li{display:grid;grid-template-columns:auto 92px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.prep{list-style:none;margin:0;padding:0}
+.prep input{width:24px;height:24px;accent-color:var(--green);margin-top:2px}
+.prep .d{font-weight:800;font-variant-numeric:tabular-nums;font-size:14.5px}
+.prep .d small{display:block;color:var(--soft);font-weight:600}
+.prep li.ok{opacity:.55}
+.prep li.ok .t{text-decoration:line-through}
+
+/* safety */
+.pics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.pic{background:var(--panel);border-radius:16px;padding:14px;font-weight:600;font-size:15.5px}
+.pic .ic{font-size:34px;display:block}
+.ledbox{display:flex;gap:12px;align-items:center;font-weight:700}
+.ledbox i{width:24px;height:24px;border-radius:50%;background:#3b82f6;box-shadow:0 0 12px #3b82f6;animation:blink var(--p,1.6s) steps(1) infinite;flex:none}
+@keyframes blink{50%{opacity:.12;box-shadow:none}}
+
+/* tree */
+.tree .q{font-size:22px;font-weight:800;margin-bottom:12px}
+.tree .opts{display:flex;flex-wrap:wrap;gap:8px}
+.tree .opts button{min-height:46px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;text-align:left}
+.tree .opts button:hover{border-color:var(--acc)}
+.tree .ans{background:#e6f6ec;border-radius:16px;padding:14px 16px;font-weight:600;animation:popin .3s both}
+.tree .crumbs{font-size:14px;color:var(--soft);margin-bottom:8px;min-height:1.4em}
+details.all{margin-top:16px}
+details.all summary{cursor:pointer;font-weight:700}
+.go{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{nav.toc,.ctrl,.mtabs,.tree{display:none!important}.card{box-shadow:none;break-inside:avoid}.mpanel[hidden]{display:grid!important}}
+
+.langs{margin-inline-start:auto;display:flex;gap:4px;flex:none;direction:ltr}
+.langs a{text-decoration:none;font:700 14px/1 "Hanken Grotesk",system-ui,sans-serif;padding:8px 11px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.langs a[aria-current]{background:var(--acc);border-color:var(--acc)}
+.langs a:lang(ar){font-family:"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif}
+@media print{.langs{display:none}}
+@media (max-width:600px){header.brand{flex-wrap:wrap}.langs{flex-basis:100%;margin-inline-start:0;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<header class="brand">
+  <span data-logo></span><div class="sep"></div>
+  <div><div class="pt">Robot hexapode</div><div class="pb">powered by <a href="https://workshop-diy.org">workshop-diy.org</a></div></div>
+<nav class="langs" aria-label="Langue · Language · اللغة"><a href="../fr/guide-animateur.html" hreflang="fr" lang="fr" aria-current="page">FR</a><a href="../en/guide-animateur-en.html" hreflang="en" lang="en">EN</a><a href="../ar/guide-animateur-ar.html" hreflang="ar" lang="ar">عربي</a></nav>
+</header>
+<nav class="toc" aria-label="Sommaire"><ol id="toc"></ol></nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <small style="font-weight:800;letter-spacing:.08em;color:var(--soft)">GUIDE DE L'ANIMATEUR</small>
+    <h1>Un robot à six pattes avec <em>des enfants de 12 ans</em></h1>
+    <div class="chips"><span>⏱️ une journée, 6 h</span><span>🧒 environ 12 ans</span><span>👫 2 enfants par robot</span><span>🏅 7 missions, 7 badges</span></div>
+    <p>Carnet des enfants : <a href="../fr/atelier.html">atelier.html</a> · version texte : <a href="guide-animateur.md">guide-animateur.md</a> · dépôt : <a href="https://github.com/abourdim/hexapod-robot">github.com/abourdim/hexapod-robot</a></p>
+    <div class="warn"><span class="stamp">PILOTE D'ABORD</span>
+      <p><b>À lire avant tout.</b> Ce robot n'a encore jamais été monté ni testé sur du vrai matériel : les cartes passent les contrôles KiCad, le châssis n'a aucune collision en CAO sur ±30°, le firmware compile, mais c'est tout. <b>Monte un robot pilote complet avant d'animer l'atelier.</b> Il sert à valider les pièces, la calibration, les temps et les réglages de marche (<code style="background:#333;color:#fff">CORNER_AMP</code>, <code style="background:#333;color:#fff">MID_AMP</code>, <code style="background:#333;color:#fff">GAIT_PERIOD_S</code>).</p>
+      <p>À surveiller sur le pilote : le <b>couple des pattes du milieu</b> (environ 0,7 kg·cm estimé pour 1,8 kg·cm disponibles, pas encore mesuré) et la <b>chaleur des servos</b> (alimentés en 5,9 V, en haut de la plage du SG90).</p>
+      <p style="margin:0">Avec les enfants, la fin de journée est une <b>tentative de premiers pas</b>. Dis-le comme une chance : « Vous êtes les premiers testeurs de ce robot ! »</p>
+    </div>
+  </div>
+  <div class="stage"><svg id="heroBot" viewBox="0 0 420 300" role="img" aria-label="Le robot vu de derrière, qui penche d'un côté puis de l'autre"></svg></div>
+</section>
+
+<!-- 1 LIVE + DAY -->
+<section class="s" id="s-jour">
+  <div class="shead"><div class="n">1</div><div><small>Le jour J</small><h2>La journée en direct</h2></div></div>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Mode direct</span>
+      <div class="live">
+        <svg class="ring" id="ring" viewBox="0 0 150 150" role="img" aria-label="Temps restant dans la séquence"></svg>
+        <div>
+          <div class="now" id="liveNow">—</div>
+          <div class="next" id="liveNext"></div>
+          <div class="ctrl">
+            <label style="font-weight:600">Début <input type="time" id="startT" value="09:00"></label>
+            <button class="btn y" id="simBtn">▶ Simuler la journée</button>
+            <button class="btn" id="liveBtn">🕒 Heure réelle</button>
+          </div>
+        </div>
+      </div>
+      <div class="timeline scrollx"><svg id="day" viewBox="0 0 1000 150" role="img" aria-label="Frise de la journée"></svg></div>
+      <p style="font-size:15px;color:var(--soft)">Projette cette frise ou garde-la sur ton téléphone : elle montre la mission en cours et le temps restant. Si une mission déborde, raccourcis la mission 6 plutôt que de presser le montage ou la pose des pattes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ORGANISATION -->
+<section class="s" id="s-orga">
+  <div class="shead"><div class="n">2</div><div><small>Public et organisation</small><h2>Combien de quoi&nbsp;?</h2></div></div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Calculateur</span>
+      <h3>Combien d'enfants viennent&nbsp;?</h3>
+      <label class="rng">Enfants <input type="range" id="kids" min="4" max="16" step="1" value="10"><span class="val" id="kidsV">10</span></label>
+      <div class="robots" id="robotIcons" aria-hidden="true"></div>
+      <div class="counts" id="counts"></div>
+      <p style="font-size:14.5px;color:var(--soft);margin-top:10px">Conseillé : 8 à 12 enfants. Au-delà, ajoute un adulte et prévois plus de temps aux missions 4 et 5.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Plan de salle</span>
+      <h3>Installe la salle comme ça</h3>
+      <div class="stage"><svg id="room" viewBox="0 0 520 380" role="img" aria-label="Plan de salle"></svg></div>
+    </div>
+    <div class="card wide roles">
+      <span class="tag">Qui fait quoi</span>
+      <h3>Ce que fait l'adulte, ce que font les enfants</h3>
+      <div class="legend"><span>🧑‍🏫 adulte</span><span>🧒 enfants</span></div>
+      <div id="roles"></div>
+      <p style="margin-top:12px"><b>Dans chaque binôme</b>, les rôles s'échangent à chaque mission : le <b>lecteur</b> lit l'étape à voix haute, le <b>monteur</b> fait, et les deux vérifient avant de cocher. <b>Pas de soudure ni de fer chaud pour les enfants</b> : les inserts filetés sont posés au fer avant l'atelier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 COMMAND CHAIN + GAIT -->
+<section class="s" id="s-cmd">
+  <div class="shead"><div class="n">3</div><div><small>À montrer en mission 2, à garder pour le dépannage</small><h2>Comment le robot est commandé et comment il marche</h2></div></div>
+  <div class="grid">
+    <div class="card wide">
+      <div class="stage scrollx"><svg id="chain" viewBox="0 0 1000 330" role="img" aria-label="Chaîne de commande et d'alimentation"></svg></div>
+      <div class="legend" style="margin-top:10px"><span>🟡 les ordres (données)</span><span>🔴 l'énergie (alimentation)</span></div>
+      <p style="margin-top:8px"><b>Version enfant :</b> « Le téléphone parle au cerveau par Wi‑Fi. Le cerveau envoie directement à chacun des 6 moteurs la position où il doit aller. La carte transforme la tension de la batterie : 5,9 V pour les moteurs, 3,3 V pour le cerveau. »</p>
+    </div>
+    <div class="card wide">
+      <span class="tag">La marche en 4 temps</span>
+      <h3>Ce que font les 6 servos pendant un pas</h3>
+      <div class="stage scrollx"><svg id="gaitChart" viewBox="0 0 1000 300" role="img" aria-label="Angles des servos pendant un cycle de marche"></svg></div>
+      <div class="ctrl"><button class="btn y" id="gaitPlay">⏸ Pause</button><span id="gaitInfo" style="font-weight:700"></span></div>
+      <p style="margin-top:8px">Un cycle dure <b>2,0 s</b> à pleine vitesse (<code>GAIT_PERIOD_S</code>) ; le curseur <i>Speed</i> change la cadence (de 40 % à 100 %), pas l'amplitude. Les coins balancent de ±22° (<code>CORNER_AMP</code>), les milieux appuient de 20° (<code>MID_AMP</code>), un quart de tour en avance. Quand le milieu gauche appuie, <b>les coins gauches se lèvent</b> d'environ 12 mm et le robot tient sur un <b>trépied</b> : les deux coins de droite et le milieu gauche.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 MISSIONS -->
+<section class="s" id="s-missions">
+  <div class="shead"><div class="n">4</div><div><small>Le déroulé</small><h2>Les 7 missions</h2></div></div>
+  <div class="card">
+    <div class="mtabs" role="tablist" id="mtabs"></div>
+    <div id="mpanels"></div>
+  </div>
+</section>
+
+<!-- 5 PREP -->
+<section class="s" id="s-prep">
+  <div class="shead"><div class="n">5</div><div><small>Avant le jour J</small><h2>Préparation en amont</h2></div></div>
+  <div class="grid">
+    <div class="card wide">
+      <div class="ctrl" style="margin-top:0"><label style="font-weight:700">📅 Date de l'atelier <input type="date" id="wsDate"></label><span id="prepProg" style="font-weight:800"></span></div>
+      <div class="stage scrollx" style="margin-top:14px"><svg id="gantt" viewBox="0 0 1000 250" role="img" aria-label="Calendrier de préparation"></svg></div>
+      <ol class="prep" id="prep"></ol>
+      <p style="font-size:14.5px;color:var(--soft);margin-top:10px">Les délais sont des estimations à confirmer au moment de commander : fabrication, stock et livraison varient. Les cases cochées restent enregistrées dans ce navigateur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 SAFETY -->
+<section class="s" id="s-secu">
+  <div class="shead"><div class="n">6</div><div><small>À présenter en mission 1 et à afficher</small><h2>Sécurité</h2></div></div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Les 3 règles batterie (à faire répéter)</span>
+      <div class="pics">
+        <div class="pic"><span class="ic">🔌❌</span>Batterie <b>débranchée</b> tant qu'un adulte n'a pas vérifié le câblage.</div>
+        <div class="pic"><span class="ic">🔋🚫</span>On ne perce, ne plie, n'écrase pas. On ne touche jamais les deux broches ensemble.</div>
+        <div class="pic"><span class="ic">🛑🙋</span>Le robot s'arrête tout seul ? Il faut recharger : on appelle un adulte.</div>
+      </div>
+      <h3 style="margin-top:18px">Pour l'animateur</h3>
+      <ul>
+        <li>Batterie gonflée ou abîmée : mise de côté immédiatement.</li>
+        <li>La LiPo 2S se charge <b>uniquement avec un chargeur équilibreur 2S</b>, sous surveillance, dans un sac ignifuge. L'USB‑C du Super Mini n'alimente que la logique : il ne charge pas la batterie.</li>
+        <li><b>Super Mini toujours dans le sens marqué</b> (5V sur 5V) : à l'envers, le 3,3 V et le 5 V arrivent sur des broches de données.</li>
+        <li>Fer à souder et inserts : avant l'atelier, par un adulte. Pas de fer chaud dans la salle le jour J.</li>
+        <li>Doigts hors des pattes pendant <i>Centre all</i>, <i>Test</i> et les flèches. Essais au sol, jamais au bord d'une table.</li>
+        <li>Pas de cutter ni de perceuse pour les enfants. Petites vis dans un bac.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Jauge batterie</span>
+      <h3>Ce que fait le robot selon la tension</h3>
+      <div class="stage"><svg id="gauge" viewBox="0 0 420 210" role="img" aria-label="Jauge de tension de la batterie 2S"></svg></div>
+      <div class="ctrl"><label class="rng">Tension <input type="range" id="volt" min="6.0" max="8.4" step="0.05" value="7.8"><span class="val" id="voltV"></span></label></div>
+      <div class="ledbox" id="voltLed"><i></i><span></span></div>
+      <p style="font-size:14.5px;color:var(--soft);margin-top:10px">Sous 6,6 V, les servos sont coupés et <b>restent coupés jusqu'au redémarrage</b> : recharge, puis éteins et rallume le robot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 MATERIAL -->
+<section class="s" id="s-mat">
+  <div class="shead"><div class="n">7</div><div><small>Calculé pour <span id="matKids">10</span> enfants</small><h2>Matériel</h2></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag">Par robot</span><table id="perRobot"></table>
+      <p style="font-size:14px;color:var(--soft);margin-top:10px">Plaques en FR4 : boulons M2 × 8 + écrous pour les servos de coin, vis M3 × 5 pour les supports du milieu. Plaques découpées au laser : boulons M2 + écrous pour les servos de coin.</p></div>
+    <div class="card"><span class="tag">Matériel commun</span><table id="common"></table></div>
+  </div>
+</section>
+
+<!-- 8 TROUBLESHOOTING -->
+<section class="s" id="s-panne">
+  <div class="shead"><div class="n">8</div><div><small>Le robot fait quelque chose de bizarre</small><h2>Dépannage guidé</h2></div></div>
+  <div class="grid">
+    <div class="card wide tree">
+      <div class="crumbs" id="crumbs"></div>
+      <div id="tree" aria-live="polite"></div>
+      <div class="ctrl"><button class="btn" id="treeBack">↩ Recommencer</button></div>
+      <details class="all"><summary>Voir toutes les pannes en tableau</summary><table id="panTable"></table></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 FURTHER -->
+<section class="s" id="s-plus">
+  <div class="shead"><div class="n">9</div><div><small>Pour les rapides ou un deuxième atelier</small><h2>Pour aller plus loin</h2></div></div>
+  <div class="pics">
+    <div class="pic"><span class="ic">🦗</span><b>Changer la marche</b> : pas plus grand (<code>CORNER_AMP</code>), bascule plus forte (<code>MID_AMP</code>), cadence plus rapide (<code>GAIT_PERIOD_S</code>), et comparer.</div>
+    <div class="pic"><span class="ic">⌨️</span><b>Piloter au clavier</b> par le moniteur série (115200) : <code>w</code> <code>s</code> <code>a</code> <code>d</code>, espace pour arrêter, <code>c</code> pour centrer.</div>
+    <div class="pic"><span class="ic">💃</span><b>Inventer un mouvement</b> : se dandiner, saluer avec une patte de coin, faire « oui » avec les pattes du milieu.</div>
+    <div class="pic"><span class="ic">📡</span><b>Ajouter un capteur</b> sur la barrette AUX (3,3 V, GND, SDA GPIO 20, SCL GPIO 21, GPIO 2) : distance, lumière, bouton.</div>
+    <div class="pic"><span class="ic">🟩</span><b>Pattes et plaques en circuit imprimé</b> (<code>hexapod_legs_pcb/</code>, <code>hexapod_plates_pcb/</code>) : les pattes de coin se soudent à 90°, pour des plus grands, avec un adulte.</div>
+  </div>
+</section>
+</main>
+
+<footer class="brand">
+  <span data-logo></span><div class="sep"></div>
+  <div><div class="pt">Robot hexapode</div><div class="pb">powered by <a href="https://workshop-diy.org">workshop-diy.org</a></div></div>
+</footer>
+
+<script>
+'use strict';
+const NS = 'http://www.w3.org/2000/svg', $ = s => document.querySelector(s);
+const el = (t, a = {}, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+const txt = (p, x, y, s, a = {}) => { const t = el('text', Object.assign({x, y}, a), p); t.textContent = s; return t; };
+const RAD = Math.PI / 180, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {acc: '#ffd400', blue: '#2f62d6', frame: '#2b2c2f', pcb: '#2e4a2f', ink: '#17181a', soft: '#8a8a8a', green: '#1f9d55', red: '#e0483e', orange: '#f08c00'};
+const LOGO = `<svg role="img" aria-label="workshop-diy" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="77.139885 78.322945 253.991455 136.254120">
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M187.423706,152.869797C187.478333,152.738831,187.655853,152.631668,187.818207,152.631668C188.090317,152.631668,190.483124,151.543793,191.616806,150.904663C191.883423,150.754349,193.032593,149.992432,194.170502,149.211517C197.431274,146.973755,199.240906,146.236755,202.587189,145.783752C203.799835,145.619583,204.629318,145.619736,205.933762,145.784378C212.620331,146.628281,217.423569,150.723984,219.325882,157.203781C219.72139,158.550934,219.771454,162.692093,219.406631,163.88208C218.187943,167.857361,216.579514,170.301239,213.792847,172.411835C209.455261,175.697083,203.83429,176.563141,198.809494,174.720413C197.244873,174.146637,196.144424,173.544434,194.478638,172.350433C191.905991,170.506454,190.53334,169.740753,188.031555,168.754135L187.293335,168.462997L187.308884,160.785461C187.317429,156.56282,187.36911,153.000763,187.423706,152.869797zM208.415588,151.261307L201.927002,151.261307L201.927002,154.5056L208.415588,154.5056L208.415588,151.261307zM195.438385,167.485199L192.194092,167.485199L192.194092,151.263702L195.438385,151.263702L195.438385,167.485199zM214.904205,167.485199L211.659897,167.485199L211.659897,151.263702L214.904205,151.263702L214.904205,167.485199zM201.927002,173.973801L198.682693,173.973801L198.682693,164.240906L205.171295,164.240906L205.171295,160.996597L201.927002,160.996597L201.927002,157.752304L208.415588,157.752304L208.415588,167.485199L201.927002,167.485199L201.927002,173.973801z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M173.301086,159.585083C173.612106,158.491119,173.874039,158.032059,174.626434,157.262268C175.395889,156.475021,176.401733,155.870239,176.941635,155.870239C177.36203,155.870239,177.647339,155.263535,177.647339,154.369537C177.647339,153.240067,178.097351,153.01268,180.332611,153.01268C181.328247,153.01268,182.282974,153.064713,182.454239,153.128311C182.730774,153.231003,182.765625,154.070618,182.765625,160.629913C182.765625,166.947327,182.723099,168.050049,182.471725,168.251938C182.069794,168.574738,178.407364,168.435822,177.965607,168.081009C177.75119,167.908813,177.647324,167.518738,177.647324,166.885712L177.647324,165.94603L176.584106,165.490997C175.198334,164.897919,174.243912,164.070435,173.733398,163.019424C173.265182,162.055481,173.060654,160.43071,173.301086,159.585083z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M153.601929,182.059692C154.740814,179.364502,156.707062,177.959259,159.536469,177.818451C160.701721,177.760437,161.251312,177.831604,162.144165,178.156082C163.450592,178.630859,165.150406,180.036514,165.749542,181.137527L166.150391,181.874146L171.23761,181.874146C175.554565,181.874146,176.349976,181.830872,176.490891,181.588379C176.673401,181.274307,177.547806,179.367874,178.631622,176.921021C179.274582,175.469437,179.523499,174.921753,180.081848,173.730072L180.595093,172.634674L182.95993,172.634674C184.912933,172.634674,185.324768,172.683594,185.324768,172.915649C185.324768,173.07019,185.049423,173.777435,184.712891,174.487305C184.376358,175.197189,183.943024,176.163757,183.749908,176.635269C183.556793,177.106766,183.115692,178.092621,182.769699,178.826065C182.423691,179.559509,182.025787,180.416779,181.885452,180.73111C181.745102,181.045441,181.453796,181.6884,181.238083,182.159897C181.022369,182.631409,180.643311,183.488678,180.395737,184.064957C179.824722,185.394073,179.204605,186.048218,178.254486,186.3237C177.765457,186.465485,175.502716,186.541504,171.771988,186.541504L166.040741,186.541504L165.659912,187.255905C165.138397,188.234222,163.85675,189.437042,162.748398,189.988312C161.961212,190.379837,161.551163,190.446259,159.943237,190.442749C158.273651,190.439087,157.93721,190.378052,156.97731,189.904602C155.279343,189.067123,154.253754,187.938721,153.568604,186.154144C153.151855,185.06868,153.167999,183.086639,153.601929,182.059692z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M153.70961,134.681961C154.933441,131.8022,158.021027,130.114639,160.98288,130.70665C163.119888,131.133804,164.512604,132.063324,165.540604,133.74852L166.13118,134.71666L172.036896,134.724625C179.724121,134.734985,179.189514,134.531769,180.806213,138.05806C181.046387,138.58194,181.506516,139.56781,181.828705,140.248856C182.150894,140.929916,182.572266,141.873413,182.765106,142.34552C182.957932,142.817627,183.418945,143.846344,183.789566,144.631577C184.160187,145.416794,184.582855,146.359299,184.72879,146.726013C184.874741,147.092743,185.068542,147.474228,185.159454,147.573761C185.250381,147.673309,185.324768,147.911697,185.324768,148.103516C185.324768,148.42543,185.139572,148.448166,182.920441,148.398804C180.143387,148.337021,180.601318,148.697861,179.105072,145.392487C178.607056,144.292328,177.979095,142.920685,177.709595,142.344406C177.440109,141.768127,177.087021,140.996597,176.924942,140.629868C176.762878,140.263153,176.561615,139.834503,176.477676,139.677338C176.349091,139.436539,175.522827,139.383606,171.225388,139.340881L166.125702,139.290192L165.734726,140.000244C165.222015,140.931427,163.772217,142.287949,162.807831,142.738846C160.99057,143.588516,158.677109,143.612717,156.992996,142.799698C155.47348,142.066116,154.281479,140.67366,153.456284,138.668228C153.079697,137.753036,153.198425,135.884811,153.70961,134.681961z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M142.359467,157.940231C142.509399,157.475464,142.773041,156.807739,142.945313,156.45639C143.301086,155.73085,144.960602,154.086121,145.719666,153.706772C147.453094,152.840485,150.120728,152.779083,151.897141,153.564621C153.038162,154.069183,154.633179,155.561859,155.143616,156.602798L155.49057,157.310364L162.396606,157.310364L169.302643,157.310364L169.245392,159.621033L169.188141,161.931702L162.336823,161.983459L155.485474,162.035233L154.951477,162.917023C154.333344,163.937775,152.845825,165.267944,151.815979,165.720886C151.320953,165.938599,150.48027,166.037445,149.070404,166.043716C147.337799,166.051422,146.909668,165.986923,146.165497,165.606079C144.226196,164.613617,142.876617,163.016098,142.361877,161.103683C141.998642,159.754135,141.998108,159.060349,142.359467,157.940231z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M259.791718,157.665863L264.87912,148.034195L272.338226,148.034195L263.03244,163.730896L263.03244,174.991974L256.261322,174.991974L256.261322,164.07489L246.792618,148.034195L254.505173,148.034195L259.791718,157.665863z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M240.369812,152.741394L236.495438,152.741394L236.495438,170.284775L240.369812,170.284775L240.369812,174.991974L225.849915,174.991974L225.849915,170.284775L229.724304,170.284775L229.724304,152.741394L225.849915,152.741394L225.849915,148.034195L240.369812,148.034195L240.369812,152.741394z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.789734,195.730286L203.964523,195.730286L203.964523,199.334839L330.789734,199.334839L330.789734,195.730286z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.789551,203.350861L161.68924,203.350861L161.68924,206.955414L330.789551,206.955414L330.789551,203.350861z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.790314,210.972504L77.139885,210.972504L77.139885,214.577057L330.790314,214.577057L330.790314,210.972504z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M199.007599,92.751289L211.076767,107.812828L202.108658,108.433113L193.221268,96.996552L191.912918,99.119194L192.604614,109.090935L185.184021,109.604782L183.137482,80.08474L190.55806,79.571373L191.466415,92.675797L200.002396,78.91729L208.593674,78.322945L199.007599,92.751289z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M234.138016,81.615562C236.040375,81.751511,237.914093,82.153725,239.704468,82.81044C242.302017,83.709618,244.733612,85.0299,246.901871,86.718407L245.150757,93.244476L244.516693,93.074516L244.196808,92.630768C242.70787,90.69416,240.767151,89.152077,238.543442,88.138672C237.43634,87.647743,236.259094,87.333046,235.05455,87.206039C234.227158,87.13401,233.394257,87.239655,232.611099,87.515953C232.1866,87.685104,231.808258,87.952736,231.507553,88.296593C230.788803,89.172775,230.813843,90.439911,231.566635,91.287064C232.032272,91.758965,232.559708,92.165504,233.134735,92.49572C233.880844,92.934601,234.641342,93.348839,235.414795,93.73764L236.692566,94.414246C238.063751,95.136879,239.357956,95.996429,240.555618,96.979881C241.421173,97.700912,242.148926,98.572769,242.70343,99.552994C243.199982,100.455551,243.47139,101.464417,243.494675,102.49408C243.516479,104.315857,243.04805,106.109734,242.138275,107.688644C241.268204,109.142014,239.979233,110.299194,238.440216,111.008636C236.697495,111.816132,234.786774,112.195747,232.867447,112.115822C231.006363,112.044464,229.16304,111.7258,227.386139,111.168236C225.295883,110.581566,223.299759,109.70047,221.458069,108.551567C220.391022,107.90168,219.366867,107.183914,218.391983,106.402733L220.215729,99.607994L220.868774,99.782715L221.294846,100.371597C223.248032,102.98111,225.940598,104.943588,229.023956,106.004974C230.198563,106.381287,231.426422,106.56295,232.65976,106.542908C233.398315,106.50238,234.108765,106.246048,234.70285,105.805771C235.495346,105.106613,235.762222,103.987152,235.3703,103.006096C234.953918,102.254745,234.346375,101.627075,233.608734,101.186172C232.310593,100.437439,230.990005,99.728287,229.648743,99.059662L228.913788,98.6465C227.703781,97.972984,226.583435,97.149826,225.579315,96.196541C224.730804,95.402397,224.063187,94.435135,223.621811,93.360443C223.239136,92.341805,223.078842,91.253273,223.151657,90.167679C223.224899,88.937332,223.518707,87.730194,224.019104,86.603645C224.773438,84.973534,226.068161,83.653664,227.684143,82.867416C229.688202,81.891472,231.914063,81.459724,234.138016,81.615562z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M158.184418,89.408417L158.63797,89.460617C160.159576,89.664032,161.581177,90.331436,162.709152,91.371941C163.457062,92.134872,164.054443,93.031792,164.469971,94.015739C164.905151,94.958809,165.210938,95.956268,165.379028,96.981071C165.586273,98.309639,165.448776,99.669395,164.979736,100.929688C164.526001,102.206253,163.843109,103.389481,162.9646,104.421295L177.202927,111.835213L168.925079,115.537735L156.954742,109.003616L154.522186,110.091713L158.959137,119.99498L152.206207,123.015327L140.106628,96.007126L150.980728,91.143959C152.423172,90.469635,153.929443,89.940933,155.477051,89.56575C156.366608,89.378746,157.27916,89.325714,158.184418,89.408417zM154.518402,95.879517C153.797302,95.981628,153.094345,96.184746,152.429993,96.482941C151.30661,96.954544,150.192154,97.445801,149.086243,97.956879L152.344727,105.230492C153.226166,104.854858,154.099228,104.460068,154.963409,104.046356C155.701569,103.707794,156.398712,103.2864,157.041443,102.79026C157.931732,102.040565,158.426819,100.923943,158.384399,99.761368C158.265366,98.633255,157.799194,97.57048,157.049652,96.718483C156.493423,96.132034,155.708206,95.817314,154.900574,95.857086L154.518402,95.879517z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M272.812744,97.204483L266.643219,106.109734L274.967194,111.866898L281.13623,102.961639L287.252136,107.192093L270.397125,131.522263L264.281219,127.291809L271.751953,116.507477L263.428467,110.75032L255.957245,121.534653L249.841339,117.304688L266.69635,92.974518L272.812744,97.204483z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M123.532295,113.696442L124.230148,113.777771C126.158524,114.073517,128.005737,114.761353,129.657501,115.798744C132.481201,117.587387,134.876709,119.973488,136.675644,122.789276C137.85083,124.63147,138.576599,126.723907,138.794327,128.897644C139.033569,131.465439,138.466858,134.044128,137.172913,136.275513C135.587463,138.969635,133.343018,141.21608,130.649414,142.80484C127.777443,144.458344,124.36438,144.902039,121.164574,144.037842C119.23671,143.51442,117.427086,142.626587,115.833755,141.422424C113.593025,139.763062,111.674324,137.709213,110.171577,135.361511C108.996712,133.520187,108.266281,131.430969,108.038124,129.259201C107.781654,126.690132,108.338432,124.10524,109.629959,121.869064C111.213356,119.173782,113.45533,116.925095,116.146744,115.332764C118.378197,114.032959,120.960136,113.460907,123.532295,113.696442zM120.237076,120.379318L119.887573,120.406281C118.354965,120.610733,116.961685,121.401001,116.000389,122.611092C115.056374,123.703064,114.59684,125.132736,114.727959,126.569733C114.794571,127.523895,115.040863,128.456757,115.453972,129.31958C116.053543,130.618454,116.854576,131.814713,117.827431,132.864029C118.900902,134.079971,120.115646,135.163635,121.446014,136.092072C122.648727,136.917191,124.021584,137.461685,125.463211,137.685394C127.280067,137.943146,129.110855,137.312714,130.383087,135.991302C131.89679,134.496063,132.46991,132.291229,131.875671,130.248962C131.491013,128.764099,130.784729,127.381737,129.806686,126.199554C128.542725,124.617355,127.058746,123.224152,125.399681,122.062111C124.287796,121.300659,123.037567,120.763733,121.719482,120.481628C121.230911,120.390747,120.733513,120.356422,120.237076,120.379318z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M301.601013,126.300751L302.299225,126.387955C304.863129,126.784752,307.239716,127.969833,309.098511,129.778381C311.170715,131.775146,312.75058,134.224945,313.714081,136.935547C314.870911,140.295837,314.546234,143.989166,312.820984,147.096512C311.958069,148.639557,310.845917,150.029465,309.529388,151.210129C307.452698,153.100769,305.048676,154.597107,302.434753,155.626007C300.399414,156.423401,298.204712,156.731628,296.028259,156.525696C293.460388,156.265411,291.037109,155.212799,289.095093,153.514084C286.754761,151.440582,284.981323,148.806931,283.940704,145.859634C282.870056,142.725098,283.092163,139.293045,284.557861,136.322372C285.44342,134.53299,286.664185,132.92984,288.153931,131.599777C290.215515,129.722946,292.602142,128.237671,295.197113,127.216599C297.231812,126.41954,299.424255,126.105988,301.601013,126.300751zM301.796417,133.319016L301.395599,133.345963C299.740631,133.540878,298.142822,134.070938,296.699768,134.903717C295.098816,135.78006,293.62146,136.865036,292.306549,138.130219C291.264404,139.150299,290.465088,140.391296,289.96759,141.761612C289.36438,143.493225,289.630615,145.409592,290.682953,146.911621C291.859528,148.684113,293.91449,149.671082,296.034698,149.48201C297.567047,149.390991,299.06073,148.964966,300.410278,148.234055C302.207336,147.299255,303.861511,146.112946,305.322906,144.710876C306.284607,143.767151,307.052765,142.644867,307.584167,141.407135C308.377655,139.487228,308.077698,137.288376,306.798889,135.650696C305.90625,134.37352,304.502838,133.544434,302.952667,133.378418C302.570068,133.321472,302.182861,133.301575,301.796417,133.319016z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M330.52771,174.938004C330.907135,176.376419,331.109863,177.855667,331.131348,179.343048C331.140991,180.913391,330.788269,182.464722,330.100525,183.876755C329.284912,185.402817,327.990417,186.61911,326.415833,187.338638C324.171936,188.395706,321.654877,188.72998,319.212524,188.295227C317.964203,188.048447,316.787842,187.521973,315.772491,186.755524C314.332245,185.751999,313.161652,184.409088,312.364532,182.845856C311.819153,181.800247,311.407227,180.69043,311.138458,179.542328L310.207031,175.759995L300.801575,178.072845L299.023926,170.85611L327.780579,163.784363L330.52771,174.938004zM315.575714,174.43985L315.699463,174.941345C315.911407,175.872101,316.160706,176.794067,316.446716,177.704803C316.734985,178.68222,317.291321,179.559418,318.052795,180.237213C318.620514,180.667114,319.293762,180.936279,320.001617,181.016113C321.123322,181.060883,322.237854,180.828857,323.248352,180.340271C324.14624,179.851425,324.777618,178.986908,324.96933,177.983337C325.126617,177.021484,325.083862,176.037781,324.843781,175.09317C324.644379,174.164948,324.426147,173.241089,324.189056,172.321732L315.575714,174.43985z"/>
+    <path style="stroke:none;fill:currentColor;fill-rule:evenodd" d="M116.693192,163.543213L113.851212,171.179825L95.025467,169.25325L110.58651,179.953522L107.74453,187.590118L77.373581,184.299744L80.062973,177.072876L100.10704,180.173035L83.216843,168.597382L85.788689,161.686646L106.05442,164.191376L88.928635,153.248993L91.548454,146.207825L116.693192,163.543213z"/>
+</svg>`;
+document.querySelectorAll('[data-logo]').forEach(s => { s.outerHTML = LOGO; });
+const KEY = 'hexa-guide-v1', LOC = 'fr-FR';
+let state = {}; try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+state.prep = state.prep || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const num = (x, d = 1) => x.toLocaleString(LOC, {minimumFractionDigits: d, maximumFractionDigits: d});
+
+/* ---------- all the words of the page ---------- */
+const T = {
+  toc: [['s-jour', '1 · Journée'], ['s-orga', '2 · Organisation'], ['s-cmd', '3 · Commande'], ['s-missions', '4 · Missions'], ['s-prep', '5 · Préparation'], ['s-secu', '6 · Sécurité'], ['s-mat', '7 · Matériel'], ['s-panne', '8 · Dépannage'], ['s-plus', '9 · Plus loin']],
+  left: 'gauche', right: 'droite', back: 'vu de derrière',
+  day: [ // [minutes from start, duration, label, kind, mission]
+    [0, 30, '1 · Rencontre ton robot', 'm', 1], [30, 45, '2 · Le secret de la marche', 'm', 2], [75, 15, 'Pause', 'p'],
+    [90, 45, '3 · Bâtisseur (1/2)', 'm', 3], [135, 10, 'Jeu de la bascule', 'p'], [145, 35, '3 · Bâtisseur (2/2)', 'm', 3], [180, 60, 'Déjeuner', 'l'],
+    [240, 30, '4 · Électricien', 'm', 4], [270, 55, '5 · Cerveau', 'm', 5], [325, 15, 'Pause', 'p'], [340, 45, '6 · Premiers pas', 'm', 6], [385, 35, '7 · Ingénieur', 'm', 7]],
+  hm: (h, m) => `${h} h ${String(m).padStart(2, '0')}`,
+  over: '🎉 Journée terminée', startAt: s => `Début à ${s}`, hint: 'Appuie sur « Simuler la journée » pour voir le déroulé, ou sur « Heure réelle » le jour J.',
+  min: 'min', remain: 'restantes', mission: 'Mission ', nextAt: (s, n) => `Ensuite à ${s} : ${n}`, endAt: s => `Fin à ${s}`,
+  sim: '▶ Simuler la journée', pause: '⏸ Pause',
+  counts: c => [[c.r, 'robots (binômes)'], [c.adults, 'adultes minimum'], [c.servos, 'servos SG90 (dont 2 de rechange par robot)'], [c.pcs, 'ordinateurs de téléversement'], [c.phones, 'téléphones ou tablettes'], [c.boards, 'cartes (+1 de rechange)'], [c.chargers, 'chargeurs équilibreurs 2S'], [c.badges, 'badges à préparer'], ['< ' + num(c.fil / 1000, 2) + ' kg', 'de filament']],
+  room: {screen: '📽️ écran : carnet + frise', desk: '🧑‍🏫 animateur + pilote', table: i => `table ${i}`, test: '👣 zone d\'essai', test2: 'au sol, dégagée', pc: n => `× ${n} PC`, lipo: 'zone LiPo', lipo2: 'chargeur 2S, sable'},
+  roles: [
+    ['Soudures (2 embases 1 × 8, 6 barrettes 1 × 3, AUX 1 × 5, XT30, broches du Super Mini)', 'a', 'avant l\'atelier'],
+    ['Inserts filetés M3 fondus au fer dans les 2 supports du milieu (4 par support)', 'a', 'avant l\'atelier'],
+    ['Super Mini enfiché dans le bon sens (5V sur 5V) et marqué au feutre', 'a', 'avant l\'atelier, revérifié le jour J'],
+    ['Pré‑perçage 1,5 mm des logements de palonnier des 6 pattes', 'a', 'avant l\'atelier'],
+    ['Visser les 4 servos de coin dans la plaque du bas', 'k', ''],
+    ['Servos du milieu dans leurs supports, supports sous la plaque', 'ak', 'adulte vérifie le sens de l\'axe'],
+    ['Colonnes, plaque du haut, carte', 'ak', 'adulte vérifie'],
+    ['Brancher les 6 servos S1 à S6', 'ak', 'adulte vérifie chaque robot'],
+    ['Brancher la batterie (XT30)', 'a', 'après validation du câblage'],
+    ['Position de repos des pattes (coins à 40°, pieds du milieu à niveau)', 'ak', 'adulte vérifie avant le vissage'],
+    ['Vis de palonnier dans les trous pré‑percés', 'k', ''],
+    ['Téléversement', 'ak', 'enfants cliquent, adulte prépare'],
+    ['Charge des batteries 2S au chargeur équilibreur', 'a', 'adulte uniquement']],
+  chain: {
+    data: [['📱', 'Téléphone', 'http://192.168.4.1'], ['🧠', 'ESP32‑C3 Super Mini', 'le cerveau'], ['🦵', '6 servos SG90', '4 coins + 2 milieux']],
+    wifi: 'Wi‑Fi Hexapod‑XXXX', pwm: '6 signaux : GPIO 5, 6, 7, 0, 1, 3',
+    batt: ['🔋', 'LiPo 2S', '6,0 – 8,4 V'], v33: ['⬇️', 'Convertisseur 3,3 V', 'AP63200 · la logique'], v59: ['⬇️', '2 convertisseurs 5,9 V', 'TPS565208 · les servos'],
+    en: 'GPIO 10 : servos marche / arrêt', p33: 'alimente le cerveau', p59: 'alimente les servos'},
+  gait: {
+    lanes: [['Coins gauches (S1, S3)', 'corner', -1], ['Milieu gauche (S2)', 'mid', 1], ['Milieu droit (S5)', 'mid', -1], ['Coins droits (S4, S6)', 'corner', 1]],
+    fwd: 'avant', bwd: 'arrière', down: 'appuie', up: 'remonte',
+    temps: ['Temps 1 : le milieu gauche appuie, les coins gauches se lèvent', 'Temps 2 : coins gauches en l\'air vers l\'avant, coins droits au sol vers l\'arrière', 'Temps 3 : le milieu droit appuie, les coins droits se lèvent', 'Temps 4 : coins droits en l\'air vers l\'avant, coins gauches au sol vers l\'arrière'],
+    lifted: 'côté levé', play: '▶ Lecture', pause: '⏸ Pause', t: 'T'},
+  mis: [
+    {e: '👋', n: 'Rencontre ton robot', d: 30, goal: 'Donner envie, poser les règles, former les binômes.',
+     kids: ['Se présentent et forment les binômes.', 'Reçoivent leur kit fermé et l\'étiquette Wi‑Fi de leur robot (Hexapod‑XXXX).', 'Regardent le robot en 3D tourner, marcher et se démonter.'],
+     show: 'Le robot en 3D (Marcher, Vue éclatée, Étiquettes) et la mission 1 du carnet ; le robot pilote en vrai.',
+     say: ['Ce robot a 6 pattes mais seulement 6 petits moteurs : un par patte. Comment il va marcher ? C\'est le mystère du matin.', 'Vous êtes les premiers testeurs : personne ne l\'a encore fait marcher. Si ça ne marche pas du premier coup, c\'est normal, et c\'est ça qu\'on va apprendre.'],
+     role: 'Faire répéter les 3 règles batterie à chaque binôme.', check: 'Chaque binôme a son kit, connaît le nom de son robot et sait répéter les 3 règles batterie.'},
+    {e: '🦗', n: 'Le secret de la marche', d: 45, goal: 'Comprendre ce que le robot va faire avant de le construire.',
+     kids: ['Servo (10 min) : bougent le curseur de l\'explorateur, puis regardent un vrai servo bouger (bouton Test du pilote).', 'Bascule (10 min) : labo de la bascule, la patte du milieu gauche appuie et les coins gauches décollent. But : au moins 10 mm.', 'Marche en 4 temps (15 min) : animation vue de dessus, puis debout : se pencher à droite, avancer le pied gauche, et inversement.', 'Inventaire (10 min) : sortent les pièces et cochent la liste.'],
+     show: 'Mission 2 du carnet, puis la section 3 de ce guide (chaîne de commande et marche en 4 temps).',
+     say: ['Un servo, c\'est un moteur qui obéit : on lui donne une position, il y va.', 'Avec un seul moteur, une patte peut balancer, mais pas se lever. Alors le robot se penche, comme toi quand tu marches.', 'Quand un côté est en l\'air, il reste 3 pieds au sol : un trépied, comme une fourmi.'],
+     role: 'Faire le lien entre les labos et le robot pilote.', check: 'Chaque binôme sait dire quels pieds se lèvent quand la patte du milieu gauche appuie (les coins gauches) et a coché sa liste de pièces.'},
+    {e: '🔧', n: 'Bâtisseur', d: 80, goal: 'Assembler le corps complet avec ses 6 servos, sans les pattes ni les palonniers.',
+     kids: ['Partie 1 (45 min) : 4 servos de coin par en dessous, axe vers le bas ; 2 servos du milieu dans leurs supports, axe vers le centre ; montrer à un adulte ; supports sous la plaque (M3 × 6 dans les inserts).', 'Pause mouvement (10 min) : le jeu de la bascule, « milieu gauche ! », « milieu droit ! ».', 'Partie 2 (35 min) : batterie (débranchée) et velcro, 6 colonnes M3 × 20, plaque du haut, 4 colonnes M3 × 10, carte (USB‑C vers l\'avant), câbles vers la carte.'],
+     show: 'Mission 3 du carnet étape par étape ; le robot 3D en vue éclatée.',
+     say: ['Le lecteur lit l\'étape, le monteur fait, puis on échange.', 'Avant de visser les supports, on vérifie le sens des servos du milieu. Une fois vissé, c\'est long à défaire.', 'Les vis vont dans un bac : une vis perdue, c\'est un robot qui attend.'],
+     role: 'Vérifier le sens des 2 servos du milieu AVANT le vissage des supports, et que l\'axe des 4 coins pointe vers le bas. Un binôme en avance aide un autre.', check: 'Châssis rigide, 6 servos dans le bon sens, carte fixée, batterie attachée et débranchée, pattes et palonniers dans le sachet.'},
+    {e: '🔌', n: 'Électricien', d: 30, goal: 'Brancher les 6 servos sur les bonnes prises.',
+     kids: ['Branchent S1 à S6 selon le plan : S1 coin avant gauche, S2 milieu gauche, S3 coin arrière gauche, S4 à S6 pareil à droite.', 'Respectent le sens imprimé sur la carte : − (fil marron) côté bord, S (fil orange) côté intérieur ; à vérifier sur ta carte pilote.', 'Rangent les câbles pour qu\'ils ne gênent pas les pattes.'],
+     show: 'Mission 4 du carnet (plan de câblage et jeu) ; la photo de la carte câblée du pilote.',
+     say: ['Chaque moteur a sa prise, comme chaque élève a sa place. S1, c\'est le coin avant gauche.', 'Ici, pas de puce intermédiaire : le cerveau a exactement 6 sorties, une par moteur.', 'On ne branche pas la batterie : un adulte vérifie d\'abord.'],
+     role: 'Vérifier CHAQUE robot : prises, sens des connecteurs, Super Mini 5V sur 5V, polarité de la batterie. Puis brancher la batterie.', check: 'Câblage validé. Batterie branchée : servos éteints, LED bleue qui clignote lentement.'},
+    {e: '🧠', n: 'Cerveau', d: 55, goal: 'Mettre le programme dans le robot, poser les pattes, lui apprendre sa position de repos.',
+     kids: ['Téléversement (10 min). Le firmware est déjà installé : si ça coince, on continue.', 'Wi‑Fi Hexapod‑XXXX (mot de passe robot1234), puis http://192.168.4.1.', 'Centre all, puis pose des pattes : coins à 40° de la perpendiculaire au corps, pieds du milieu à la hauteur des coins. Un adulte vérifie.', 'Test : un coin part vers l\'avant, un milieu appuie vers le bas. Sinon Flip direction, une seule fois.', 'Trim (−30 à +30, pas de 0,5) jusqu\'à la position de repos, puis Save trims.'],
+     show: 'Mission 5 du carnet (position de repos et simulateur) ; le pilote au repos sur ta table comme modèle.',
+     say: ['Le programme, c\'est le cerveau. On le met dans la petite carte bleue.', 'Calibrer, c\'est apprendre au robot comment il se tient au repos. Si les pieds du milieu sont trop hauts, il ne pourra pas se pencher.', 'Flip direction, c\'est une seule fois. Si vous hésitez, appelez-moi.'],
+     role: 'Aider au téléversement, vérifier la position des pattes (surtout la hauteur des pieds du milieu), surveiller Flip direction.', check: 'Les 4 coins sont symétriques, les 6 pieds touchent le sol au repos, trims sauvegardés.'},
+    {e: '👣', n: 'Premiers pas', d: 45, goal: 'Tenter de faire marcher le robot, observer, comprendre.',
+     kids: ['Robot au sol, Servos on : il tient sur ses 6 pieds.', 'Flèches et STOP ; le curseur Speed règle la cadence.', 'Notent ce qu\'ils voient (les coins décollent ? une patte frotte ?), changent UNE seule chose, réessaient, filment un essai.'],
+     show: 'Mission 6 du carnet (jeu de pilotage, carnet d\'essais).',
+     say: ['Un vrai ingénieur ne dit pas « ça marche pas ». Il dit ce qu\'il voit, il change une chose, il réessaie.', 'Si votre robot ne marche pas encore bien, votre observation est précieuse : c\'est elle qui va améliorer le robot.'],
+     role: 'Encourager la démarche de test. Pour les motivés : montrer CORNER_AMP (22°), MID_AMP (20°), GAIT_PERIOD_S (2,0 s) et téléverser une variante. Les pieds du milieu glissent un peu à chaque pas : c\'est prévu.', check: 'Chaque binôme a fait au moins un essai filmé et noté ses observations.'},
+    {e: '🏅', n: 'Ingénieur', d: 35, goal: 'Raconter ce qu\'on a appris, recevoir les badges, ranger en sécurité.',
+     kids: ['Présentent leur robot en 2 minutes : une réussite, un problème.', 'Débranchent la batterie, rangent outils et vis.', 'Reçoivent les badges et impriment leur diplôme.'],
+     show: 'Mission 7 du carnet (badges, quiz, diplôme).',
+     say: ['Aujourd\'hui vous avez construit, câblé, programmé et testé un robot. C\'est exactement le travail d\'un ingénieur.', 'Vos observations vont servir à la prochaine version du robot.'],
+     role: 'Faire le lien avec les objectifs (servo, bascule, trépied, calibration, test), noter les retours, récupérer et ranger les batteries.', check: 'Batteries débranchées et rangées dans le sac ignifuge, salle rangée, retours notés.'}],
+  misLab: {badge: 'Badge', open: i => `Ouvrir la mission ${i} ↗`, goal: 'But :', kids: 'Les enfants', show: 'À projeter', say: 'Ce que tu dis', role: 'Ton rôle', book: '../fr/atelier.html'},
+  prep: [
+    [60, 'Lire README.md, ORDERING.md, mechanical/BUILD.md, firmware/README.md du dépôt', 'doc'],
+    [60, 'Imprimer le fit test (mechanical/fit_test/fit_test.stl) et l\'essayer avec les SG90 et palonniers qui seront utilisés', 'print'],
+    [60, 'Commander les cartes chez JLCPCB (+1 de rechange) ; vérifier les composants polarisés et le stock du TPS565208', 'buy'],
+    [60, 'Commander servos (+2 par robot), LiPo 2S 800–1000 mAh XT30, chargeur équilibreur 2S, visserie, inserts M3, Super Mini, connecteurs', 'buy'],
+    [45, 'Lancer les impressions (PLA ou PETG, 0,2 mm, 4 périmètres, 30–40 %, sans supports ; < 150 g par robot), ou plaques laser / FR4', 'print'],
+    [30, 'Monter le robot pilote en entier et chronométrer chaque mission', 'pilot'],
+    [30, 'Sur le pilote : flasher, calibrer, tester la marche, ajuster CORNER_AMP, MID_AMP, GAIT_PERIOD_S ; mesurer si les coins décollent (≈ 12 mm prévus)', 'pilot'],
+    [30, 'Sur le pilote : toucher les servos après 5 min de marche ; s\'ils chauffent, passer à 5,0 V (R4, R6 : 68 kΩ → 56 kΩ)', 'pilot'],
+    [30, 'Photographier la carte câblée et le pilote en position de repos', 'pilot'],
+    [21, 'Souder chaque carte : 2 embases 1 × 8, 6 barrettes 1 × 3, AUX 1 × 5, XT30, broches des Super Mini', 'solder'],
+    [21, 'Fondre au fer les 8 inserts M3 dans les 2 supports du milieu de chaque robot', 'solder'],
+    [21, 'Enficher chaque Super Mini dans le bon sens (5V sur 5V) et marquer au feutre', 'solder'],
+    [14, 'Flasher chaque Super Mini, noter son réseau Hexapod‑XXXX, étiqueter le kit', 'kit'],
+    [14, 'Pré‑percer à 1,5 mm les logements de palonnier des 6 pattes (gabarit : un palonnier)', 'kit'],
+    [7, 'Charger toutes les batteries 2S au chargeur équilibreur, sous surveillance, en sac ignifuge', 'kit'],
+    [7, 'Préparer les ordinateurs : Arduino IDE, esp32 3.x, ESP32C3 Dev Module, USB CDC On Boot : Enabled, test d\'upload', 'kit'],
+    [7, 'Préparer un kit par binôme ; imprimer les carnets et les badges', 'kit'],
+    [1, 'Installer la salle, ouvrir le carnet et le robot 3D sur l\'écran, tester un robot depuis un téléphone', 'kit']],
+  plab: {doc: 'lecture', print: 'impression', buy: 'commande', pilot: 'pilote', solder: 'soudure', kit: 'kits'},
+  done: 'Fait', tasks: (a, b) => `✅ ${a} / ${b} tâches`, today: 'aujourd\'hui', dday: 'Jour J', jm: j => `J‑${j}`,
+  gauge: {low: 'LOW - servos off', soon: '(charge soon)', ok: 'OK', lowT: 'Servos coupés jusqu\'au redémarrage : recharger au chargeur équilibreur 2S, puis redémarrer.', soonT: 'Finir l\'essai en cours, puis recharger.', okT: 'Tout va bien.', led: 'LED bleue : ', fast: 'très rapide. ', normal: 'normale. ', unit: ' V'},
+  perRobot: [['Plaques (haut + bas)', 2, 'imprimées, laser 3 mm ou FR4'], ['Supports de servo du milieu', 2, '4 inserts M3 déjà posés chacun'], ['Pattes de coin', 4, 'logement pré‑percé'], ['Pattes du milieu', 2, 'logement pré‑percé'], ['Servos SG90 + palonniers + vis', 8, 'dont 2 de rechange'], ['Carte hexapod_controller rév. B', 1, 'connecteurs soudés ; +1 de rechange au total'], ['ESP32‑C3 Super Mini', 1, 'enfiché, marqué, flashé ; +1 de rechange au total'], ['LiPo 2S + XT30 (800–1000 mAh)', 1, '80 × 36 × 18 mm max, chargée'], ['Colonnes M3 × 20 + vis M3 × 6', '6 + 12', 'entre les plaques'], ['Vis M3 × 6 (supports du milieu)', 8, 'dans les inserts'], ['Colonnes M3 × 10 + vis M3 × 6', '4 + 8', 'fixation de la carte'], ['Sangle velcro 10 mm', 1, ''], ['Câble USB‑C (données)', 1, ''], ['Étiquette réseau Wi‑Fi + mot de passe', 1, '']],
+  common: c => [['Tournevis cruciformes de précision', c.r], ['Tournevis ou clé hexagonale pour M3', c.r], ['Clé plate 5,5 mm (colonnes M3), pour les adultes', c.adults], ['Pinces brucelles', c.r], ['Bacs à vis', c.r], ['Ordinateurs de téléversement', c.pcs], ['Téléphones ou tablettes', c.phones], ['Chargeurs équilibreurs LiPo 2S', c.chargers], ['Batteries 2S de rechange, chargées', '1–2'], ['Multimètre', '1–2'], ['Mini‑perceuse + foret 1,5 mm (adulte)', 1], ['Sacs ignifuges LiPo', c.r], ['Seau de sable ou bac métallique', 1], ['Écran ou vidéoprojecteur', 1], ['Robot pilote monté', 1], ['Carnets imprimés', c.books], ['Badges', c.badges]],
+  th: {item: 'Élément', per: '/ robot', qty: 'Qté', sym: 'Symptôme', fix: 'Que faire'},
+  tree: {
+    start: {q: 'Que se passe-t-il ?', o: [['💡 La LED bleue clignote très vite', 'a:low'], ['📶 Le téléphone ne trouve pas le Wi‑Fi', 'wifi'], ['⬆️ Le téléversement ne démarre pas', 'upload'], ['🦵 Un ou des servos ne font pas ce qu\'il faut', 'servo'], ['🚶 Il ne marche pas comme prévu', 'walk'], ['〰️ Un servo tremble ou grésille', 'a:tremble'], ['🔥 Les servos chauffent', 'a:hot'], ['🔄 Un palonnier tourne dans son logement', 'a:horn']]},
+    wifi: {q: 'La LED bleue clignote-t-elle ?', o: [['Non, rien ne s\'allume', 'a:nopower'], ['Oui', 'a:wrongnet']]},
+    upload: {q: 'Que dit l\'ordinateur ?', o: [['Il ne trouve pas la carte', 'a:boot'], ['Erreur de réglage ou de port', 'a:settings']]},
+    servo: {q: 'Lequel de ces cas ?', o: [['Aucun servo ne bouge', 'a:off'], ['Rien ne bouge avec l\'USB seul', 'a:usb'], ['Un servo ne réagit pas au Test', 'a:port'], ['TOUS partent dans le mauvais sens', 'a:flip'], ['UN SEUL part dans le mauvais sens', 'a:mount']]},
+    walk: {q: 'Qu\'est-ce que tu vois ?', o: [['Les coins frottent au lieu de décoller', 'a:rub'], ['Il tourne au lieu d\'aller droit', 'a:turn'], ['Les pieds du milieu glissent', 'a:slide']]}},
+  ans: {
+    low: 'Batterie sous 6,6 V : la page affiche « LOW - servos off ». Recharge au chargeur équilibreur 2S. Le firmware ne relance pas les servos tout seul : redémarre le robot après la recharge.',
+    nopower: 'Batterie débranchée ou vide, Super Mini mal enfiché, ou firmware absent. Branche ou recharge la batterie, vérifie le Super Mini, puis re-flashe si besoin.',
+    wrongnet: 'Le robot émet bien. Compare le nom du réseau avec l\'étiquette du robot (Hexapod‑XXXX), puis ouvre http://192.168.4.1. Le Wi‑Fi émet à puissance réduite : rapproche-toi.',
+    boot: 'Maintiens BOOT, appuie sur RESET, relâche BOOT, relance le téléversement. Essaie un autre câble USB‑C : certains ne font que la charge.',
+    settings: 'Vérifie : carte ESP32C3 Dev Module, USB CDC On Boot : Enabled, le bon port. Puis BOOT + RESET si besoin.',
+    off: 'Les servos sont éteints au démarrage, c\'est normal : appuie sur Servos on ou Centre all. La batterie est-elle branchée ?',
+    usb: 'Normal : l\'USB n\'alimente que la logique. Les servos ne tournent que sur la batterie.',
+    port: 'Mauvaise prise ou connecteur à l\'envers : compare avec le plan S1–S6 et le sens imprimé sur la carte.',
+    flip: 'Sens global inversé : Flip direction, UNE seule fois.',
+    mount: 'Ce servo est monté à l\'envers : reprends l\'étape de montage (axe vers le bas pour les coins, vers le centre pour les milieux).',
+    tremble: 'Il force contre une butée ou la patte frotte. Vérifie le palonnier, reprends son trim, vérifie que la patte ne touche ni la plaque ni un câble. Si ça continue, remplace le servo.',
+    hot: 'Laisse refroidir, cherche une patte qui force. Ils sont alimentés en 5,9 V, en haut de la plage du SG90 : sur la série suivante, passe à 5,0 V (R4, R6 : 68 kΩ → 56 kΩ).',
+    rub: 'Pieds du milieu trop hauts au repos, ou patte du milieu qui plie sous la charge. Refais les trims de S2 et S5 pour mettre les pieds du milieu au niveau des coins. Si le servo du milieu peine, augmente MID_AMP avec prudence ou prends une batterie de 800 mAh. Note-le : c\'est le point le moins validé de la conception.',
+    turn: 'Trims inégaux ou sol glissant : reprends les trims des 4 coins, essaie un tapis ou du carton.',
+    slide: 'Prévu par la conception : les pieds du milieu restent lisses. Seuls les pieds des coins reçoivent un embout caoutchouc.',
+    horn: 'Pièce imprimée hors cote : vérifie avec le fit test, revisse dans les trous pré‑percés.'},
+  panRows: a => [['LED très rapide, servos coupés', a.low], ['Page : « (charge soon) »', 'Batterie sous 7,0 V : finir l\'essai et recharger.'], ['Rien ne bouge avec l\'USB seul', a.usb], ['Pas de Wi‑Fi, LED éteinte', a.nopower], ['Pas de Wi‑Fi, LED qui clignote', a.wrongnet], ['Téléversement qui ne démarre pas', a.boot], ['Aucun servo ne bouge', a.off], ['Un servo ne réagit pas', a.port], ['Tous à l\'envers', a.flip], ['Un seul à l\'envers', a.mount], ['Servo qui tremble', a.tremble], ['Les coins frottent', a.rub], ['Il tourne au lieu d\'aller droit', a.turn], ['Les pieds du milieu glissent', a.slide], ['Les servos chauffent', a.hot], ['Palonnier qui tourne', a.horn]]
+};
+
+/* ---------- table of contents ---------- */
+$('#toc').innerHTML = T.toc.map(([id, n]) => `<li><a href="#${id}" data-id="${id}">${n}</a></li>`).join('');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav.toc a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id)); }), {rootMargin: '-40% 0px -55% 0px'});
+T.toc.forEach(([id]) => io.observe(document.getElementById(id)));
+
+/* ---------- hero: back view, the body rocks side to side (real gait: 2.0 s, ~12 mm lift) ---------- */
+(function hero() {
+  const svg = $('#heroBot'), GY = 250, g = el('g', {}, svg);
+  txt(svg, 30, 30, T.left, {'font-size': 14, fill: C.soft, 'font-weight': 700});
+  txt(svg, 390, 30, T.right, {'font-size': 14, fill: C.soft, 'font-weight': 700, 'text-anchor': 'end'});
+  txt(svg, 210, 30, T.back, {'font-size': 14, fill: C.soft, 'font-weight': 700, 'text-anchor': 'middle'});
+  el('line', {x1: 10, y1: GY + 3, x2: 410, y2: GY + 3, stroke: '#c9c9c9', 'stroke-width': 3}, svg);
+  const rot = (p, c, a) => { const s = Math.sin(a), k = Math.cos(a); return [c[0] + (p[0] - c[0]) * k - (p[1] - c[1]) * s, c[1] + (p[0] - c[0]) * s + (p[1] - c[1]) * k]; };
+  const leg = (pts, col, w) => el('polyline', {points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
+  let t = 0, last = performance.now();
+  (function frame(now) {
+    t += Math.min(.05, (now - last) / 1000); last = now; g.innerHTML = '';
+    const s = Math.sin(2 * Math.PI * t / 2.0 * .7), a = 5.5 * RAD * Math.abs(s);
+    const leftUp = s > 0, piv = leftUp ? [360, GY] : [60, GY], ang = leftUp ? a : -a, R = p => rot(p, piv, ang);
+    // corner legs (back pair, drawn behind)
+    const cl = [[90, 150], [68, 172], [60, GY]], cr = [[330, 150], [352, 172], [360, GY]];
+    leg(cl.map(R), leftUp ? C.acc : '#d9b800', 9); leg(cr.map(R), !leftUp ? C.acc : '#d9b800', 9);
+    // body sandwich
+    const body = (x, y, w, h, f) => { const pts = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(R); el('polygon', {points: pts.map(p => p.join(',')).join(' '), fill: f}, g); };
+    body(80, 112, 260, 9, C.frame); body(80, 150, 260, 9, C.frame); body(160, 126, 100, 22, '#8d8f94'); body(150, 96, 120, 8, C.pcb); body(232, 86, 26, 10, '#1b2550');
+    [[86, 121], [328, 121]].forEach(([x, y]) => body(x, y, 6, 29, '#b8975a'));
+    body(78, 140, 22, 22, C.blue); body(320, 140, 22, 22, C.blue);
+    // middle legs: the pushing one reaches the ground, the other stays up with the body
+    const mL = [[140, 166], [118, 200], [112, GY - 12]], mR = [[280, 166], [302, 200], [308, GY - 12]];
+    const push = leftUp ? mL : mR, idle = leftUp ? mR : mL;
+    const ph = push.map(R); ph[2] = [ph[2][0], GY]; leg(ph, C.red, 10);
+    leg(idle.map(R), '#55575c', 10);
+    body(128, 158, 24, 18, C.blue); body(268, 158, 24, 18, C.blue);
+    if (Math.abs(s) > .35) txt(g, leftUp ? 70 : 350, GY - 44 - 30 * Math.abs(s), '↑', {'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: C.acc, stroke: C.ink, 'stroke-width': .6});
+    if (!reduced) requestAnimationFrame(frame);
+  })(last);
+})();
+
+/* ---------- 1. day schedule, live mode ---------- */
+const DAY = T.day, END = 420, EMO = ['', '👋', '🦗', '🔧', '🔌', '🧠', '👣', '🏅'];
+const startMin = () => { const [h, m] = ($('#startT').value || '09:00').split(':').map(Number); return h * 60 + m; };
+const hm = m => { const s = startMin() + m; return T.hm(Math.floor(s / 60), Math.round(s % 60)); };
+let simT = null, simOn = false;
+function drawDay(cur) {
+  const svg = $('#day'); svg.innerHTML = '';
+  const X = m => 20 + m / END * 960;
+  DAY.forEach(([s, d, n, k, mi]) => {
+    const g = el('g', {}, svg), on = cur != null && cur >= s && cur < s + d;
+    el('rect', {x: X(s) + 1, y: 40, width: X(s + d) - X(s) - 2, height: 56, rx: 8, fill: k === 'm' ? (on ? C.acc : '#fff6bf') : k === 'l' ? '#dfe8ff' : '#e6e6e6', stroke: on ? C.ink : 'none', 'stroke-width': 2}, g);
+    if (k === 'm') txt(g, X(s + d / 2), 66, EMO[mi], {'text-anchor': 'middle', 'font-size': 20});
+    else txt(g, X(s + d / 2), 74, k === 'l' ? '🍽️' : '☕', {'text-anchor': 'middle', 'font-size': 16});
+    if (k === 'm') txt(g, X(s + d / 2), 88, 'M' + mi, {'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#555'});
+  });
+  for (let m = 0; m <= END; m += 60) { el('line', {x1: X(m), y1: 100, x2: X(m), y2: 108, stroke: '#999'}, svg); txt(svg, X(m), 124, hm(m), {'text-anchor': 'middle', 'font-size': 13, fill: '#555', 'font-weight': 700}); }
+  if (cur != null && cur >= 0 && cur <= END) {
+    el('line', {x1: X(cur), y1: 26, x2: X(cur), y2: 104, stroke: C.red, 'stroke-width': 3}, svg);
+    el('circle', {cx: X(cur), cy: 24, r: 7, fill: C.red}, svg);
+    txt(svg, X(cur), 14, hm(cur), {'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: C.red});
+  }
+}
+function showLive(cur) {
+  drawDay(cur);
+  const ring = $('#ring'); ring.innerHTML = '';
+  el('circle', {cx: 75, cy: 75, r: 62, fill: 'none', stroke: '#e3e3e3', 'stroke-width': 14}, ring);
+  if (cur == null || cur < 0 || cur >= END) {
+    $('#liveNow').textContent = cur != null && cur >= END ? T.over : T.startAt(hm(0));
+    $('#liveNext').textContent = T.hint;
+    txt(ring, 75, 84, '⏱️', {'text-anchor': 'middle', 'font-size': 34}); return;
+  }
+  const i = DAY.findIndex(([s, d]) => cur >= s && cur < s + d), [s, d, n, k, mi] = DAY[i], left = s + d - cur, u = (cur - s) / d;
+  const a0 = -90 * RAD, a1 = (-90 + 359.9 * u) * RAD, R = 62;
+  el('path', {d: `M ${75 + R * Math.cos(a0)} ${75 + R * Math.sin(a0)} A ${R} ${R} 0 ${u > .5 ? 1 : 0} 1 ${75 + R * Math.cos(a1)} ${75 + R * Math.sin(a1)}`, fill: 'none', stroke: left < 5 ? C.red : C.acc, 'stroke-width': 14, 'stroke-linecap': 'round'}, ring);
+  txt(ring, 75, 72, Math.ceil(left) + ' ' + T.min, {'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800});
+  txt(ring, 75, 94, T.remain, {'text-anchor': 'middle', 'font-size': 13, fill: '#666'});
+  $('#liveNow').textContent = (k === 'm' ? EMO[mi] + ' ' + T.mission : '') + n.replace(/^\d · /, '');
+  const nx = DAY[i + 1];
+  $('#liveNext').textContent = nx ? T.nextAt(hm(nx[0]), nx[2]) : T.endAt(hm(END));
+}
+$('#simBtn').addEventListener('click', () => {
+  simOn = !simOn; $('#simBtn').textContent = simOn ? T.pause : T.sim;
+  if (simOn) { if (simT == null || simT >= END) simT = 0; let last = performance.now();
+    (function step(now) { if (!simOn) return; simT += (now - last) / 1000 * 14; last = now; showLive(Math.min(simT, END)); if (simT < END) requestAnimationFrame(step); else { simOn = false; $('#simBtn').textContent = T.sim; } })(last); }
+});
+let liveTimer = null;
+$('#liveBtn').addEventListener('click', () => {
+  simOn = false; $('#simBtn').textContent = T.sim; clearInterval(liveTimer);
+  const tick = () => { const d = new Date(); showLive(d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60 - startMin()); };
+  tick(); liveTimer = setInterval(tick, 15000);
+});
+$('#startT').addEventListener('change', () => showLive(simT));
+showLive(null);
+
+/* ---------- 2. calculator, room, roles ---------- */
+function calc(n) {
+  const r = Math.ceil(n / 2);
+  return {n, r, adults: Math.max(2, Math.ceil(r / 2)), servos: r * 8, pcs: Math.max(1, Math.ceil(r / 2)), boards: r + 1, batt: r, chargers: Math.max(1, Math.ceil(r / 3)), phones: r, badges: n * 7, books: n, fil: r * 150};
+}
+function renderCalc() {
+  const n = +$('#kids').value, c = calc(n);
+  $('#kidsV').textContent = n; $('#matKids').textContent = n;
+  $('#robotIcons').innerHTML = Array.from({length: c.r}, (_, i) => `<i style="animation-delay:${i * 40}ms">🤖</i>`).join('');
+  $('#counts').innerHTML = T.counts(c).map(([v, l]) => `<div class="count"><b>${v}</b><span>${l}</span></div>`).join('');
+  room(c); material(c);
+}
+function room(c) {
+  const svg = $('#room'), W = T.room; svg.innerHTML = '';
+  el('rect', {x: 6, y: 6, width: 508, height: 368, rx: 14, fill: '#fff', stroke: '#cfcfcf', 'stroke-width': 3}, svg);
+  el('rect', {x: 170, y: 14, width: 180, height: 10, rx: 4, fill: C.ink}, svg); txt(svg, 260, 40, W.screen, {'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700});
+  el('rect', {x: 190, y: 50, width: 140, height: 36, rx: 8, fill: '#dfe8ff'}, svg); txt(svg, 260, 73, W.desk, {'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700});
+  const tables = Math.ceil(c.r / 2);
+  for (let i = 0; i < tables; i++) {
+    const col = i % 2, row = Math.floor(i / 2), x = 30 + col * 150, y = 110 + row * 82;
+    el('rect', {x, y, width: 130, height: 56, rx: 8, fill: '#fff6bf', stroke: '#e5c200'}, svg);
+    const here = Math.min(2, c.r - i * 2);
+    for (let j = 0; j < here; j++) txt(svg, x + 33 + j * 64, y + 36, '🤖', {'text-anchor': 'middle', 'font-size': 22});
+    txt(svg, x + 65, y + 70, W.table(i + 1), {'text-anchor': 'middle', 'font-size': 11, fill: '#777'});
+  }
+  el('rect', {x: 340, y: 110, width: 160, height: 150, rx: 10, fill: '#e6f6ec', stroke: C.green, 'stroke-width': 3, 'stroke-dasharray': '10 7'}, svg);
+  txt(svg, 420, 175, W.test, {'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800});
+  txt(svg, 420, 195, W.test2, {'text-anchor': 'middle', 'font-size': 12, fill: '#555'});
+  el('rect', {x: 340, y: 276, width: 78, height: 84, rx: 8, fill: '#eef0f3'}, svg); txt(svg, 379, 312, '💻', {'text-anchor': 'middle', 'font-size': 22}); txt(svg, 379, 336, W.pc(c.pcs), {'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700});
+  el('rect', {x: 426, y: 276, width: 76, height: 84, rx: 8, fill: '#fde3e1', stroke: C.red, 'stroke-width': 2}, svg); txt(svg, 464, 310, '🔋🪣', {'text-anchor': 'middle', 'font-size': 18}); txt(svg, 464, 332, W.lipo, {'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800}); txt(svg, 464, 348, W.lipo2, {'text-anchor': 'middle', 'font-size': 10.5, fill: '#555'});
+}
+$('#roles').innerHTML = T.roles.map(([t, w, note]) => `<div class="row"><div>${t}${note ? ` <span style="color:var(--soft);font-size:14px">· ${note}</span>` : ''}</div><div class="who"><i class="a ${w.includes('a') ? '' : 'off'}">🧑‍🏫</i><i class="k ${w.includes('k') ? '' : 'off'}">🧒</i></div></div>`).join('');
+
+/* ---------- 3. command + power chain ---------- */
+(function chain() {
+  const svg = $('#chain'), W = T.chain;
+  const box = (x, y, w, h, [e, a, b], fill = '#fff') => { const g = el('g', {}, svg); el('rect', {x, y, width: w, height: h, rx: 16, fill, stroke: '#d8d8d8', 'stroke-width': 2}, g); txt(g, x + w / 2, y + 36, e, {'text-anchor': 'middle', 'font-size': 26}); txt(g, x + w / 2, y + 62, a, {'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: C.ink}); txt(g, x + w / 2, y + 80, b, {'text-anchor': 'middle', 'font-size': 11.5, fill: '#666'}); };
+  const paths = [];
+  const link = (d, col, dash) => { const p = el('path', {d, stroke: col, 'stroke-width': 5, fill: 'none', opacity: .35, 'stroke-linecap': 'round', 'stroke-dasharray': dash || 'none'}, svg); paths.push([p, col]); };
+  const lab = (x, y, s, col = '#555', a = 'middle') => txt(svg, x, y, s, {'text-anchor': a, 'font-size': 12.5, 'font-weight': 700, fill: col});
+  link('M 230 74 L 395 74', C.acc); link('M 605 74 L 770 74', C.acc); link('M 560 122 L 560 160 L 875 160 L 875 200', C.acc, '2 9');
+  lab(312, 62, W.wifi); lab(687, 62, W.pwm.split(' : ')[0]); lab(687, 92, W.pwm.split(' : ')[1], '#777');
+  lab(720, 152, W.en, '#8a6d00');
+  W.data.forEach((d, i) => box([20, 395, 770][i], 26, 210, 96, d, i === 1 ? '#fff6bf' : '#fff'));
+  box(20, 200, 210, 96, W.batt, '#fde3e1'); box(395, 230, 210, 80, W.v33, '#fde3e1'); box(770, 200, 210, 96, W.v59, '#fde3e1');
+  link('M 230 270 L 395 270', C.red); link('M 125 296 L 125 320 L 875 320 L 875 296', C.red);
+  link('M 450 230 L 450 122', C.red); link('M 940 200 L 940 122', C.red);
+  lab(442, 180, W.p33, '#b33', 'end'); lab(932, 180, W.p59, '#b33', 'end');
+  const dots = paths.map(([p, col]) => [p, el('circle', {r: 7, fill: col, stroke: '#fff', 'stroke-width': 2}, svg)]);
+  let t = 0, last = performance.now();
+  (function frame(now) {
+    t += Math.min(.05, (now - last) / 1000); last = now;
+    dots.forEach(([p, c], i) => { const L = p.getTotalLength(), u = (t * .45 + i * .13) % 1, pt = p.getPointAtLength(u * L); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+    if (!reduced) requestAnimationFrame(frame);
+  })(last);
+})();
+
+/* ---------- 3b. gait chart: servo angles over one 2.0 s cycle (firmware gait()) ---------- */
+(function gaitChart() {
+  const svg = $('#gaitChart'), G = T.gait, X0 = 220, X1 = 930, X = u => X0 + u * (X1 - X0), LH = 62, Y0 = 34;
+  // corners: left = −22·cos, right = +22·cos (forward positive); middles: left push = 20·sin, right push = −20·sin
+  const f = (kind, sg, u) => kind === 'corner' ? sg * 22 * Math.cos(2 * Math.PI * u) : sg * 20 * Math.sin(2 * Math.PI * u);
+  const stat = el('g', {}, svg), dyn = el('g', {}, svg);
+  for (let k = 0; k < 4; k++) { el('rect', {x: X(k / 4), y: Y0 - 26, width: X(.25) - X(0) - 2, height: 20, rx: 6, fill: '#f0f0f0'}, stat); txt(stat, X(k / 4 + .125), Y0 - 12, G.t + (k + 1), {'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#555'}); }
+  // lifted-side shading: left side up when sin > 0 (u 0..0.5), right when u 0.5..1
+  G.lanes.forEach(([name, kind, sg], i) => {
+    const yc = Y0 + i * LH + LH / 2, side = i < 2 ? 'L' : 'R';
+    if (kind === 'corner') el('rect', {x: X(side === 'L' ? 0 : .5), y: Y0 + i * LH + 4, width: X(.5) - X(0), height: LH - 8, rx: 6, fill: '#fff6bf'}, stat);
+    txt(stat, X0 - 14, yc + 5, name, {'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 700});
+    el('line', {x1: X0, y1: yc, x2: X1, y2: yc, stroke: '#ddd'}, stat);
+    const pts = []; for (let s = 0; s <= 100; s++) { const u = s / 100; pts.push(`${X(u)},${yc - f(kind, sg, u) * 1.15}`); }
+    el('polyline', {points: pts.join(' '), fill: 'none', stroke: kind === 'corner' ? C.blue : C.red, 'stroke-width': 4, 'stroke-linejoin': 'round'}, stat);
+    txt(stat, X1 + 4, yc - 16, kind === 'corner' ? G.fwd : G.down, {'font-size': 10.5, fill: '#888'});
+    txt(stat, X1 + 4, yc + 24, kind === 'corner' ? G.bwd : G.up, {'font-size': 10.5, fill: '#888'});
+  });
+  txt(stat, X(.25), Y0 + 4 * LH + 18, '▭ ' + G.lifted, {'text-anchor': 'middle', 'font-size': 12, fill: '#a08600', 'font-weight': 700});
+  let u = 0, on = !reduced, last = performance.now();
+  const info = $('#gaitInfo'), btn = $('#gaitPlay');
+  function draw() {
+    dyn.innerHTML = '';
+    el('line', {x1: X(u), y1: Y0 - 4, x2: X(u), y2: Y0 + 4 * LH, stroke: C.ink, 'stroke-width': 2}, dyn);
+    G.lanes.forEach(([n, kind, sg], i) => el('circle', {cx: X(u), cy: Y0 + i * LH + LH / 2 - f(kind, sg, u) * 1.15, r: 7, fill: kind === 'corner' ? C.blue : C.red, stroke: '#fff', 'stroke-width': 2}, dyn));
+    info.textContent = G.temps[Math.floor(u * 4) % 4];
+  }
+  btn.textContent = on ? G.pause : G.play;
+  btn.addEventListener('click', () => { on = !on; btn.textContent = on ? G.pause : G.play; last = performance.now(); if (on) requestAnimationFrame(frame); });
+  function frame(now) { if (!on) return; u = (u + clamp((now - last) / 1000, 0, .05) / 2.0 / 2) % 1; last = now; draw(); requestAnimationFrame(frame); }
+  draw(); if (on) requestAnimationFrame(frame);
+})();
+
+/* ---------- 4. missions ---------- */
+(function missions() {
+  const tabs = $('#mtabs'), panels = $('#mpanels'), M = T.mis, Lb = T.misLab;
+  M.forEach((m, i) => {
+    const b = document.createElement('button'); b.role = 'tab'; b.id = 'tab' + i; b.setAttribute('aria-controls', 'mp' + i); b.textContent = `${m.e} ${i + 1}. ${m.n}`; tabs.appendChild(b);
+    const p = document.createElement('div'); p.className = 'mpanel'; p.id = 'mp' + i; p.role = 'tabpanel'; p.setAttribute('aria-labelledby', 'tab' + i);
+    p.innerHTML = `<div class="mside"><span class="emoji">${m.e}</span><svg viewBox="0 0 120 120" width="120" height="120" class="dur" aria-label="${m.d} ${T.min}"></svg><div style="font-weight:800">${Lb.badge}</div><div>« ${m.n} »</div>
+      <a class="go" href="${Lb.book}#m${i + 1}" target="_blank" rel="noopener">${Lb.open(i + 1)}</a></div>
+      <div><h3>${T.mission}${i + 1} — ${m.n}</h3><p><b>${Lb.goal}</b> ${m.goal}</p>
+      <h4>${Lb.kids}</h4><ul>${m.kids.map(k => `<li>${k}</li>`).join('')}</ul>
+      <h4>${Lb.show}</h4><p>${m.show}</p>
+      <h4>${Lb.say}</h4>${m.say.map(s => `<div class="bubble">« ${s} »</div>`).join('')}
+      <h4>${Lb.role}</h4><p>${m.role}</p>
+      <div class="check">${m.check}</div></div>`;
+    panels.appendChild(p);
+    b.addEventListener('click', () => sel(i));
+  });
+  function sel(i) {
+    [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', i === j));
+    [...panels.children].forEach((p, j) => { p.hidden = i !== j; });
+    const svg = panels.children[i].querySelector('.dur'); svg.innerHTML = '';
+    el('circle', {cx: 60, cy: 60, r: 48, fill: 'none', stroke: '#e3e3e3', 'stroke-width': 12}, svg);
+    const arc = el('circle', {cx: 60, cy: 60, r: 48, fill: 'none', stroke: C.acc, 'stroke-width': 12, 'stroke-linecap': 'round', transform: 'rotate(-90 60 60)', 'stroke-dasharray': `0 400`}, svg);
+    const L = 2 * Math.PI * 48, frac = M[i].d / 90, t0 = performance.now();
+    txt(svg, 60, 64, M[i].d + ' ' + T.min, {'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800});
+    (function step(now) { const u = reduced ? 1 : clamp((now - t0) / 700, 0, 1); arc.setAttribute('stroke-dasharray', `${L * frac * (1 - Math.pow(1 - u, 3))} 400`); if (u < 1) requestAnimationFrame(step); })(t0);
+  }
+  tabs.addEventListener('keydown', e => { const cur = [...tabs.children].findIndex(b => b.getAttribute('aria-selected') === 'true'); const fw = document.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (cur + (e.key === fw ? 1 : 6)) % 7; sel(n); tabs.children[n].focus(); } });
+  sel(0);
+})();
+
+/* ---------- 5. preparation calendar ---------- */
+const PREP = T.prep, PCOL = {doc: '#9aa3b5', print: '#2f62d6', buy: '#f08c00', pilot: '#e0483e', solder: '#8a5cf6', kit: '#1f9d55'};
+(function prep() {
+  const di = $('#wsDate');
+  if (state.date) di.value = state.date; else { const d = new Date(); d.setDate(d.getDate() + 60); di.value = d.toISOString().slice(0, 10); }
+  const list = $('#prep');
+  function render() {
+    state.date = di.value; save();
+    const ws = di.value ? new Date(di.value + 'T12:00') : null, today = new Date();
+    const fmt = j => { if (!ws) return ''; const d = new Date(ws); d.setDate(d.getDate() - j); return d.toLocaleDateString(LOC, {day: 'numeric', month: 'short'}); };
+    list.innerHTML = PREP.map(([j, t, k], i) => `<li class="${state.prep[i] ? 'ok' : ''}"><input type="checkbox" data-i="${i}" ${state.prep[i] ? 'checked' : ''} aria-label="${T.done}"><div class="d">${T.jm(j)}<small>${fmt(j)}</small></div><div class="t"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PCOL[k]};margin-inline-end:6px"></span>${t}</div></li>`).join('');
+    const done = PREP.filter((_, i) => state.prep[i]).length;
+    $('#prepProg').textContent = T.tasks(done, PREP.length);
+    const svg = $('#gantt'); svg.innerHTML = '';
+    const X = j => 96 + (60 - j) / 60 * 870;
+    el('line', {x1: 96, y1: 196, x2: 970, y2: 196, stroke: '#999', 'stroke-width': 2}, svg);
+    [60, 45, 30, 21, 14, 7, 0].forEach(j => { el('line', {x1: X(j), y1: 192, x2: X(j), y2: 202, stroke: '#999'}, svg); txt(svg, X(j), 220, j ? T.jm(j) : T.dday, {'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800}); if (ws) txt(svg, X(j), 238, fmt(j), {'text-anchor': 'middle', 'font-size': 11, fill: '#666'}); });
+    Object.keys(PCOL).forEach((k, li) => {
+      const y = 14 + li * 29, js = PREP.map((p, i) => [p, i]).filter(([p]) => p[2] === k);
+      txt(svg, 88, y + 15, T.plab[k], {'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: '#555'});
+      js.forEach(([[j], i], n) => {
+        const nextJ = k === 'kit' && j === 1 ? 0 : Math.max(0, j - (k === 'pilot' ? 9 : k === 'print' && j === 45 ? 15 : 7));
+        const w = Math.max(10, X(nextJ) - X(j) - 2);
+        const r = el('rect', {x: X(j), y, width: w, height: 20, rx: 6, fill: PCOL[k], opacity: state.prep[i] ? .35 : .9}, svg);
+        if (!reduced) r.animate([{width: '0px'}, {width: w + 'px'}], {duration: 700, delay: 60 * li + 30 * n, easing: 'ease-out'});
+      });
+    });
+    if (ws) { const left = Math.round((ws - today) / 864e5); if (left >= 0 && left <= 60) { el('line', {x1: X(left), y1: 6, x2: X(left), y2: 196, stroke: C.ink, 'stroke-width': 2, 'stroke-dasharray': '4 4'}, svg); txt(svg, X(left) + 4, 188, T.today, {'font-size': 11, 'font-weight': 800}); } }
+  }
+  list.addEventListener('change', e => { const i = e.target.dataset.i; if (i == null) return; state.prep[i] = e.target.checked; save(); render(); });
+  di.addEventListener('change', render); render();
+})();
+
+/* ---------- 6. battery gauge (2S: cut < 6.6 V, warn < 7.0 V) ---------- */
+(function gauge() {
+  const svg = $('#gauge'), r = $('#volt'), led = $('#voltLed'), W = T.gauge, V0 = 6.0, V1 = 8.4;
+  function draw() {
+    const v = +r.value; $('#voltV').textContent = num(v, 2) + W.unit; svg.innerHTML = '';
+    const cx = 210, cy = 180, R = 140, ang = x => Math.PI * (1 - (x - V0) / (V1 - V0));
+    const arc = (a, b, col) => { const p0 = [cx + R * Math.cos(ang(a)), cy - R * Math.sin(ang(a))], p1 = [cx + R * Math.cos(ang(b)), cy - R * Math.sin(ang(b))]; el('path', {d: `M ${p0[0]} ${p0[1]} A ${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}`, stroke: col, 'stroke-width': 26, fill: 'none'}, svg); };
+    arc(6.0, 6.6, C.red); arc(6.6, 7.0, C.orange); arc(7.0, 8.4, C.green);
+    [6.0, 6.6, 7.0, 8.4].forEach(x => txt(svg, cx + (R + 26) * Math.cos(ang(x)), cy - (R + 26) * Math.sin(ang(x)) + 4, num(x, 1), {'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700}));
+    const a = ang(v); el('line', {x1: cx, y1: cy, x2: cx + (R - 30) * Math.cos(a), y2: cy - (R - 30) * Math.sin(a), stroke: C.ink, 'stroke-width': 6, 'stroke-linecap': 'round'}, svg);
+    el('circle', {cx, cy, r: 10, fill: C.ink}, svg);
+    const st = v < 6.6 ? [W.low, W.lowT, '.15s'] : v < 7.0 ? [W.soon, W.soonT, '1.5s'] : [W.ok, W.okT, '1.5s'];
+    txt(svg, cx, cy - 46, st[0], {'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: v < 6.6 ? C.red : v < 7.0 ? C.orange : C.green, direction: 'ltr'});
+    led.querySelector('i').style.setProperty('--p', st[2]); led.querySelector('span').textContent = W.led + (v < 6.6 ? W.fast : W.normal) + st[1];
+  }
+  r.addEventListener('input', draw); draw();
+})();
+
+/* ---------- 7. material ---------- */
+function material(c) {
+  const H = T.th;
+  $('#perRobot').innerHTML = `<tr><th>${H.item}</th><th>${H.per}</th><th>× ${c.r}</th></tr>` + T.perRobot.map(([a, q, n]) => `<tr><td>${a}${n ? `<br><span style="color:var(--soft);font-size:13.5px">${n}</span>` : ''}</td><td class="n">${q}</td><td class="n">${typeof q === 'number' ? q * c.r : String(q).split(' + ').map(x => x * c.r).join(' + ')}</td></tr>`).join('');
+  $('#common').innerHTML = `<tr><th>${H.item}</th><th>${H.qty}</th></tr>` + T.common(c).map(([a, q]) => `<tr><td>${a}</td><td class="n">${q}</td></tr>`).join('');
+}
+$('#kids').addEventListener('input', renderCalc); renderCalc();
+
+/* ---------- 8. troubleshooting tree ---------- */
+(function tree() {
+  const box = $('#tree'), crumbs = $('#crumbs'), TREE = T.tree, ANS = T.ans; let path = [];
+  function show(node) {
+    if (node.startsWith('a:')) box.innerHTML = `<div class="ans">✅ ${ANS[node.slice(2)]}</div>`;
+    else { const n = TREE[node]; box.innerHTML = `<div class="q">${n.q}</div><div class="opts">${n.o.map(([l, to]) => `<button type="button" data-to="${to}">${l}</button>`).join('')}</div>`; }
+    crumbs.textContent = path.length ? path.join(' → ') : '';
+  }
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; path.push(b.textContent); show(b.dataset.to); });
+  $('#treeBack').addEventListener('click', () => { path = []; show('start'); });
+  show('start');
+  $('#panTable').innerHTML = `<tr><th>${T.th.sym}</th><th>${T.th.fix}</th></tr>` + T.panRows(ANS).map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

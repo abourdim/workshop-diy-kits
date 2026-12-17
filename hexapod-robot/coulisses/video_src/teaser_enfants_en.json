@@ -1,0 +1,47 @@
+{
+ "name": "teaser_enfants_en",
+ "lang": "en",
+ "project": "Hexapod robot",
+ "shots": [
+  {
+   "image": "img/robot_pas.png",
+   "motion": "zoom",
+   "title": "Are you 12?",
+   "highlight": "Build your robot!",
+   "caption": "6 legs, like an insect"
+  },
+  {
+   "image": "img/carte.png",
+   "motion": "pan",
+   "title": "A real",
+   "highlight": "electronic brain.",
+   "caption": "The board you'll wire up yourself"
+  },
+  {
+   "image": "img/robot_eclate.png",
+   "motion": "spin",
+   "title": "You build it",
+   "highlight": "piece by piece.",
+   "caption": "6 legs · 6 motors · 1 battery"
+  },
+  {
+   "image": "img/telephone.png",
+   "motion": "rise",
+   "title": "Then you drive it",
+   "highlight": "with a phone!",
+   "title_size": 84
+  }
+ ],
+ "end": {
+  "title": "Robot workshop,",
+  "highlight": "ages 12 and up.",
+  "caption": "One day to build, code and test"
+ },
+ "voice": [
+  "Are you twelve? Build a six-legged robot!",
+  "With a real electronic brain.",
+  "You build it piece by piece…",
+  "…then you drive it with a phone!",
+  "Robot workshop, ages twelve and up."
+ ]
+}
