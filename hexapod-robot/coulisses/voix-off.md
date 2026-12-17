@@ -44,3 +44,7 @@ python3 make_video.py video_src/teaser_enfants_fr.json ../videos/fr           # 
 ```
 
 Si `piper` et `edge-tts` ne sont pas dans le PATH : `PIPER=/chemin/vers/piper EDGE_TTS=/chemin/vers/edge-tts PIPER_MODELS=../../tools/voix-piper`.
+
+---
+
+*Robot hexapode · powered by [workshop-diy.org](https://workshop-diy.org)*

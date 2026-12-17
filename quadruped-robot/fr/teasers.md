@@ -92,3 +92,7 @@ Chaque épisode commence par « Robot quadrupède — » et se termine par « po
 ## Hashtags
 
 \#RobotQuadrupède #workshopdiy #robotique #ESP32 #impression3D #KiCad #FreeCAD #DIY #maker #opensource
+
+---
+
+*Robot quadrupède · powered by [workshop-diy.org](https://workshop-diy.org)*

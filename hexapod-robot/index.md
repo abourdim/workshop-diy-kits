@@ -85,3 +85,7 @@ hexapod-robot/
 - Voix de synthèse hors ligne : [../tools/voix-piper/LISEZMOI.html](../tools/voix-piper/LISEZMOI.html)
 - Code du robot : [github.com/abourdim/hexapod-robot](https://github.com/abourdim/hexapod-robot)
 - Le kit cousin, à quatre pattes : [../quadruped-robot/index.html](../quadruped-robot/index.html)
+
+---
+
+*Robot hexapode · powered by [workshop-diy.org](https://workshop-diy.org)*

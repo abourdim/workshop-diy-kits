@@ -102,3 +102,7 @@ Each episode starts with "Hexapod robot —" and ends with "powered by workshop-
 ## Hashtags
 
 \#HexapodRobot #workshopdiy #robotics #hexapod #ESP32 #3Dprinting #KiCad #FreeCAD #DIY #maker #opensource
+
+---
+
+*Hexapod robot · powered by [workshop-diy.org](https://workshop-diy.org)*

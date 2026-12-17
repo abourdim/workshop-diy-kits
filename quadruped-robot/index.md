@@ -85,3 +85,7 @@ quadruped-robot/
 - Essais de musique : [enfants_doux](coulisses/essais-musique/enfants_doux.mp4 "essai de musique") · [enfants_pop](coulisses/essais-musique/enfants_pop.mp4 "essai de musique") · [enfants_tech](coulisses/essais-musique/enfants_tech.mp4 "essai de musique") · [enfants_chip](coulisses/essais-musique/enfants_chip.mp4 "essai de musique") · [projet_doux](coulisses/essais-musique/projet_doux.mp4 "essai de musique") · [projet_tech](coulisses/essais-musique/projet_tech.mp4 "essai de musique")
 - Essais de voix arabes : [Hamed (choisie)](coulisses/essais-voix-ar/SA-Hamed.mp3) · [Shakir](coulisses/essais-voix-ar/EG-Shakir.mp3) · [Jamal](coulisses/essais-voix-ar/MA-Jamal.mp3) · [Ismael](coulisses/essais-voix-ar/DZ-Ismael.mp3) · [Hedi](coulisses/essais-voix-ar/TN-Hedi.mp3) · [Taim](coulisses/essais-voix-ar/JO-Taim.mp3) · [Laith](coulisses/essais-voix-ar/SY-Laith.mp3) · [Hamdan](coulisses/essais-voix-ar/AE-Hamdan.mp3) · [Kareem (ancienne)](coulisses/essais-voix-ar/JO-Kareem_actuelle.mp3)
 - Code du robot : [github.com/abourdim/quadruped-robot](https://github.com/abourdim/quadruped-robot)
+
+---
+
+*Robot quadrupède · powered by [workshop-diy.org](https://workshop-diy.org)*

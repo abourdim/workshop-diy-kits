@@ -30,3 +30,7 @@ Fond gris clair (#ececec), texte foncé, mots clés surlignés en jaune. L'en‑
 ## Versions avec voix off
 
 Les 6 vidéos `*_voix_9x16.mp4` ajoutent une voix masculine (Piper, hors ligne) sur la musique douce. Les 6 vidéos `*_voixseule_9x16.mp4` ont la voix sans musique. Textes, voix et réglages : voir `../voix-off.md`. Sources : `voix/lines.tsv` (textes envoyés à la voix) et `voix/mixvo.py` (mixage voix + musique).
+
+---
+
+*Robot quadrupède · powered by [workshop-diy.org](https://workshop-diy.org)*

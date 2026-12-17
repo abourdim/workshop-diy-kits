@@ -93,3 +93,7 @@ workshop‑diy logo at the bottom, with "powered by workshop-diy.org".
 ## Hashtags
 
 \#HexapodRobot #workshopdiy #kidsworkshop #robotics #maker #DIY #STEM #ESP32
+
+---
+
+*Hexapod robot · powered by [workshop-diy.org](https://workshop-diy.org)*

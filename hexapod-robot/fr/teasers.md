@@ -102,3 +102,7 @@ Chaque épisode commence par « Robot hexapode — » et se termine par « power
 ## Hashtags
 
 \#RobotHexapode #workshopdiy #robotique #hexapode #ESP32 #impression3D #KiCad #FreeCAD #DIY #maker #opensource
+
+---
+
+*Robot hexapode · powered by [workshop-diy.org](https://workshop-diy.org)*

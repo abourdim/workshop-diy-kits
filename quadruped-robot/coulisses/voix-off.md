@@ -40,3 +40,7 @@ edge-tts --voice ar-SA-HamedNeural --text "هذا الروبوت غير موجو
 printf '%s' "Ce robot n'existe pas… encore." | piper -m ../../tools/voix-piper/fr_FR-tom-medium.onnx -f fr_projet_1.wav --sentence-silence 0.18
 python3 mixvo.py musique.wav fr projet mix_fr_projet.wav 3.7
 ```
+
+---
+
+*Robot quadrupède · powered by [workshop-diy.org](https://workshop-diy.org)*
