@@ -1,0 +1,19 @@
+{
+ "name": "teaser_enfants_ar",
+ "lang": "ar",
+ "project": "روبوت NEO",
+ "shots": [
+  {"image": "img/robot.png", "motion": "zoom", "title": "من سنّ 14:", "highlight": "ابنِ روبوتك بكاميرا!", "label": "صورة ثلاثية الأبعاد"},
+  {"image": "img/carte.png", "motion": "pan", "title": "تلحم لوحته،", "highlight": "وتركّبه بنفسك!", "label": "صورة ثلاثية الأبعاد"},
+  {"image": "img/labo.png", "motion": "rise", "title": "تقيس، وتجرّب،", "highlight": "وتبرمجه!", "label": "محاكاة"},
+  {"image": "img/telephone.png", "motion": "zoom", "title": "26 تطبيقًا", "highlight": "علميًا!"}
+ ],
+ "end": {"title": "نادي الروبوتات،", "highlight": "8 حصص!", "caption": "امسح الرمز", "qr": "https://abourdim.github.io/workshop-diy-kits/neo-robot/ar/atelier-ar.html"},
+ "voice": [
+  "من سنّ الرابعة_عشرة: ابنِ روبوتك بكاميرا!",
+  "تلحم لوحته، وتركّبه بنفسك!",
+  "تقيس، وتجرّب، وتبرمجه!",
+  "ستة_وعشرون تطبيقًا علميًا!",
+  "نادي الروبوتات، ثماني حصص! امسح الرمز!"
+ ]
+}

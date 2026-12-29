@@ -1,0 +1,19 @@
+{
+ "name": "teaser_ar",
+ "lang": "ar",
+ "project": "روبوت NEO",
+ "shots": [
+  {"image": "img/robot.png", "motion": "zoom", "title": "NEO،", "highlight": "روبوت بكاميرا!", "label": "صورة ثلاثية الأبعاد"},
+  {"image": "img/carte.png", "motion": "pan", "title": "4 عجلات، 24 ضوءًا،", "highlight": "وعينان!", "label": "صورة ثلاثية الأبعاد"},
+  {"image": "img/telephone.png", "motion": "rise", "title": "26 تطبيقًا", "highlight": "على هاتفك!"},
+  {"image": "img/modules.png", "motion": "zoom", "title": "يقيس، ويقرر،", "highlight": "ويتحرك وحده!", "label": "صورة ثلاثية الأبعاد"}
+ ],
+ "end": {"title": "مشروع جديد:", "highlight": "كن من أوائل المختبِرين!", "caption": "github.com/abourdim/4wd_camera_robot_neo"},
+ "voice": [
+  "نيو، روبوت بكاميرا!",
+  "أربع عجلات، أربعة_وعشرون ضوءًا، وعينان!",
+  "ستة_وعشرون تطبيقًا على هاتفك!",
+  "يقيس، ويقرر، ويتحرك وحده!",
+  "مشروع جديد: كن من أوائل المختبِرين!"
+ ]
+}

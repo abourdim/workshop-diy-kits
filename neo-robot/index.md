@@ -4,6 +4,16 @@
 
 **powered by [workshop-diy.org](https://workshop-diy.org)**
 
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:12px 0 26px}
+.vgrid figure{margin:0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.vgrid video{width:100%;margin:0 0 6px}
+.vgrid figcaption{font-size:13px;line-height:1.35}
+.vgrid figcaption code{display:block;margin-top:4px;font-size:10.5px;color:#555;word-break:break-all;white-space:normal;background:none;padding:0}
+</style>
+
+<script>addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.vgrid video').forEach(v=>v.addEventListener('play',()=>{v.currentTime=0},{once:true})))</script>
+
 **Code, carte électronique et plans du robot : [github.com/abourdim/4wd_camera_robot_neo](https://github.com/abourdim/4wd_camera_robot_neo)**
 
 Un robot à quatre roues avec une caméra, deux yeux OLED, 24 LED et 26 applis pour apprendre, sur une seule carte électronique qui sert aussi de châssis. Sa carte passe les contrôles KiCad et son firmware compile, mais aucun NEO n'a encore été monté : le **premier tour de roue est à venir**, et les jeunes du club font partie des premiers testeurs. Le club : **8 séances de 2 h, dès 14 ans, 2 jeunes par robot.**
@@ -18,8 +28,24 @@ Un robot à quatre roues avec une caméra, deux yeux OLED, 24 LED et 26 applis p
 | Teaser jeunes (dès 14 ans) | [teaser-enfants.html](fr/teaser-enfants.html) | [teaser-enfants-ar.html](ar/teaser-enfants-ar.html) |
 | Carnet de missions (8 séances) | [atelier.html](fr/atelier.html) | [atelier-ar.html](ar/atelier-ar.html) |
 | Guide de l'animateur | [guide-animateur.html](fr/guide-animateur.html) | [guide-animateur-ar.html](ar/guide-animateur-ar.html) |
+| Textes de la voix off | [voix-off.html](coulisses/voix-off.html) | |
 
-Chaque document a sa version `.md` et `.html`. La version anglaise et les vidéos 9:16 de 20 s viendront ensuite.
+Chaque document a sa version `.md` et `.html`. La version anglaise et les vidéos en français et en anglais viendront ensuite.
+
+## Vidéos 9:16 · 20 s
+
+Trois versions de chaque vidéo : **musique** (douce), **musique + voix** et **voix seule**. Voix d'homme : Hamed (ar). La voix lit tout le texte de l'écran.
+
+### العربية
+
+<div class="vgrid">
+<figure><video src="videos/ar/teaser_ar_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · musique<br><code>videos/ar/teaser_ar_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/ar/teaser_ar_voix_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · musique + voix<br><code>videos/ar/teaser_ar_voix_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/ar/teaser_ar_voixseule_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · voix seule<br><code>videos/ar/teaser_ar_voixseule_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/ar/teaser_enfants_ar_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique<br><code>videos/ar/teaser_enfants_ar_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/ar/teaser_enfants_ar_voix_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique + voix<br><code>videos/ar/teaser_enfants_ar_voix_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/ar/teaser_enfants_ar_voixseule_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · voix seule<br><code>videos/ar/teaser_enfants_ar_voixseule_9x16.mp4</code></figcaption></figure>
+</div>
 
 ## Rangement
 
@@ -27,12 +53,17 @@ Chaque document a sa version `.md` et `.html`. La version anglaise et les vidéo
 neo-robot/
   index.html          cette page
   fr/  ar/            les documents, un dossier par langue (.md + .html)
+  lib/                styles, polices et code partagés des carnets interactifs
   images/             le rendu 3D du robot
+  videos/ar/          les 6 vidéos en arabe
+  coulisses/          voix off, sources des vidéos (fichiers json, images)
 ```
 
 ## Coulisses
 
 - Code du robot, les 26 applis et leur page : [github.com/abourdim/4wd_camera_robot_neo/tree/master/firmware](https://github.com/abourdim/4wd_camera_robot_neo/tree/master/firmware)
+- Textes et fabrication de la voix off : [coulisses/voix-off.html](coulisses/voix-off.html)
+- Sources des vidéos (un fichier json par vidéo, images) : `coulisses/video_src/`
 - Les kits cousins : [robot quadrupède](../quadruped-robot/index.html) · [robot hexapode](../hexapod-robot/index.html)
 
 ---
