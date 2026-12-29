@@ -14,6 +14,7 @@ Un dossier par projet, avec tout ce qu'il faut pour le présenter et l'animer : 
 |---|---|---|
 | Robot quadrupède (atelier dès 12 ans) | [quadruped-robot/index.html](quadruped-robot/index.html) · [en ligne](https://abourdim.github.io/workshop-diy-kits/quadruped-robot/) | [github.com/abourdim/quadruped-robot](https://github.com/abourdim/quadruped-robot) |
 | Robot hexapode (atelier dès 12 ans) | [hexapod-robot/index.html](hexapod-robot/index.html) · [en ligne](https://abourdim.github.io/workshop-diy-kits/hexapod-robot/) | [github.com/abourdim/hexapod-robot](https://github.com/abourdim/hexapod-robot) |
+| Robot NEO à caméra (club de 8 séances, dès 14 ans) | [neo-robot/index.html](neo-robot/index.html) · [en ligne](https://abourdim.github.io/workshop-diy-kits/neo-robot/) | [github.com/abourdim/4wd_camera_robot_neo](https://github.com/abourdim/4wd_camera_robot_neo) |
 
 ## Rangement
 
