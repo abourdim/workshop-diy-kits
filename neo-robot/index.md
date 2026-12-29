@@ -12,21 +12,21 @@ Un robot à quatre roues avec une caméra, deux yeux OLED, 24 LED et 26 applis p
 
 ## Documents
 
-| Document | Français |
-|---|---|
-| Teasers (posts) | [teasers.html](fr/teasers.html) |
-| Teaser jeunes (dès 14 ans) | [teaser-enfants.html](fr/teaser-enfants.html) |
-| Carnet de missions (8 séances) | [atelier.html](fr/atelier.html) |
-| Guide de l'animateur | [guide-animateur.html](fr/guide-animateur.html) |
+| Document | Français | العربية |
+|---|---|---|
+| Teasers (posts) | [teasers.html](fr/teasers.html) | [teasers-ar.html](ar/teasers-ar.html) |
+| Teaser jeunes (dès 14 ans) | [teaser-enfants.html](fr/teaser-enfants.html) | [teaser-enfants-ar.html](ar/teaser-enfants-ar.html) |
+| Carnet de missions (8 séances) | [atelier.html](fr/atelier.html) | [atelier-ar.html](ar/atelier-ar.html) |
+| Guide de l'animateur | [guide-animateur.html](fr/guide-animateur.html) | [guide-animateur-ar.html](ar/guide-animateur-ar.html) |
 
-Chaque document a sa version `.md` et `.html`. Les versions anglaise et arabe, et les vidéos 9:16 de 20 s, viendront une fois le français validé.
+Chaque document a sa version `.md` et `.html`. La version anglaise et les vidéos 9:16 de 20 s viendront ensuite.
 
 ## Rangement
 
 ```
 neo-robot/
   index.html          cette page
-  fr/                 les documents en français (.md + .html)
+  fr/  ar/            les documents, un dossier par langue (.md + .html)
   images/             le rendu 3D du robot
 ```
 
