@@ -80,7 +80,7 @@ video{display:block;width:min(100%,360px);aspect-ratio:9/16;border-radius:14px;b
 <div class="sep"></div><div><div class="pt">Robot NEO</div><div class="pb">powered by <a href="https://workshop-diy.org">workshop-diy.org</a></div></div></header>
 <main>
 <h1>Robot NEO — textes de la voix off</h1>
-<p>Voix masculine, tutoiement. Trois versions de chaque vidéo, dans <code>../videos/ar/</code> : <strong>musique</strong> (<code>teaser_ar_9x16.mp4</code>), <strong>musique + voix</strong> (<code>teaser_ar_voix_9x16.mp4</code>) et <strong>voix seule</strong> (<code>teaser_ar_voixseule_9x16.mp4</code>), et les mêmes pour <code>teaser_enfants_ar</code>. La voix lit tout le texte de l'écran, et chaque mot s'allume quand il est dit. Aucun NEO n'a encore roulé : on dit « sois parmi les premiers testeurs », jamais « il roule ». Les versions française et anglaise viendront ensuite.</p>
+<p>Voix masculine, tutoiement. Trois versions de chaque vidéo, dans <code>../videos/&lt;ar|fr&gt;/</code> : <strong>musique</strong> (<code>teaser_&lt;ar|fr&gt;_9x16.mp4</code>), <strong>musique + voix</strong> (<code>teaser_&lt;ar|fr&gt;_voix_9x16.mp4</code>) et <strong>voix seule</strong> (<code>teaser_&lt;ar|fr&gt;_voixseule_9x16.mp4</code>), et les mêmes pour <code>teaser_enfants_&lt;ar|fr&gt;</code>. En arabe, la voix lit tout le texte de l'écran et chaque mot s'allume quand il est dit ; en français, une phrase par plan, et le reste est à l'écran. Aucun NEO n'a encore roulé : on dit « sois parmi les premiers testeurs », jamais « il roule ». La version anglaise viendra ensuite.</p>
 <h2>Vidéo projet</h2>
 <table>
 <thead>
@@ -179,13 +179,64 @@ video{display:block;width:min(100%,360px);aspect-ratio:9/16;border-radius:14px;b
 </tr>
 </tbody>
 </table>
+<h2>Vidéos en français</h2>
+<p>Une phrase par plan ; la phrase commence environ 0,3 s après le changement de plan (0 / 4,2 / 8,2 / 12,2 / 16,2 s).</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Vidéo projet : écran</th>
+<th>Vidéo projet : voix</th>
+<th>Vidéo jeunes : écran</th>
+<th>Vidéo jeunes : voix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>NEO, un robot à caméra.</td>
+<td>Néo, un robot avec une caméra.</td>
+<td>Tu as 14 ans ? Construis ton robot !</td>
+<td>Tu as quatorze ans ? Construis ton robot !</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4 roues, 24 LED, deux yeux.</td>
+<td>Quatre roues, et deux yeux.</td>
+<td>Tu soudes sa carte, tu le montes.</td>
+<td>Tu soudes sa carte, et tu le montes.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>26 applis sur ton téléphone.</td>
+<td>Vingt-six applis, sur ton téléphone.</td>
+<td>Tu mesures, tu programmes.</td>
+<td>Tu mesures, tu testes, tu programmes.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Il mesure, décide, et bouge seul.</td>
+<td>Il mesure, il décide, et il bouge seul.</td>
+<td>26 applis scientifiques !</td>
+<td>Vingt-six applis scientifiques !</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Premier tour de roue, bientôt.</td>
+<td>Premier tour de roue, bientôt.</td>
+<td>Club robots, dès 14 ans.</td>
+<td>Club robots, dès quatorze ans !</td>
+</tr>
+</tbody>
+</table>
 <p>L'adresse du dépôt, sur la fin de la vidéo projet, n'est pas dite : elle est à l'écran. Le QR code de la vidéo jeunes ouvre le carnet interactif en arabe.</p>
 <h2>Fabrication</h2>
 <ul>
-<li>Voix masculine <strong>Hamed</strong> (<code>ar-SA-HamedNeural</code>, Microsoft, arabe standard), générée en ligne avec <code>edge-tts</code>, vitesse +15 %. C'est un usage non officiel du service de lecture d'Edge : à vérifier avant un usage commercial.</li>
+<li>Français : voix de synthèse <strong>Piper</strong> <code>fr_FR-tom-medium</code>, locale et hors ligne ; le modèle est dans <code>../../tools/voix-piper/</code> (pas dans git, voir son mode d'emploi).</li>
+<li>Arabe : voix masculine <strong>Hamed</strong> (<code>ar-SA-HamedNeural</code>, Microsoft, arabe standard), générée en ligne avec <code>edge-tts</code>, vitesse +15 %. C'est un usage non officiel du service de lecture d'Edge : à vérifier avant un usage commercial.</li>
 <li>Musique : le style doux (nappes, piano électrique, kalimba, basse au doigt, shaker), plans calés sur la voix et sur les temps forts.</li>
 <li>Mixage : la musique baisse sous la voix ; niveau final −14 LUFS. Voix seule : même mixage sans musique.</li>
-<li>Images (<code>video_src/img/</code>) : <code>robot.png</code>, <code>carte.png</code> et <code>modules.png</code> sont les rendus 3D KiCad du dépôt du robot (marqués « صورة ثلاثية الأبعاد », image 3D) ; <code>telephone.png</code> est la vraie page des 26 applis du firmware, en arabe ; <code>labo.png</code> est le labo radar du carnet interactif (marqué « محاكاة », simulation).</li>
+<li>Images (<code>video_src/img/</code>) : <code>robot.png</code>, <code>carte.png</code> et <code>modules.png</code> sont les rendus 3D KiCad du dépôt du robot (marqués « صورة ثلاثية الأبعاد », image 3D) ; <code>telephone.png</code> / <code>telephone_fr.png</code> sont la vraie page des 26 applis du firmware, en arabe et en français ; <code>labo.png</code> / <code>labo_fr.png</code> sont le labo radar du carnet interactif (marqué « simulation »).</li>
 </ul>
 <p>Chaque vidéo se régénère depuis son fichier json avec le skill <code>arabic-teaser</code> :</p>
 <pre><code>S=~/.claude/skills/arabic-teaser/scripts
@@ -193,6 +244,12 @@ cd video_src
 python3 $S/ar_video.py teaser_ar.json ../../videos/ar --plan      # temps de chaque mot (quelques secondes)
 python3 $S/ar_video.py teaser_ar.json ../../videos/ar --stills    # planche d'images (~1 min)
 python3 $S/ar_video.py teaser_ar.json ../../videos/ar             # les 3 vidéos (~10 min)
+</code></pre>
+<p>En français, avec le skill <code>skill-kit-atelier</code> :</p>
+<pre><code>K=~/.claude/skills/skill-kit-atelier/scripts
+export PIPER_MODELS=../../../tools/voix-piper
+python3 $K/make_video.py teaser_fr.json ../../videos/fr --fps 5   # brouillon (~1 min)
+python3 $K/make_video.py teaser_fr.json ../../videos/fr           # final, 30 i/s (~5 min)
 </code></pre>
 <hr>
 <p><em>Robot NEO · powered by <a href="https://workshop-diy.org">workshop-diy.org</a></em></p>

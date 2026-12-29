@@ -30,11 +30,22 @@ Un robot à quatre roues avec une caméra, deux yeux OLED, 24 LED et 26 applis p
 | Guide de l'animateur | [guide-animateur.html](fr/guide-animateur.html) | [guide-animateur-ar.html](ar/guide-animateur-ar.html) |
 | Textes de la voix off | [voix-off.html](coulisses/voix-off.html) | |
 
-Chaque document a sa version `.md` et `.html`. La version anglaise et les vidéos en français et en anglais viendront ensuite.
+Chaque document a sa version `.md` et `.html`. La version anglaise et ses vidéos viendront ensuite.
 
 ## Vidéos 9:16 · 20 s
 
-Trois versions de chaque vidéo : **musique** (douce), **musique + voix** et **voix seule**. Voix d'homme : Hamed (ar). La voix lit tout le texte de l'écran.
+Trois versions de chaque vidéo : **musique** (douce), **musique + voix** et **voix seule**. Voix d'homme : Tom (fr), Hamed (ar). En arabe, la voix lit tout le texte de l'écran.
+
+### Français
+
+<div class="vgrid">
+<figure><video src="videos/fr/teaser_fr_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · musique<br><code>videos/fr/teaser_fr_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/fr/teaser_fr_voix_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · musique + voix<br><code>videos/fr/teaser_fr_voix_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/fr/teaser_fr_voixseule_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · voix seule<br><code>videos/fr/teaser_fr_voixseule_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/fr/teaser_enfants_fr_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique<br><code>videos/fr/teaser_enfants_fr_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/fr/teaser_enfants_fr_voix_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique + voix<br><code>videos/fr/teaser_enfants_fr_voix_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/fr/teaser_enfants_fr_voixseule_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · voix seule<br><code>videos/fr/teaser_enfants_fr_voixseule_9x16.mp4</code></figcaption></figure>
+</div>
 
 ### العربية
 
@@ -55,7 +66,7 @@ neo-robot/
   fr/  ar/            les documents, un dossier par langue (.md + .html)
   lib/                styles, polices et code partagés des carnets interactifs
   images/             le rendu 3D du robot
-  videos/ar/          les 6 vidéos en arabe
+  videos/fr|ar/       les 12 vidéos
   coulisses/          voix off, sources des vidéos (fichiers json, images)
 ```
 

@@ -1,0 +1,19 @@
+{
+ "name": "teaser_enfants_fr",
+ "lang": "fr",
+ "project": "Robot NEO",
+ "shots": [
+  {"image": "img/robot.png", "motion": "zoom", "title": "Tu as 14 ans ?", "highlight": "Construis ton robot !", "caption": "Un robot à quatre roues avec une caméra"},
+  {"image": "img/carte.png", "motion": "pan", "title": "Tu soudes sa carte,", "highlight": "tu le montes.", "caption": "2 jeunes par robot"},
+  {"image": "img/labo_fr.png", "motion": "rise", "title": "Tu mesures,", "highlight": "tu programmes.", "caption": "12 labos animés dans ton carnet"},
+  {"image": "img/telephone_fr.png", "motion": "zoom", "title": "26 applis", "highlight": "scientifiques !", "title_size": 84}
+ ],
+ "end": {"title": "Club robots,", "highlight": "dès 14 ans.", "caption": "8 séances de 2 h"},
+ "voice": [
+  "Tu as quatorze ans ? Construis ton robot !",
+  "Tu soudes sa carte, et tu le montes.",
+  "Tu mesures, tu testes, tu programmes.",
+  "Vingt-six applis scientifiques !",
+  "Club robots, dès quatorze ans !"
+ ]
+}

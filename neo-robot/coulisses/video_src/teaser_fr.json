@@ -1,0 +1,19 @@
+{
+ "name": "teaser_fr",
+ "lang": "fr",
+ "project": "Robot NEO",
+ "shots": [
+  {"image": "img/robot.png", "motion": "zoom", "title": "NEO,", "highlight": "un robot à caméra.", "caption": "Image 3D de la carte"},
+  {"image": "img/carte.png", "motion": "pan", "title": "4 roues, 24 LED,", "highlight": "deux yeux.", "caption": "Une seule carte : c'est aussi le châssis"},
+  {"image": "img/telephone_fr.png", "motion": "rise", "title": "26 applis", "highlight": "sur ton téléphone."},
+  {"image": "img/modules.png", "motion": "zoom", "title": "Il mesure, décide,", "highlight": "et bouge seul.", "caption": "Distance · gyroscope · caméra"}
+ ],
+ "end": {"title": "Premier tour", "highlight": "de roue, bientôt.", "caption": "github.com/abourdim/4wd_camera_robot_neo"},
+ "voice": [
+  "Néo, un robot avec une caméra.",
+  "Quatre roues, et deux yeux.",
+  "Vingt-six applis, sur ton téléphone.",
+  "Il mesure, il décide, et il bouge seul.",
+  "Premier tour de roue, bientôt."
+ ]
+}
