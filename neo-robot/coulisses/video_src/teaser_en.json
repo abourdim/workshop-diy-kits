@@ -1,0 +1,19 @@
+{
+ "name": "teaser_en",
+ "lang": "en",
+ "project": "NEO robot",
+ "shots": [
+  {"image": "img/robot.png", "motion": "zoom", "title": "NEO,", "highlight": "a camera robot.", "caption": "3D image of the board"},
+  {"image": "img/carte.png", "motion": "pan", "title": "4 wheels, 24 LEDs,", "highlight": "two eyes.", "caption": "One board: it's also the chassis"},
+  {"image": "img/telephone_en.png", "motion": "rise", "title": "26 apps", "highlight": "on your phone."},
+  {"image": "img/modules.png", "motion": "zoom", "title": "It measures, decides,", "highlight": "and moves alone.", "caption": "Distance · gyroscope · camera"}
+ ],
+ "end": {"title": "First drive,", "highlight": "coming soon.", "caption": "github.com/abourdim/4wd_camera_robot_neo"},
+ "voice": [
+  "NEO, a robot with a camera.",
+  "Four wheels, and two eyes.",
+  "Twenty-six apps, on your phone.",
+  "It measures, it decides, and it moves on its own.",
+  "First drive, coming soon."
+ ]
+}

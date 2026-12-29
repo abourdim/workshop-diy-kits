@@ -1,0 +1,19 @@
+{
+ "name": "teaser_enfants_en",
+ "lang": "en",
+ "project": "NEO robot",
+ "shots": [
+  {"image": "img/robot.png", "motion": "zoom", "title": "Are you 14?", "highlight": "Build your robot!", "caption": "A four-wheeled robot with a camera"},
+  {"image": "img/carte.png", "motion": "pan", "title": "Solder its board,", "highlight": "build it yourself.", "caption": "2 teens per robot"},
+  {"image": "img/labo_en.png", "motion": "rise", "title": "Measure,", "highlight": "and program.", "caption": "12 animated labs in your mission book"},
+  {"image": "img/telephone_en.png", "motion": "zoom", "title": "26", "highlight": "science apps!", "title_size": 84}
+ ],
+ "end": {"title": "Robot club,", "highlight": "ages 14 and up.", "caption": "8 two-hour sessions"},
+ "voice": [
+  "Are you fourteen? Build your robot!",
+  "Solder its board, and build it yourself.",
+  "Measure, test, and program.",
+  "Twenty-six science apps!",
+  "Robot club, ages fourteen and up!"
+ ]
+}

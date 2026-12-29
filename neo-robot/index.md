@@ -22,19 +22,19 @@ Un robot à quatre roues avec une caméra, deux yeux OLED, 24 LED et 26 applis p
 
 ## Documents
 
-| Document | Français | العربية |
-|---|---|---|
-| Teasers (posts) | [teasers.html](fr/teasers.html) | [teasers-ar.html](ar/teasers-ar.html) |
-| Teaser jeunes (dès 14 ans) | [teaser-enfants.html](fr/teaser-enfants.html) | [teaser-enfants-ar.html](ar/teaser-enfants-ar.html) |
-| Carnet de missions (8 séances) | [atelier.html](fr/atelier.html) | [atelier-ar.html](ar/atelier-ar.html) |
-| Guide de l'animateur | [guide-animateur.html](fr/guide-animateur.html) | [guide-animateur-ar.html](ar/guide-animateur-ar.html) |
-| Textes de la voix off | [voix-off.html](coulisses/voix-off.html) | |
+| Document | Français | English | العربية |
+|---|---|---|---|
+| Teasers (posts) | [teasers.html](fr/teasers.html) | [teasers-en.html](en/teasers-en.html) | [teasers-ar.html](ar/teasers-ar.html) |
+| Teaser jeunes (dès 14 ans) | [teaser-enfants.html](fr/teaser-enfants.html) | [teaser-enfants-en.html](en/teaser-enfants-en.html) | [teaser-enfants-ar.html](ar/teaser-enfants-ar.html) |
+| Carnet de missions (8 séances) | [atelier.html](fr/atelier.html) | [atelier-en.html](en/atelier-en.html) | [atelier-ar.html](ar/atelier-ar.html) |
+| Guide de l'animateur | [guide-animateur.html](fr/guide-animateur.html) | [guide-animateur-en.html](en/guide-animateur-en.html) | [guide-animateur-ar.html](ar/guide-animateur-ar.html) |
+| Textes de la voix off | [voix-off.html](coulisses/voix-off.html) (3 langues) | | |
 
-Chaque document a sa version `.md` et `.html`. La version anglaise et ses vidéos viendront ensuite.
+Tout le contenu existe en français, en anglais et en arabe ; chaque document a sa version `.md` et `.html`.
 
 ## Vidéos 9:16 · 20 s
 
-Trois versions de chaque vidéo : **musique** (douce), **musique + voix** et **voix seule**. Voix d'homme : Tom (fr), Hamed (ar). En arabe, la voix lit tout le texte de l'écran.
+Trois versions de chaque vidéo : **musique** (douce), **musique + voix** et **voix seule**. Voix d'homme : Tom (fr), Ryan (en), Hamed (ar). En arabe, la voix lit tout le texte de l'écran.
 
 ### Français
 
@@ -45,6 +45,17 @@ Trois versions de chaque vidéo : **musique** (douce), **musique + voix** et **v
 <figure><video src="videos/fr/teaser_enfants_fr_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique<br><code>videos/fr/teaser_enfants_fr_9x16.mp4</code></figcaption></figure>
 <figure><video src="videos/fr/teaser_enfants_fr_voix_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique + voix<br><code>videos/fr/teaser_enfants_fr_voix_9x16.mp4</code></figcaption></figure>
 <figure><video src="videos/fr/teaser_enfants_fr_voixseule_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · voix seule<br><code>videos/fr/teaser_enfants_fr_voixseule_9x16.mp4</code></figcaption></figure>
+</div>
+
+### English
+
+<div class="vgrid">
+<figure><video src="videos/en/teaser_en_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · musique<br><code>videos/en/teaser_en_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/en/teaser_en_voix_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · musique + voix<br><code>videos/en/teaser_en_voix_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/en/teaser_en_voixseule_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo projet</b> · voix seule<br><code>videos/en/teaser_en_voixseule_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/en/teaser_enfants_en_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique<br><code>videos/en/teaser_enfants_en_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/en/teaser_enfants_en_voix_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · musique + voix<br><code>videos/en/teaser_enfants_en_voix_9x16.mp4</code></figcaption></figure>
+<figure><video src="videos/en/teaser_enfants_en_voixseule_9x16.mp4#t=2" controls playsinline preload="metadata"></video><figcaption><b>Vidéo jeunes</b> · voix seule<br><code>videos/en/teaser_enfants_en_voixseule_9x16.mp4</code></figcaption></figure>
 </div>
 
 ### العربية
@@ -63,10 +74,10 @@ Trois versions de chaque vidéo : **musique** (douce), **musique + voix** et **v
 ```
 neo-robot/
   index.html          cette page
-  fr/  ar/            les documents, un dossier par langue (.md + .html)
+  fr/  en/  ar/       les documents, un dossier par langue (.md + .html)
   lib/                styles, polices et code partagés des carnets interactifs
   images/             le rendu 3D du robot
-  videos/fr|ar/       les 12 vidéos
+  videos/fr|en|ar/    les 18 vidéos
   coulisses/          voix off, sources des vidéos (fichiers json, images)
 ```
 

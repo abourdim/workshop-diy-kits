@@ -4,7 +4,7 @@
 
 **powered by [workshop-diy.org](https://workshop-diy.org)**
 
-Voix masculine, tutoiement. Trois versions de chaque vidéo, dans `../videos/<ar|fr>/` : **musique** (`teaser_<ar|fr>_9x16.mp4`), **musique + voix** (`teaser_<ar|fr>_voix_9x16.mp4`) et **voix seule** (`teaser_<ar|fr>_voixseule_9x16.mp4`), et les mêmes pour `teaser_enfants_<ar|fr>`. En arabe, la voix lit tout le texte de l'écran et chaque mot s'allume quand il est dit ; en français, une phrase par plan, et le reste est à l'écran. Aucun NEO n'a encore roulé : on dit « sois parmi les premiers testeurs », jamais « il roule ». La version anglaise viendra ensuite.
+Voix masculine, tutoiement. Trois versions de chaque vidéo, dans `../videos/<fr|en|ar>/` : **musique** (`teaser_<fr|en|ar>_9x16.mp4`), **musique + voix** (`teaser_<fr|en|ar>_voix_9x16.mp4`) et **voix seule** (`teaser_<fr|en|ar>_voixseule_9x16.mp4`), et les mêmes pour `teaser_enfants_<fr|en|ar>`. En arabe, la voix lit tout le texte de l'écran et chaque mot s'allume quand il est dit ; en français et en anglais, une phrase par plan, et le reste est à l'écran. Aucun NEO n'a encore roulé : on dit « sois parmi les premiers testeurs », jamais « il roule ».
 
 ## Vidéo projet
 
@@ -38,15 +38,25 @@ Une phrase par plan ; la phrase commence environ 0,3 s après le changement de p
 | 4 | Il mesure, décide, et bouge seul. | Il mesure, il décide, et il bouge seul. | 26 applis scientifiques ! | Vingt-six applis scientifiques ! |
 | 5 | Premier tour de roue, bientôt. | Premier tour de roue, bientôt. | Club robots, dès 14 ans. | Club robots, dès quatorze ans ! |
 
+## Vidéos en anglais
+
+| Plan | Vidéo projet : écran | Vidéo projet : voix | Vidéo jeunes : écran | Vidéo jeunes : voix |
+|---|---|---|---|---|
+| 1 | NEO, a camera robot. | NEO, a robot with a camera. | Are you 14? Build your robot! | Are you fourteen? Build your robot! |
+| 2 | 4 wheels, 24 LEDs, two eyes. | Four wheels, and two eyes. | Solder its board, build it yourself. | Solder its board, and build it yourself. |
+| 3 | 26 apps on your phone. | Twenty-six apps, on your phone. | Measure, and program. | Measure, test, and program. |
+| 4 | It measures, decides, and moves alone. | It measures, it decides, and it moves on its own. | 26 science apps! | Twenty-six science apps! |
+| 5 | First drive, coming soon. | First drive, coming soon. | Robot club, ages 14 and up. | Robot club, ages fourteen and up! |
+
 L'adresse du dépôt, sur la fin de la vidéo projet, n'est pas dite : elle est à l'écran. Le QR code de la vidéo jeunes ouvre le carnet interactif en arabe.
 
 ## Fabrication
 
-- Français : voix de synthèse **Piper** `fr_FR-tom-medium`, locale et hors ligne ; le modèle est dans `../../tools/voix-piper/` (pas dans git, voir son mode d'emploi).
+- Français et anglais : voix de synthèse **Piper** `fr_FR-tom-medium` et `en_US-ryan-medium`, locales et hors ligne ; les modèles sont dans `../../tools/voix-piper/` (pas dans git, voir son mode d'emploi).
 - Arabe : voix masculine **Hamed** (`ar-SA-HamedNeural`, Microsoft, arabe standard), générée en ligne avec `edge-tts`, vitesse +15 %. C'est un usage non officiel du service de lecture d'Edge : à vérifier avant un usage commercial.
 - Musique : le style doux (nappes, piano électrique, kalimba, basse au doigt, shaker), plans calés sur la voix et sur les temps forts.
 - Mixage : la musique baisse sous la voix ; niveau final −14 LUFS. Voix seule : même mixage sans musique.
-- Images (`video_src/img/`) : `robot.png`, `carte.png` et `modules.png` sont les rendus 3D KiCad du dépôt du robot (marqués « صورة ثلاثية الأبعاد », image 3D) ; `telephone.png` / `telephone_fr.png` sont la vraie page des 26 applis du firmware, en arabe et en français ; `labo.png` / `labo_fr.png` sont le labo radar du carnet interactif (marqué « simulation »).
+- Images (`video_src/img/`) : `robot.png`, `carte.png` et `modules.png` sont les rendus 3D KiCad du dépôt du robot (marqués « صورة ثلاثية الأبعاد », image 3D) ; `telephone.png` / `telephone_fr.png` / `telephone_en.png` sont la vraie page des 26 applis du firmware, en arabe, en français et en anglais ; `labo.png` / `labo_fr.png` / `labo_en.png` sont le labo radar du carnet interactif (marqué « simulation »).
 
 Chaque vidéo se régénère depuis son fichier json avec le skill `arabic-teaser` :
 
@@ -58,7 +68,7 @@ python3 $S/ar_video.py teaser_ar.json ../../videos/ar --stills    # planche d'im
 python3 $S/ar_video.py teaser_ar.json ../../videos/ar             # les 3 vidéos (~10 min)
 ```
 
-En français, avec le skill `skill-kit-atelier` :
+En français et en anglais (`teaser_en.json`, `../../videos/en`), avec le skill `skill-kit-atelier` :
 
 ```
 K=~/.claude/skills/skill-kit-atelier/scripts

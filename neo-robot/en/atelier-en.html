@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="handmade">  <!-- interactive page: md2html.py must not overwrite it -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEO robot — mission book · workshop-diy.org</title>
+<link href="../lib/fonts.css" rel="stylesheet">
+<link href="../lib/atelier.css" rel="stylesheet">
+<style>
+.know::before{content:"💡 Did you know?"}
+.adult::before{content:"👤 With an adult"}
+</style>
+</head>
+<body>
+
+<header class="brand" id="top">
+  <span data-logo></span><div class="sep"></div>
+  <div><div class="pt">NEO robot</div><div class="pb">powered by <a href="https://workshop-diy.org">workshop-diy.org</a></div></div>
+  <nav class="langs" aria-label="Langue · Language · اللغة"><a href="../fr/atelier.html" hreflang="fr" lang="fr">FR</a><a href="atelier-en.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="../ar/atelier-ar.html" hreflang="ar" lang="ar">عربي</a></nav>
+</header>
+
+<nav class="missions" aria-label="Sessions"><ol id="nav"></ol></nav>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div>
+    <span class="kicker">Robotics club · 8 two-hour sessions · ages 14+</span>
+    <h1>Build a robot <em>with a camera</em>, then turn it into your lab.</h1>
+    <p class="lead">Over eight sessions, you and your partner become an engineering team: you solder the board, build NEO, drive it, then you measure, make it drive itself and program it with its 26 apps.</p>
+    <p class="secret">🧪 <b>Engineer's secret:</b> NEO is brand new. Its board is designed and its program is written, but nobody has built a NEO yet. You are one of the first testers: what you notice will help make it better.</p>
+    <div class="timeline" aria-label="The club">
+      <span class="sun">🛠️ Build</span><i>→</i><span>🔥 1</span><span>🔌 2</span><span>🔧 3</span><i>→</i><span class="sun">⚡ Bring to life</span><i>→</i><span>📱 4</span><span>🧪 5</span><span>🧭 6</span><span>📷 7</span><span>🏁 8</span>
+    </div>
+    <p style="margin-top:14px;font-size:16px;color:var(--soft)">Text version to print: <a href="atelier-en.md">atelier-en.md</a> · Guide for adults: <a href="guide-animateur-en.html">guide-animateur-en.html</a></p>
+  </div>
+  <div class="stage"><svg id="hero" viewBox="0 0 420 340" role="img" aria-label="NEO seen from above: it drives, its eyes blink, its LEDs spin and its sensor measures in front of it"></svg></div>
+</section>
+
+<!-- ================= 1 SOLDERER ================= -->
+<section class="mission" id="m1">
+  <div class="mhead"><div class="num">🔥</div><div><small>Session 1</small><h2>Solderer</h2></div></div>
+  <p class="goal">Discover NEO, its parts and the safety rules, and learn to make a good solder joint.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">ID card</span>
+      <h3>Who is NEO?</h3>
+      <dl class="id">
+        <dt>Size</dt><dd>a 13.5 × 15.8 cm board, about the size of a CD case. <b>The board is also the chassis.</b></dd>
+        <dt>Brain</dt><dd>an ESP32‑CAM: a tiny computer with Wi‑Fi and a camera</dd>
+        <dt>Muscles</dt><dd>4 N20 motors (3 V), one per wheel, 43 mm wheels</dd>
+        <dt>Eyes</dt><dd>2 OLED screens, 0.96 inch</dd>
+        <dt>Lights</dt><dd>24 colour LEDs (NeoPixels) around the wheels</dd>
+        <dt>Senses</dt><dd>distance (VL53L0X laser or HC‑SR04P ultrasound), gyroscope and accelerometer (GY‑521), light, 4 bumpers</dd>
+        <dt>Energy</dt><dd>an 18650 battery (3.0 to 4.2 V), charged over USB‑C</dd>
+        <dt>Remote</dt><dd>your phone, over Wi‑Fi</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <span class="tag">Explore the board</span>
+      <h3>Tap a block to find out what it does</h3>
+      <div class="stage"><svg id="anat" viewBox="0 0 420 340" role="img" aria-label="NEO seen from above, with its five blocks to tap"></svg></div>
+      <div class="info" id="anatInfo" aria-live="polite"><b>👆 Pick a block</b>Energy, brain, muscles, senses or expression.</div>
+      <div class="chips" id="anatChips" style="margin-top:10px"></div>
+    </div>
+    <div class="card wide">
+      <span class="tag">The golden rules</span>
+      <div class="rules">
+        <div class="rule"><span class="ic">🔥</span>The iron is <b>always in its stand</b>. Never hand it to someone. It heats up to 330 °C.</div>
+        <div class="rule"><span class="ic">👓</span><b>Safety glasses</b> for soldering and for cutting leads. Cut towards the table.</div>
+        <div class="rule"><span class="ic">💨</span>Fume extractor on. Wash your hands after soldering.</div>
+        <div class="rule"><span class="ic">🔋</span>The <b>adult</b> puts the battery in. If it gets hot or swells: tell someone straight away.</div>
+        <div class="rule"><span class="ic">🖐️</span>Fingers away from the wheels when the motors have power.</div>
+      </div>
+    </div>
+    <div class="card wide">
+      <span class="tag">Lab 1 · The perfect joint</span><span class="tag sim">simulation</span>
+      <h3>Set the heat and the solder: get a small shiny volcano</h3>
+      <p>Solder isn't glue: you heat <b>the pad and the lead</b>, and it's the hot metal that melts the solder. Move the sliders and watch the cross‑section of the joint.</p>
+      <div class="stage"><svg id="solder" viewBox="0 0 640 260" role="img" aria-label="Cross-section of a solder joint: the board, the pad, the component lead and the solder"></svg></div>
+      <div class="ctrl">
+        <label class="rng">⏱️ Heating time <input type="range" id="sHeat" min="0" max="60" value="8"><span class="val" id="sHeatV"></span></label>
+        <label class="rng">🧵 Amount of solder <input type="range" id="sTin" min="0" max="100" value="50"><span class="val" id="sTinV"></span></label>
+      </div>
+      <p class="msg" id="sMsg" aria-live="polite"></p>
+    </div>
+    <div class="card quiz" data-quiz="safety"><span class="tag">Safety quiz</span><h3>Ready to solder?</h3></div>
+    <div class="card">
+      <span class="tag">Logbook</span>
+      <h3>What I learned today</h3>
+      <textarea class="journal" data-journal="1" placeholder="A bad joint, and how I fixed it…"></textarea>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="1"></button></div>
+</section>
+
+<!-- ================= 2 ELECTRONICS TECH ================= -->
+<section class="mission" id="m2">
+  <div class="mhead"><div class="num">🔌</div><div><small>Session 2</small><h2>Electronics Tech</h2></div></div>
+  <p class="goal">Solder all the through‑hole parts on your board, in the right order and the right way round.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Treasure hunt</span>
+      <h3>Find the part from its label</h3>
+      <p>Every part has a <b>label</b> printed on the board. The letter tells you the type: <b>R</b> resistor, <b>C</b> capacitor, <b>J</b> connector, <b>SW</b> switch, <b>U</b> chip, <b>BZ</b> buzzer, <b>BT</b> battery.</p>
+      <div class="stage"><svg id="refs" viewBox="0 0 640 300" role="img" aria-label="Part of the board with labels to find"></svg></div>
+      <p class="msg" id="refsMsg" aria-live="polite"></p>
+      <div class="ctrl"><button class="btn" id="refsAgain">🔄 Play again</button></div>
+    </div>
+    <div class="card">
+      <span class="tag">Soldering order</span>
+      <h3>From the lowest parts to the tallest</h3>
+      <ol class="steps" data-steps="solder">
+        <li><div>Buzzer <code>BZ1</code> <span class="warn">⚠️ direction</span></div><input type="checkbox" aria-label="Soldered"></li>
+        <li><div>Light sensor <code>R78</code></div><input type="checkbox" aria-label="Soldered"></li>
+        <li><div>4 bumper switches <code>SW6</code> to <code>SW9</code>, sitting flat</div><input type="checkbox" aria-label="Soldered"></li>
+        <li><div>Male headers <code>J5</code>, <code>J19</code> to <code>J22</code></div><input type="checkbox" aria-label="Soldered"></li>
+        <li><div>Female sockets: eyes, gyroscope, sensor, ESP32‑CAM. Solder <b>one</b> pin, check, then the rest</div><input type="checkbox" aria-label="Soldered"></li>
+        <li><div>Screw terminal <code>J3</code></div><input type="checkbox" aria-label="Soldered"></li>
+        <li><div>Battery holder <code>BT1</code>: big pads, heat for longer</div><input type="checkbox" aria-label="Soldered"></li>
+        <li><div>2 big capacitors <code>C13</code>, <code>C14</code> <span class="warn">⚠️ direction</span></div><input type="checkbox" aria-label="Soldered"></li>
+      </ol>
+      <p class="msg ok" id="solderDone" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <span class="tag">Lab 2 · Why direction matters</span><span class="tag sim">simulation</span>
+      <h3>Place the capacitor, then switch on</h3>
+      <p>The light stripe on the capacitor marks its <b>−</b> lead. On the board, the <b>−</b> side is marked too. Turn the part, then test.</p>
+      <div class="stage"><svg id="pol" viewBox="0 0 400 260" role="img" aria-label="An electrolytic capacitor above its footprint on the board"></svg></div>
+      <div class="ctrl"><button class="btn" id="polTurn">🔄 Turn</button><button class="btn y" id="polTest">⚡ Switch on</button></div>
+      <p class="msg" id="polMsg" aria-live="polite"></p>
+    </div>
+    <div class="card adult">The adult checks the direction of <code>BZ1</code>, <code>C13</code>, <code>C14</code> and looks for solder bridges with a magnifier before the badge.</div>
+    <div class="card">
+      <span class="tag">Logbook</span>
+      <textarea class="journal" data-journal="2" placeholder="The hardest part to solder, and why…"></textarea>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="2"></button></div>
+</section>
+
+<!-- ================= 3 BUILDER ================= -->
+<section class="mission" id="m3">
+  <div class="mhead"><div class="num">🔧</div><div><small>Session 3</small><h2>Builder</h2></div></div>
+  <p class="goal">Fit the motors and wheels, plug in the modules, and wake NEO up for the first time.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Assembly</span>
+      <ol class="steps" data-steps="build">
+        <li><div>Fix the 4 N20 motors in their brackets, under the board.</div><input type="checkbox" aria-label="Done"></li>
+        <li><div>Tin the motor wires, then solder them (<code>J6</code>, <code>J8</code>, <code>J15</code>, <code>J17</code>).</div><input type="checkbox" aria-label="Done"></li>
+        <li><div>Fit the 4 wheels: they turn freely by hand.</div><input type="checkbox" aria-label="Done"></li>
+        <li><div>Plug in without forcing: ESP32‑CAM, 2 eyes, gyroscope, distance sensor.</div><input type="checkbox" aria-label="Done"></li>
+        <li><div><b>Stop.</b> The adult checks everything, then puts the battery in.</div><input type="checkbox" aria-label="Done"></li>
+        <li><div>Switch on: the eyes open. Open <code>http://neo-robot-1.local</code> (your robot's number), button <b>🔬 Apps</b>.</div><input type="checkbox" aria-label="Done"></li>
+      </ol>
+    </div>
+    <div class="card wide">
+      <span class="tag">Lab 3 · Motor test bench (app 10)</span><span class="tag sim">simulation</span>
+      <h3>Find each wheel's dead zone, and fix the wheel that spins backwards</h3>
+      <p>NEO on a box, wheels in the air. Pick a wheel and raise the power step by step: at what % does it start to turn? Below that, <b>friction</b> is stronger than the motor's force: that's the <b>dead zone</b>. In this simulation, one of the wheels was soldered the wrong way round… Then measure the real values with app 10.</p>
+      <div class="stage"><svg id="dz" viewBox="0 0 640 300" role="img" aria-label="NEO's four wheels on the test bench"></svg></div>
+      <div class="ctrl">
+        <div class="chips" id="dzWheels"></div>
+        <label class="rng">⚡ Power <input type="range" id="dzP" min="0" max="100" value="0"><span class="val" id="dzPV"></span></label>
+        <button class="btn" id="dzInv">↔️ Reverse this wheel</button>
+      </div>
+      <p class="msg" id="dzMsg" aria-live="polite"></p>
+      <table class="log" style="margin-top:10px"><thead><tr><th>Wheel</th><th>Direction OK?</th><th>On the real NEO, it starts at … %</th></tr></thead><tbody id="dzTable"></tbody></table>
+    </div>
+    <div class="card detective">
+      <details><summary>The eyes stay black</summary><p>A screen was plugged in after switching on, or is off by one pin. Switch off, plug it in properly, switch on again: the screens are only looked for at startup.</p></details>
+      <details><summary>A wheel spins backwards</summary><p>Its two wires are swapped. No need to desolder: reverse its direction in app 10.</p></details>
+      <details><summary>The wheels hum but don't turn</summary><p>The power is in the dead zone. Raise the <i>Wheels start turning at</i> setting.</p></details>
+      <details><summary>NEO restarts when the motors start</summary><p>The battery is too low: ask the adult for a charged one.</p></details>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="3"></button></div>
+</section>
+
+<!-- ================= 4 PILOT ================= -->
+<section class="mission" id="m4">
+  <div class="mhead"><div class="num">📱</div><div><small>Session 4</small><h2>Pilot</h2></div></div>
+  <p class="goal">Drive NEO with the camera, understand the path of a command, and test its safety features.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">The path of a command</span>
+      <h3>From your finger to the wheel, and the picture coming back</h3>
+      <div class="stage"><svg id="chain" viewBox="0 0 760 250" role="img" aria-label="The path of a command: phone, Wi‑Fi, ESP32‑CAM, PCA9685, L9110S, motor; and the video coming back from the camera to the phone"></svg></div>
+      <div class="ctrl"><button class="btn y" id="chainGo">👆 Push the joystick</button></div>
+    </div>
+    <div class="card wide">
+      <span class="tag">The I²C bus</span>
+      <h3>Two wires, seven chips: each one has its address</h3>
+      <p>The brain calls an address on the bus. Only the chip with that address answers. Call them one by one… and watch what happens with the eyes.</p>
+      <div class="stage"><svg id="bus" viewBox="0 0 760 290" role="img" aria-label="The I²C bus: the brain and the chips connected to the two wires SDA and SCL"></svg></div>
+      <div class="ctrl chips" id="busBtns"></div>
+      <p class="msg" id="busMsg" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <span class="tag">This session's apps</span>
+      <table class="log">
+        <tr><th>1 · Video driving</th><td>Find a hidden object by looking <b>only</b> at the screen.</td></tr>
+        <tr><th>2 · Telemetry dashboard</th><td>Find each sensor and write down its unit.</td></tr>
+        <tr><th>3 · Status screens</th><td>Read the address and the battery on the eyes.</td></tr>
+        <tr><th>4 · Car lights</th><td>Turn signals, brakes, headlights, reversing.</td></tr>
+        <tr><th>5 · Emergency stop</th><td>Stop NEO in three ways.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <span class="tag">Lab 4 · Reaction time</span><span class="tag sim">simulation</span>
+      <h3>Who stops NEO the fastest?</h3>
+      <p>NEO drives at 40 cm/s. Choose how to stop it, then press. The delays here are estimates: <b>measure the real ones</b> with app 5.</p>
+      <div class="stage"><svg id="react" viewBox="0 0 400 170" role="img" aria-label="NEO drives along a track and stops"></svg></div>
+      <div class="ctrl"><div class="chips" id="reactSrc"></div><button class="btn y" id="reactGo">▶ Start</button><button class="btn k" id="reactStop">🛑 Stop!</button></div>
+      <p class="msg" id="reactMsg" aria-live="polite"></p>
+    </div>
+    <div class="card know">NEO has its own safety features: it brakes in front of an obstacle at 12 cm, stops if it falls or if the battery is too low, and cuts everything if it gets no command for 1 second.</div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="4"></button></div>
+</section>
+
+<!-- ================= 5 SCIENTIST ================= -->
+<section class="mission" id="m5">
+  <div class="mhead"><div class="num">🧪</div><div><small>Session 5</small><h2>Scientist</h2></div></div>
+  <p class="goal">Use NEO as a measuring instrument: predict, measure, compare, explain.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Lab 5 · Is the sensor wrong? (app 6)</span><span class="tag sim">simulation</span>
+      <h3>Precise or accurate?</h3>
+      <p>A <b>precise</b> sensor always gives about the same value. An <b>accurate</b> sensor gives the right value. Pick a sensor and a material, make a prediction, then measure 5 times. The simulation copies how these sensors usually behave: check with the real NEO!</p>
+      <div class="ctrl"><div class="chips" id="dSensor"></div><div class="chips" id="dMat"></div></div>
+      <div class="ctrl"><label class="rng">📏 Real distance (ruler) <input type="range" id="dTrue" min="10" max="100" value="40"><span class="val" id="dTrueV"></span></label></div>
+      <div class="stage" style="margin-top:12px"><svg id="dist" viewBox="0 0 760 230" role="img" aria-label="The ruler and the sensor's 5 measurements"></svg></div>
+      <div class="ctrl"><button class="btn y" id="dGo">📡 Measure 5 times</button></div>
+      <p class="msg" id="dMsg" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <span class="tag">Lab 6 · The inclinometer (app 8)</span>
+      <h3>How the accelerometer feels the slope</h3>
+      <p>When it's still, the accelerometer feels only one thing: <b>gravity</b>. When NEO tilts, gravity is shared between two axes. NEO works out the angle from these two values.</p>
+      <div class="stage"><svg id="incl" viewBox="0 0 400 290" role="img" aria-label="NEO on a slope, with the gravity arrow and its two parts"></svg></div>
+      <div class="ctrl"><label class="rng">📐 Slope <input type="range" id="iAng" min="-40" max="40" value="15"><span class="val" id="iAngV"></span></label></div>
+      <div class="readout" id="iRead"></div>
+    </div>
+    <div class="card">
+      <span class="tag">My experiments</span>
+      <h3>Prediction, result, explanation</h3>
+      <table class="log" id="expTable"></table>
+    </div>
+    <div class="card know">App 12 <i>Battery endurance</i> takes a long time: the adult runs it during the week. On the curve, the voltage drops fast at first, then slowly for a long time, then fast at the end. Find these three parts on the real curve.</div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="5"></button></div>
+</section>
+
+<!-- ================= 6 AUTOMATION ENGINEER ================= -->
+<section class="mission" id="m6">
+  <div class="mhead"><div class="num">🧭</div><div><small>Session 6</small><h2>Automation Engineer</h2></div></div>
+  <p class="goal">Make NEO autonomous: it senses, decides and acts, without you.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Lab 7 · Parking assistant (app 14)</span><span class="tag sim">simulation</span>
+      <h3>Sense → decide → act, 50 times a second</h3>
+      <p>NEO drives towards a wall. On every turn of the loop, it <b>senses</b> the distance, <b>decides</b> (still far? slow down? stop?) and <b>acts</b> on the motors. Set the stopping distance and the speed: does it stop exactly on target?</p>
+      <div class="stage"><svg id="park" viewBox="0 0 760 230" role="img" aria-label="NEO drives towards a wall and stops"></svg></div>
+      <div class="ctrl">
+        <label class="rng">🎯 Stopping distance <input type="range" id="pStop" min="3" max="30" value="10"><span class="val" id="pStopV"></span></label>
+        <label class="rng">🏎️ Speed <input type="range" id="pSpeed" min="10" max="100" value="40"><span class="val" id="pSpeedV"></span></label>
+        <button class="btn y" id="pGo">▶ Park</button>
+      </div>
+      <p class="msg" id="pMsg" aria-live="polite"></p>
+    </div>
+    <div class="card wide">
+      <span class="tag">Lab 8 · The straight line (app 15)</span><span class="tag sim">simulation</span>
+      <h3>The gyroscope corrects the wheels</h3>
+      <p>Motors are never exactly the same. Make the left side a little weaker, then drive 3 m without and with correction. The correction is <b>proportional</b>: the more NEO drifts, the more it corrects. The correction number is the same setting as in NEO (0.02 by default).</p>
+      <div class="stage"><canvas id="str" width="760" height="300" aria-label="NEO's path over 3 m, seen from above"></canvas></div>
+      <div class="ctrl">
+        <label class="rng">⚖️ Left side weaker by <input type="range" id="sGap" min="0" max="6" value="2"><span class="val" id="sGapV"></span></label>
+        <label class="rng">🧭 Correction strength <input type="range" id="sKp" min="0" max="10" value="4"><span class="val" id="sKpV"></span></label>
+        <button class="btn" id="sOff">▶ Without correction</button><button class="btn y" id="sOn">▶ With correction</button>
+      </div>
+      <p class="msg" id="sMsg2" aria-live="polite"></p>
+    </div>
+    <div class="card wide">
+      <span class="tag">Lab 9 · Radar scan (app 17)</span><span class="tag sim">simulation</span>
+      <h3>Just one sensor, and NEO draws the room</h3>
+      <p>NEO turns on the spot and measures the distance every few degrees. Each measurement is an <b>angle</b> and a <b>distance</b>: polar coordinates. The smaller the step, the finer the drawing… and the longer it takes.</p>
+      <div class="stage"><svg id="radar" viewBox="0 0 760 330" role="img" aria-label="On the left the real room, on the right the radar's drawing"></svg></div>
+      <div class="ctrl"><label class="rng">📐 Step <input type="range" id="rStep" min="3" max="30" value="10"><span class="val" id="rStepV"></span></label><button class="btn y" id="rGo">📡 Scan</button></div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="6"></button></div>
+</section>
+
+<!-- ================= 7 VISION ================= -->
+<section class="mission" id="m7">
+  <div class="mhead"><div class="num">📷</div><div><small>Session 7</small><h2>Vision</h2></div></div>
+  <p class="goal">Understand what a camera “sees”, and turn NEO into a guard.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Lab 10 · Line follower (app 19)</span>
+      <h3>The camera doesn't see a line: it sees numbers</h3>
+      <p>Each pixel has a brightness from 0 (black) to 255 (white). NEO looks at the <b>bottom of the image</b>, works out the average brightness, and keeps the pixels darker than <b>0.6 × the average</b>: that's the line. The middle of those pixels tells it where to turn. It's the same rule as in its program.</p>
+      <div class="stage"><svg id="px" viewBox="0 0 760 330" role="img" aria-label="The camera image as big pixels, with the black line and the pixels it keeps"></svg></div>
+      <div class="ctrl">
+        <label class="rng">↔️ Line position <input type="range" id="pxPos" min="2" max="21" value="9"><span class="val" id="pxPosV"></span></label>
+        <label class="rng">🪟 Light from a window <input type="range" id="pxWin" min="0" max="100" value="0"><span class="val" id="pxWinV"></span></label>
+      </div>
+      <p class="msg" id="pxMsg" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <span class="tag">Lab 11 · Color-card commands (app 20)</span>
+      <h3>Red, green, blue: three numbers</h3>
+      <p>NEO reads the colour in the middle of the image and turns it into a <b>hue</b> (an angle on the colour wheel) and a <b>saturation</b>. Too pale or too dark: it doesn't decide anything. It's the same rule as in its program.</p>
+      <div class="swatch" id="cSw"></div>
+      <div class="ctrl">
+        <label class="rng" style="color:#c0262d">R <input type="range" id="cR" min="0" max="255" value="220"><span class="val" id="cRV"></span></label>
+        <label class="rng" style="color:#1f9d55">G <input type="range" id="cG" min="0" max="255" value="40"><span class="val" id="cGV"></span></label>
+        <label class="rng" style="color:#2f62d6">B <input type="range" id="cB" min="0" max="255" value="50"><span class="val" id="cBV"></span></label>
+      </div>
+      <div class="readout" id="cRead"></div>
+    </div>
+    <div class="card">
+      <span class="tag">This session's challenges</span>
+      <table class="log">
+        <tr><th>19 · Line follower</th><td>How tight a bend can NEO handle?</td></tr>
+        <tr><th>20 · Color-card commands</th><td>Guide NEO to the finish.</td></tr>
+        <tr><th>21 · Intrusion guard</th><td>Photograph the intruder and sound the alarm.</td></tr>
+        <tr><th>22 · Lift and fall alarm</th><td>Try to steal NEO…</td></tr>
+        <tr><th>23 · Collision log</th><td>How many hits on one course?</td></tr>
+        <tr><th>24 · Timelapse</th><td>One photo every 10 seconds.</td></tr>
+      </table>
+      <p style="margin-top:10px;font-size:16px;color:var(--soft)">Photos stay in NEO's memory (20 at most) and disappear when it's switched off: download them during the session.</p>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="7"></button></div>
+</section>
+
+<!-- ================= 8 ENGINEER ================= -->
+<section class="mission" id="m8">
+  <div class="mhead"><div class="num">🏁</div><div><small>Session 8</small><h2>Engineer</h2></div></div>
+  <p class="goal">Program NEO, take on the final challenge and present your work.</p>
+  <div class="grid">
+    <div class="card wide">
+      <span class="tag">Lab 12 · Waypoint mission (app 26)</span><span class="tag sim">simulation</span>
+      <h3>Write a program, watch the path</h3>
+      <p>One command per line: <code>F</code> forward and <code>B</code> back (cm), <code>L</code> left and <code>R</code> right (degrees), <code>W</code> wait (seconds), <code>S</code> speed (%), <code>BEEP</code>. Then run it <b>10 times</b> with a little slip on each command, like in real life: where does NEO end up?</p>
+      <div class="grid" style="gap:14px">
+        <div><textarea class="prog" id="mProg" spellcheck="false" aria-label="Program"></textarea>
+          <div class="ctrl"><button class="btn y" id="mRun">▶ Run</button><button class="btn" id="mTen">🔁 10 times, with slip</button></div>
+          <p class="msg" id="mMsg" aria-live="polite"></p></div>
+        <div class="stage"><svg id="mis" viewBox="0 0 400 400" role="img" aria-label="NEO's path seen from above, on a 10 cm grid"></svg></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">The final challenge</span>
+      <h3>Gate, bend, parking</h3>
+      <table class="log" id="score"></table>
+      <p class="msg" id="scoreV"></p>
+    </div>
+    <div class="card">
+      <span class="tag">Present your project in 2 minutes</span>
+      <ol class="steps" data-steps="pitch">
+        <li><div>What we built.</div><input type="checkbox" aria-label="Done"></li>
+        <li><div>The experiment that surprised us most.</div><input type="checkbox" aria-label="Done"></li>
+        <li><div>A problem we solved.</div><input type="checkbox" aria-label="Done"></li>
+        <li><div>What we would improve on NEO.</div><input type="checkbox" aria-label="Done"></li>
+      </ol>
+    </div>
+    <div class="card wide quiz" data-quiz="final"><span class="tag">Big quiz</span><h3>Are you ready for the diploma?</h3></div>
+    <div class="card wide">
+      <span class="tag">My badges</span>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="card wide cert-wrap">
+      <span class="tag">Diploma</span>
+      <div class="ctrl" style="margin:0 0 14px"><label class="rng" style="grid-template-columns:auto 1fr">Your first name <input id="certName" type="text" maxlength="30" style="border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff" placeholder="Write your first name"></label>
+        <button class="btn y" id="printCert">🖨️ Print my diploma</button></div>
+      <div id="cert">
+        <span data-logo></span>
+        <h3>Robotics Engineer Diploma</h3>
+        <div>awarded to</div>
+        <div class="who" id="certWho">…</div>
+        <div>for soldering, building, driving, measuring and programming the</div>
+        <div style="font-size:26px;font-weight:800;margin-top:6px">NEO robot</div>
+        <div class="medals" id="certMedals"></div>
+        <div id="certDate"></div>
+        <div class="pb">powered by workshop-diy.org</div>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn y" data-done="8"></button></div>
+</section>
+
+</main>
+
+<footer class="brand">
+  <span data-logo></span><div class="sep"></div>
+  <div><div class="pt">NEO robot</div><div class="pb">powered by <a href="https://workshop-diy.org">workshop-diy.org</a> · <a href="https://github.com/abourdim/4wd_camera_robot_neo">the project on GitHub</a></div></div>
+</footer>
+<canvas id="confetti"></canvas>
+
+<script>
+'use strict';
+/* ---------- every text the script writes (translate this block for another language) ---------- */
+const LOC = 'en-GB';
+const nf = (v, d = 0) => v.toLocaleString(LOC, {minimumFractionDigits: d, maximumFractionDigits: d});
+const L = {
+  missions: [['🔥', 'Solderer'], ['🔌', 'Electronics Tech'], ['🔧', 'Builder'], ['📱', 'Pilot'], ['🧪', 'Scientist'], ['🧭', 'Automation Engineer'], ['📷', 'Vision'], ['🏁', 'Engineer']],
+  badgesOf: n => `${n} / 8 badges`,
+  doneOn: n => `✅ Session ${n} complete`, doneOff: n => `🏅 Session ${n} complete!`,
+  bravo: '✅ Well done! ', notQuite: '❌ Not quite. ', tryAgain: 'Try again.',
+  front: '↑ front',
+  blocks: {
+    power: ['🔋 Energy', 'The 18650 battery, its USB‑C charger (red LED = charging, green = full) and the switch. It gives 3.0 to 4.2 V to the whole robot.'],
+    brain: ['🧠 Brain', 'The ESP32‑CAM: a tiny computer with Wi‑Fi and a camera. It makes the web page, films, and decides 50 times a second.'],
+    muscle: ['⚙️ Muscles', 'The PCA9685 chip makes the motor signals. Four L9110S drivers give the current to the four N20 motors.'],
+    sense: ['👁️ Senses', 'The distance sensor at the front, the GY‑521 gyroscope, the light sensor and the 4 bumpers at the corners.'],
+    show: ['✨ Expression', 'The two OLED eyes, the 24 LEDs around the wheels and the buzzer: NEO shows what it is doing.']
+  },
+  // solder lab
+  heat: v => `${nf(v, 1)} s`, tin: v => v < 22 ? 'too little' : v > 78 ? 'too much' : 'just right',
+  solder: {
+    cold: '🔘 A ball sitting on the pad: not heated enough. The solder hasn\'t “wetted” the metal. Heat for longer.',
+    burnt: '🟫 Grey and dull: overheated. The flux has burnt and the pad can lift off. 2 to 3 seconds is enough.',
+    bridge: '⚠️ A bridge! Too much solder: the joint touches its neighbour. Short circuit! Remove the extra with desoldering braid.',
+    thin: '🕳️ Too little solder: the joint is weak and will break. Add a bit more solder.',
+    good: '✅ A small shiny volcano: perfect! The solder has flowed around the lead and over the whole pad.'
+  },
+  pad: 'pad', pin: 'lead', board: 'board', neighbour: 'next lead',
+  // refs game
+  refsAsk: [['BZ1', 'the buzzer'], ['R78', 'the light sensor (a special resistor)'], ['SW6', 'a bumper (a switch)'], ['J12', 'the gyroscope socket'], ['C13', 'a big capacitor'], ['BT1', 'the battery holder'], ['U1', 'the brain\'s socket'], ['J3', 'the screw terminal']],
+  refsQ: (n, i, t) => `Question ${i} / ${t}: find ${n}.`, refsYes: r => `✅ Yes, that's ${r}!`, refsNo: r => `❌ No, that's ${r}. Look at the letter.`,
+  refsEnd: (s, t) => s === t ? `🏆 ${s} / ${t}: you can read a board!` : `👍 ${s} / ${t}. Play again to get them all.`,
+  solderAll: '🎉 Everything is soldered! Show your board to the adult.',
+  // polarity
+  polMinus: '− here', polOk: '✅ Right way round: the − stripe is on the − side. The capacitor charges up calmly.',
+  polBad: '💥 Backwards! An electrolytic capacitor fitted backwards heats up and can burst. Luckily, this is only a simulation…',
+  // dead zone
+  wheels: ['Front left', 'Front right', 'Rear left', 'Rear right'],
+  dzMsg: (w, p, spin, fwd) => !spin ? `${w}: ${p} %… it hums but doesn't turn yet.` : fwd ? `${w}: it turns forwards at ${p} %. At what % did it start?` : `${w}: it turns… backwards! Reverse it.`,
+  dzYes: '✅', dzNo: '❌', dzStart: '… %',
+  // chain
+  chain: [['📱', 'Phone', 'your finger'], ['📶', 'Wi‑Fi', 'radio waves'], ['🧠', 'ESP32‑CAM', 'it decides'], ['🎛️', 'PCA9685', 'the signals'], ['🔌', 'L9110S', 'the current'], ['⚙️', 'Motor', 'wheel turns']],
+  chainI2c: 'I²C bus', video: '📷 the video comes back over Wi‑Fi',
+  // bus
+  busRoles: {'0x40': 'the signals for the 4 motors', '0x20': 'bumpers, buttons, keeping the power on', '0x68': 'gyroscope and accelerometer', '0x29': 'laser distance', '0x71': 'the switch for the eyes'},
+  busCall: a => `Call ${a}`, busAns: (n, a, r) => `✅ ${n} answers at ${a}: ${r}.`,
+  busEyes: '😵 Both eyes have the same address 0x3C: they would answer at the same time! That\'s why the PCA9546A switch (0x71) connects only one of them to the bus at a time.',
+  brain: 'brain', leftEye: 'left eye', rightEye: 'right eye',
+  // reaction
+  src: [['bumper', '🛡️ Bumper', 5, 2], ['button', '🔘 Button', 25, 10], ['phone', '📱 Phone', 150, 80]],
+  reactIdle: 'Pick a method, start NEO, then press Stop!',
+  reactRun: 'NEO is driving… Stop it!',
+  reactRes: (s, ms, cm) => `${s}: ${ms} ms reaction time. NEO drove another ${nf(cm, 1)} cm before cutting the motors.`,
+  // distance
+  sensors: [['laser', '🔦 Laser'], ['sound', '🔊 Ultrasound']],
+  mats: [['wood', '🪵 Wood'], ['cloth', '🖤 Black cloth'], ['glass', '🪟 Glass'], ['foam', '🧽 Foam']],
+  ruler: 'ruler (cm)', cm: v => `${v} cm`,
+  dRes: (vals, verdict) => `Measurements: ${vals.map(v => v == null ? '—' : nf(v, 0)).join(' · ')} cm. ${verdict}`,
+  dVerdict: {
+    good: '🎯 Precise AND accurate: this sensor likes this material.',
+    noisy: '🎲 Accurate on average, but not precise: the measurements are spread out.',
+    off: '↔️ Precise but not accurate: always about the same error.',
+    lost: '🫥 The sensor gets lost: it sees through, or the wave doesn\'t come back.'
+  },
+  dWhy: {
+    'laser-glass': 'The laser light goes through the glass: it measures what is behind it.',
+    'laser-cloth': 'Black cloth absorbs light: little light comes back, so the measurement wobbles.',
+    'sound-foam': 'Foam absorbs sound: the echo comes back weak or not at all.',
+    'sound-cloth': 'Cloth absorbs a little sound: the measurement is a bit less steady.'
+  },
+  // incline
+  iRead: (a, ax, az, m) => [['Slope', `${nf(a, 0)}°`], ['Front axis', `${nf(ax, 2)} g`], ['Up axis', `${nf(az, 2)} g`], ['NEO works out', `${nf(m, 0)}°`]],
+  gravity: 'gravity', axF: 'front axis', axU: 'up axis',
+  exp: [['6 · Distance', 'Black cloth'], ['7 · Light', 'Cover the sensor'], ['8 · Slope', 'A book on a pencil case'], ['9 · Wi‑Fi', 'The weakest square'], ['11 · Speed', 'At 70 %']],
+  expH: ['Experiment', 'My prediction', 'My result'],
+  // park
+  wall: 'wall', stopAt: v => `${v} cm`, speed: v => `${v} %`,
+  pRes: (gap, want) => gap < 0 ? '💥 Bonk! NEO hit the wall. At this speed, it needs more room to brake.' : Math.abs(gap - want) <= 1.5 ? `🎯 Stopped at ${nf(gap, 1)} cm for ${want} cm asked: spot on!` : `Stopped at ${nf(gap, 1)} cm for ${want} cm asked: it slid ${nf(want - gap, 1)} cm while braking. The faster it goes, the more it slides.`,
+  sense: '👁️ I sense', decide: '🧠 I decide', act: '⚙️ I act', go: 'go ahead', stop: 'stop', slow: 'slow down',
+  // straight
+  gapV: v => `${v} %`, kpV: v => v === 0 ? 'none' : nf(v * 0.005, 3),
+  sRes: (on, cm) => on ? `With correction: ${nf(cm, 0)} cm off at the finish.` : `Without correction: ${nf(cm, 0)} cm off at the finish. The weak side makes NEO turn.`,
+  start: 'start', finish: 'finish: 3 m', off: 'without', on: 'with',
+  // radar
+  step: v => `${v}°`, realRoom: 'the real room', radarMap: 'the radar\'s drawing', points: n => `${n} measurements`,
+  // pixels
+  posV: v => `${v}`, winV: v => `${v} %`,
+  pxWin: '🪟 Light from the window changes the average: a patch of floor can drop below the threshold, and NEO mistakes it for the line.',
+  pxRes: (mean, thr, n, cx, w) => n === 0 ? `Average ${mean}, threshold ${thr}: no pixel is dark enough. NEO has lost the line!` : `Average ${mean}, threshold ${thr}: ${n} pixels kept. Their middle is at ${nf(cx, 1)} out of ${w - 1}: ${Math.abs(cx - (w - 1) / 2) < 1 ? 'straight ahead' : cx < (w - 1) / 2 ? 'turn left' : 'turn right'}.`,
+  bottom: 'bottom of the image: NEO only looks here', kept: 'dark pixels kept', centre: 'middle', numbers: 'what NEO sees (one row of pixels):',
+  // colours
+  cNames: {red: '🟥 Red: stop', yellow: '🟨 Yellow: left', green: '🟩 Green: go', blue: '🟦 Blue: right', none: '⬜ Nothing: NEO waits'},
+  cRead: (h, s, v, c) => [['Hue', `${nf(h, 0)}°`], ['Saturation', `${nf(s * 100, 0)} %`], ['Brightness', `${nf(v * 100, 0)} %`], ['NEO sees', c]],
+  // mission
+  cmds: {F: 'F', B: 'B', L: 'L', R: 'R', W: 'W', S: 'S', BEEP: 'BEEP'},
+  prog: 'S 60\nF 50\nL 90\nF 30\nBEEP\nW 1.5\nB 20',
+  mOk: (n, t) => `✅ ${n} commands run in about ${nf(t, 1)} s.`, mBad: (l, s) => `❌ Line ${l}: I don't understand “${s}”.`,
+  mTen: d => `🔁 10 runs: the end points are spread over ${nf(d, 0)} cm. Each small error adds to the next ones!`,
+  grid10: '10 cm squares',
+  // final challenge
+  score: [['Go through the gate without touching it', 3], ['Finish the course', 3], ['Park less than 5 cm from the wall', 2], ['Explain why you chose this method', 2]],
+  scoreV: s => `Total: ${s} / 10`,
+  dateOf: d => d.toLocaleDateString(LOC, {day: 'numeric', month: 'long', year: 'numeric'})
+};
+const KEY = 'neo-atelier-en-v1';
+const QUIZ = {
+  safety: [
+    ['When I\'m not using the soldering iron, I put it…', ['On the table', 'In its stand', 'On the board'], 1, 'Always in its stand: it is at 330 °C.'],
+    ['Who puts the battery in NEO?', ['Me, as soon as I\'m done', 'An adult, after checking'], 1, 'An adult first checks that there are no bridges and no parts the wrong way round.'],
+    ['A good solder joint looks like…', ['A grey ball', 'A small shiny volcano', 'A puddle touching the next one'], 1, 'Shiny and cone‑shaped: the solder has flowed well.']
+  ],
+  final: [
+    ['Why do you solder the lowest parts first?', ['To go faster', 'So the board sits flat', 'To save solder'], 1, 'Upside down on the table, the board rests on the parts: lowest first, and it stays flat.'],
+    ['The I²C bus is…', ['Two wires shared by several chips', 'One cable per sensor', 'The Wi‑Fi'], 0, 'Each chip has its own address on the same two wires.'],
+    ['A sensor that always reads 43 cm for a real distance of 40 cm is…', ['Precise but not accurate', 'Accurate but not precise', 'Neither'], 0, 'Always the same value (precise), but not the right one (not accurate).'],
+    ['Why does NEO drive straighter with the gyroscope?', ['The gyroscope pushes the wheels', 'It measures the turning and the program corrects the motors', 'It slows NEO down'], 1, 'The more NEO drifts, the more it corrects: proportional control.'],
+    ['What does the camera really see?', ['A line', 'Numbers: the pixels', 'Colours with their names'], 1, 'Thousands of pixels, each with its own numbers.'],
+    ['Why does the replayed path never end up in the same place?', ['The program changes', 'Each small error adds to the next ones', 'The battery runs down'], 1, 'A little slip, a turn that\'s slightly too long… and everything after it is off.']
+  ]
+};
+
+</script>
+<script src="../lib/atelier.js"></script>
+</body>
+</html>
